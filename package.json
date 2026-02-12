@@ -1,0 +1,24 @@
+{
+  "name": "usability_eval",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright test && npm run process-reports",
+    "process-reports": "tsx reporting/exporters/post-test.ts",
+    "export-pdf": "tsx reporting/exporters/pdf-exporter.ts",
+    "show-report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.40.0",
+    "puppeteer": "^24.37.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0"
+  }
+}
