@@ -7,11 +7,12 @@
   "author": "",
   "license": "ISC",
   "scripts": {
-    "test": "playwright test",
+    "test": "tsx scripts/multi-test.ts",
     "test:report": "playwright test && npm run process-reports",
     "process-reports": "tsx reporting/exporters/post-test.ts",
     "export-pdf": "tsx reporting/exporters/pdf-exporter.ts",
-    "show-report": "playwright show-report"
+    "show-report": "playwright show-report",
+    "aggregate-reports": "tsx scripts/aggregate-reports.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",

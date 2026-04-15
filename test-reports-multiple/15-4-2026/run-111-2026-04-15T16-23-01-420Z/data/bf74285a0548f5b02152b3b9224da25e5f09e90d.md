@@ -1,0 +1,44 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - heading "Process Dashboard" [level=2] [ref=e4]
+  - banner [ref=e5]:
+    - strong [ref=e7]: Select Image
+    - combobox "Select Image" [ref=e8]:
+      - option "--Choose an image--" [selected]
+      - option "zeus"
+      - option "cridex"
+      - option "prolaco"
+      - option "shylock"
+      - option "spyeye"
+  - generic [ref=e9]:
+    - generic:
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: Process Map
+          - button "Hide Process Map" [ref=e13]:
+            - img
+        - img [ref=e19]
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]: Process Details
+          - button "Hide Proc Details" [ref=e24]:
+            - img
+        - generic [ref=e26]: Select a process to display its details.
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: Process Memory
+          - button "Hide Plugins" [ref=e31]:
+            - img
+        - generic [ref=e33]:
+          - generic [ref=e37]: No data available
+          - generic [ref=e40]:
+            - img [ref=e41]:
+              - generic [ref=e44] [cursor=pointer]: Stack
+              - generic [ref=e47] [cursor=pointer]: Image
+              - generic [ref=e50] [cursor=pointer]: Shared Memory
+              - generic [ref=e53] [cursor=pointer]: Private Memory
+              - generic [ref=e56] [cursor=pointer]: Mapped File
+            - generic "Show only suspicious memory pages" [ref=e57] [cursor=pointer]: Suspicious
+```

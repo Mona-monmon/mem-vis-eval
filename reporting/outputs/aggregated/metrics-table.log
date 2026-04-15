@@ -1,0 +1,955 @@
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.8.30)  13 APR 2026 04:14
+ restricted system commands enabled.
+**metrics-table.tex
+(./metrics-table.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+Lua module: luaotfload 2023-08-31 3.26 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 2.76 ConTeXt Lua libraries -- extended c
+ollection.
+luaotfload | conf : Root cache directory is "/home/banana/.texlive2023/texmf-var
+/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-08-19.lua" from kpse-res
+olved path "/usr/share/texlive/texmf-dist/tex/luatex/luaotfload/fontloader-2023-
+08-19.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.133
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "/home/banana/.texlive2023/texmf-var
+/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (/usr/share/texlive/tex
+mf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+luaotfload | db : Font names database loaded from /home/banana/.texlive2023/texm
+f-var/luatex-cache/generic/names/luaotfload-names.luc.gz)
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen139
+)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count193
+\Gm@cntv=\count194
+\c@Gm@tempcnt=\count195
+\Gm@bindingoffset=\dimen140
+\Gm@wd@mp=\dimen141
+\Gm@odd@mp=\dimen142
+\Gm@even@mp=\dimen143
+\Gm@layoutwidth=\dimen144
+\Gm@layoutheight=\dimen145
+\Gm@layouthoffset=\dimen146
+\Gm@layoutvoffset=\dimen147
+\Gm@dimlist=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen148
+\lightrulewidth=\dimen149
+\cmidrulewidth=\dimen150
+\belowrulesep=\dimen151
+\belowbottomsep=\dimen152
+\aboverulesep=\dimen153
+\abovetopsep=\dimen154
+\cmidrulesep=\dimen155
+\cmidrulekern=\dimen156
+\defaultaddspace=\dimen157
+\@cmidla=\count196
+\@cmidlb=\count197
+\@aboverulesep=\dimen158
+\@belowrulesep=\dimen159
+\@thisruleclass=\count198
+\@lastruleclass=\count199
+\@thisrulewidth=\dimen160
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: luatex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def
+File: luatex.def 2022/09/22 v1.2d Graphics/color driver for luatex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen161
+\ar@mcellbox=\box51
+\extrarowheight=\dimen162
+\NC@list=\toks19
+\extratabsurround=\skip50
+\backup@length=\skip51
+\ar@cellbox=\box52
+)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip52
+\multirow@cntb=\count266
+\multirow@dima=\skip53
+\bigstrutjot=\dimen163
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+\TX@col@width=\dimen164
+\TX@old@table=\dimen165
+\TX@old@col=\dimen166
+\TX@target=\dimen167
+\TX@delta=\dimen168
+\TX@cols=\count267
+\TX@ftn=\toks20
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip54
+\LTright=\skip55
+\LTpre=\skip56
+\LTpost=\skip57
+\LTchunksize=\count268
+\LTcapwidth=\dimen169
+\LT@head=\box53
+\LT@firsthead=\box54
+\LT@foot=\box55
+\LT@lastfoot=\box56
+\LT@gbox=\box57
+\LT@cols=\count269
+\LT@rows=\count270
+\c@LT@tables=\count271
+\c@LT@chunks=\count272
+\LT@p@ftn=\toks21
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: luatex.def on input line 107.
+)
+\Gin@req@height=\dimen170
+\Gin@req@width=\dimen171
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count273
+\rotFPtop=\skip58
+\rotFPbot=\skip59
+\rot@float@box=\box58
+\rot@mess@toks=\toks22
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
+File: l3backend-luatex.def 2024-01-04 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count274
+Inserting `l3color' in `luaotfload.parse_color'.
+\l__pdf_internal_box=\box59
+)
+(./metrics-table.aux)
+\openout1 = metrics-table.aux
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 15.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
+5.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd
+File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
+)
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+*geometry* verbose mode - [ preamble ] result:
+* driver: luatex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: landscape 
+* h-part:(L,W,R)=(21.68121pt, 751.60756pt, 21.68121pt)
+* v-part:(T,H,B)=(21.68121pt, 570.93257pt, 21.68121pt)
+* \paperwidth=794.96999pt
+* \paperheight=614.295pt
+* \textwidth=751.60756pt
+* \textheight=570.93257pt
+* \oddsidemargin=-50.58878pt
+* \evensidemargin=-50.58878pt
+* \topmargin=-87.58878pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=144.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count275
+\scratchdimen=\dimen172
+\scratchbox=\box60
+\nofMPsegments=\count276
+\nofMParguments=\count277
+\everyMPshowfont=\toks23
+\MPscratchCnt=\count278
+\MPscratchDim=\dimen173
+\MPnumerator=\count279
+\makeMPintoPDFobject=\count280
+\everyMPtoPDFconversion=\toks24
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 22.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 22.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 22.
+
+(./metrics-table.toc)
+\tf@toc=\write3
+
+\openout3 = metrics-table.toc
+ [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 2213) in paragraph at lines 43--43
+[]|\TU/lmr/m/n/10 A11Y-02: No vi-o-la-
+ []
+
+
+Underfull \hbox (badness 3815) in paragraph at lines 46--46
+[]|\TU/lmr/m/n/10 A11Y-05: Key-board
+ []
+
+
+Underfull \hbox (badness 1325) in paragraph at lines 48--48
+[]|\TU/lmr/m/n/10 A11Y-07: Keyboard-
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 49--49
+[]|\TU/lmr/m/n/10 ANALYST-01: Fast
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--51
+[]|\TU/lmr/m/n/10 ANALYST-03: Ad-
+ []
+
+
+Underfull \hbox (badness 7451) in paragraph at lines 54--54
+[]|\TU/lmr/m/n/10 EFF-02: User can
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 59--59
+[]|\TU/lmr/m/n/10 EFFICIENCY-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--60
+[]|\TU/lmr/m/n/10 EFFICIENCY-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 61--61
+[]|\TU/lmr/m/n/10 EFFICIENCY-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--62
+[]|\TU/lmr/m/n/10 EFFICIENCY-04:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 64--64
+[]|\TU/lmr/m/n/10 EFFICIENCY-06:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/lmr/m/n/10 EFFICIENCY-07:
+ []
+
+
+Underfull \hbox (badness 6978) in paragraph at lines 66--66
+[]|\TU/lmr/m/n/10 ERROR-01: Wrong
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]|\TU/lmr/m/n/10 ERROR-03: Rapid
+ []
+
+
+Underfull \hbox (badness 5817) in paragraph at lines 69--69
+[]|\TU/lmr/m/n/10 ERROR-04: In-valid
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--76
+[]|\TU/lmr/m/n/10 LEARNABILITY-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\TU/lmr/m/n/10 LEARNABILITY-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
+[]|\TU/lmr/m/n/10 LEARNABILITY-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 79--79
+[]|\TU/lmr/m/n/10 LEARNABILITY-04:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--80
+[]|\TU/lmr/m/n/10 LEARNABILITY-05:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+[]|\TU/lmr/m/n/10 LEARNABILITY-06:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 82--82
+[]|\TU/lmr/m/n/10 LEARNABILITY-07:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+[]|\TU/lmr/m/n/10 SATISFACTION-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 84--84
+[]|\TU/lmr/m/n/10 SATISFACTION-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 85--85
+[]|\TU/lmr/m/n/10 SATISFACTION-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 86--86
+[]|\TU/lmr/m/n/10 SATISFACTION-04:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 87--87
+[]|\TU/lmr/m/n/10 SATISFACTION-05:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 88--88
+[]|\TU/lmr/m/n/10 SATISFACTION-06:
+ []
+
+
+Underfull \hbox (badness 3386) in paragraph at lines 92--92
+[]|\TU/lmr/m/n/10 SHARED-04: Off-set
+ []
+
+
+Underfull \hbox (badness 7685) in paragraph at lines 94--94
+[]|\TU/lmr/m/n/10 STUDENT-01: Ex-
+ []
+
+
+Underfull \hbox (badness 3189) in paragraph at lines 95--95
+[]|\TU/lmr/m/n/10 STUDENT-02: Leg-
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 96--96
+[]|\TU/lmr/m/n/10 STUDENT-03: Trial
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 98--98
+[]|\TU/lmr/m/n/10 WIDGET-01: Col-
+ []
+
+
+Underfull \hbox (badness 7522) in paragraph at lines 99--99
+[]|\TU/lmr/m/n/10 WIDGET-02: Drag
+ []
+
+
+Underfull \hbox (badness 1502) in paragraph at lines 100--100
+[]|\TU/lmr/m/n/10 WIDGET-03: Re-size
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
+[]|\TU/lmr/m/n/10 WORKFLOW-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 104--104
+[]|\TU/lmr/m/n/10 WORKFLOW-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\TU/lmr/m/n/10 WORKFLOW-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
+[]|\TU/lmr/m/n/10 WORKFLOW-04:
+ []
+
+[2] [3] [4]
+Underfull \hbox (badness 10000) in paragraph at lines 138--138
+[]|\TU/lmr/m/n/9 A11Y-05: Key-board
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 140--140
+[]|\TU/lmr/m/n/9 A11Y-07: Keyboard-
+ []
+
+
+Underfull \hbox (badness 3954) in paragraph at lines 142--142
+[]|\TU/lmr/m/n/9 ANALYST-02: Multi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 143--143
+[]|\TU/lmr/m/n/9 ANALYST-03: Ad-
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 144--144
+[]|\TU/lmr/m/n/9 ANALYST-04: Shared
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+[]|\TU/lmr/m/n/9 EFFICIENCY-03:
+ []
+
+
+Underfull \hbox (badness 3838) in paragraph at lines 155--155
+[]|\TU/lmr/m/n/9 EFFICIENCY-05: In-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 157--157
+[]|\TU/lmr/m/n/9 EFFICIENCY-07:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 158--158
+[]|\TU/lmr/m/n/9 ERROR-01: Wrong
+ []
+
+
+Underfull \hbox (badness 2922) in paragraph at lines 159--159
+[]|\TU/lmr/m/n/9 ERROR-02: No data
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+[]|\TU/lmr/m/n/9 ERROR-04: In-valid
+ []
+
+
+Underfull \hbox (badness 1342) in paragraph at lines 167--167
+[]|\TU/lmr/m/n/9 FORENSICS-05: Data
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+[]|\TU/lmr/m/n/9 LEARNABILITY-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
+[]|\TU/lmr/m/n/9 LEARNABILITY-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 170--170
+[]|\TU/lmr/m/n/9 LEARNABILITY-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 171--171
+[]|\TU/lmr/m/n/9 LEARNABILITY-04:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 172--172
+[]|\TU/lmr/m/n/9 LEARNABILITY-05:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 173--173
+[]|\TU/lmr/m/n/9 LEARNABILITY-06:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]|\TU/lmr/m/n/9 LEARNABILITY-07:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 175--175
+[]|\TU/lmr/m/n/9 SATISFACTION-01:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 176--176
+[]|\TU/lmr/m/n/9 SATISFACTION-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+[]|\TU/lmr/m/n/9 SATISFACTION-03:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 178--178
+[]|\TU/lmr/m/n/9 SATISFACTION-04:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 179--179
+[]|\TU/lmr/m/n/9 SATISFACTION-05:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\TU/lmr/m/n/9 SATISFACTION-06:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--181
+[]|\TU/lmr/m/n/9 SHARED-01: Shared
+ []
+
+
+Underfull \hbox (badness 3942) in paragraph at lines 182--182
+[]|\TU/lmr/m/n/9 SHARED-02: Shar-ing
+ []
+
+
+Underfull \hbox (badness 3668) in paragraph at lines 183--183
+[]|\TU/lmr/m/n/9 SHARED-03: Con-tro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+[]|\TU/lmr/m/n/9 STUDENT-01: Ex-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 188--188
+[]|\TU/lmr/m/n/9 STUDENT-03: Trial
+ []
+
+
+Underfull \hbox (badness 6332) in paragraph at lines 189--189
+[]|\TU/lmr/m/n/9 STUDENT-04: Fil-ter
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--192
+[]|\TU/lmr/m/n/9 WIDGET-03: Re-size
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 193--193
+[]|\TU/lmr/m/n/9 WIDGET-04: Wid-gets
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
+[]|\TU/lmr/m/n/9 WORKFLOW-02:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 197--197
+[]|\TU/lmr/m/n/9 WORKFLOW-03:
+ []
+
+[5] [6] [7]
+Underfull \hbox (badness 7522) in paragraph at lines 227--227
+[]|\TU/lmr/m/n/7 A11Y-02: No vi-o-la-tions
+ []
+
+
+Underfull \hbox (badness 3547) in paragraph at lines 228--228
+[]|\TU/lmr/m/n/7 A11Y-03: Color con-trast
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 232--232
+[]|\TU/lmr/m/n/7 A11Y-07: Keyboard-only
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 234--234
+[]|\TU/lmr/m/n/7 ANALYST-02: Multi-
+ []
+
+
+Underfull \hbox (badness 5064) in paragraph at lines 239--239
+[]|\TU/lmr/m/n/7 EFF-03: User can drill
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
+[]|\TU/lmr/m/n/7 EFF-04: De-tails panel
+ []
+
+
+Underfull \hbox (badness 4072) in paragraph at lines 241--241
+[]|\TU/lmr/m/n/7 EFF-05: User can view
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 242--242
+[]|\TU/lmr/m/n/7 EFF-06: Crit-i-cal in-for-ma-
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 246--246
+[]|\TU/lmr/m/n/7 EFFICIENCY-04: Nav-i-ga-
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 247--247
+[]|\TU/lmr/m/n/7 EFFICIENCY-05: In-ter-ac-
+ []
+
+
+Underfull \hbox (badness 2726) in paragraph at lines 248--248
+[]|\TU/lmr/m/n/7 EFFICIENCY-06: Leg-end
+ []
+
+
+Underfull \hbox (badness 1975) in paragraph at lines 253--253
+[]|\TU/lmr/m/n/7 ERROR-04: In-valid state
+ []
+
+
+Underfull \hbox (badness 1442) in paragraph at lines 261--261
+[]|\TU/lmr/m/n/7 LEARNABILITY-02: Fea-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 262--262
+[]|\TU/lmr/m/n/7 LEARNABILITY-03:
+ []
+
+
+Underfull \hbox (badness 5832) in paragraph at lines 263--263
+[]|\TU/lmr/m/n/7 LEARNABILITY-04: Vi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 264--264
+[]|\TU/lmr/m/n/7 LEARNABILITY-05:
+ []
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 267--267
+[]|\TU/lmr/m/n/7 SATISFACTION-01: Task
+ []
+
+
+Underfull \hbox (badness 4378) in paragraph at lines 269--269
+[]|\TU/lmr/m/n/7 SATISFACTION-03: Per-
+ []
+
+
+Underfull \hbox (badness 1924) in paragraph at lines 271--271
+[]|\TU/lmr/m/n/7 SATISFACTION-05: Con-
+ []
+
+
+Underfull \hbox (badness 3635) in paragraph at lines 272--272
+[]|\TU/lmr/m/n/7 SATISFACTION-06: Aes-
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 275--275
+[]|\TU/lmr/m/n/7 SHARED-03: Con-tro-lArea
+ []
+
+
+Underfull \hbox (badness 3861) in paragraph at lines 276--276
+[]|\TU/lmr/m/n/7 SHARED-04: Off-set dis-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\TU/lmr/m/n/7 STUDENT-02: Leg-end
+ []
+
+
+Underfull \hbox (badness 1221) in paragraph at lines 281--281
+[]|\TU/lmr/m/n/7 STUDENT-04: Fil-ter dis-
+ []
+
+
+Underfull \hbox (badness 1152) in paragraph at lines 284--284
+[]|\TU/lmr/m/n/7 WIDGET-03: Re-size wid-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
+[]|\TU/lmr/m/n/7 WIDGET-04: Wid-gets
+ []
+
+
+Underfull \hbox (badness 1286) in paragraph at lines 286--286
+[]|\TU/lmr/m/n/7 WIDGET-05: All wid-gets
+ []
+
+
+Underfull \hbox (badness 7047) in paragraph at lines 289--289
+[]|\TU/lmr/m/n/7 WORKFLOW-03: Multi-
+ []
+
+
+Underfull \hbox (badness 2726) in paragraph at lines 290--290
+[]|\TU/lmr/m/n/7 WORKFLOW-04: Hid-den
+ []
+
+[8] [9]
+Overfull \hbox (18.87714pt too wide) in alignment at lines 308--312
+ [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+
+Overfull \hbox (18.87714pt too wide) in alignment at lines 312--315
+ [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+
+Overfull \hbox (18.87714pt too wide) in alignment at lines 315--317
+ [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 338--338
+[]|\TU/lmr/m/n/5 EFFICIENCY-04: Nav-i-ga-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
+[]|\TU/lmr/m/n/5 EFFICIENCY-07: Hexagon
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 352--352
+[]|\TU/lmr/m/n/5 LEARNABILITY-01: First-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 353--353
+[]|\TU/lmr/m/n/5 LEARNABILITY-02: Fea-ture
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 354--354
+[]|\TU/lmr/m/n/5 LEARNABILITY-03: Tooltip
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 355--355
+[]|\TU/lmr/m/n/5 LEARNABILITY-04: Vi-sual
+ []
+
+
+Underfull \hbox (badness 2990) in paragraph at lines 356--356
+[]|\TU/lmr/m/n/5 LEARNABILITY-05: Learn-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 357--357
+[]|\TU/lmr/m/n/5 LEARNABILITY-06: Range
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--358
+[]|\TU/lmr/m/n/5 LEARNABILITY-07: Sus-pi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 359--359
+[]|\TU/lmr/m/n/5 SATISFACTION-01: Task
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 363--363
+[]|\TU/lmr/m/n/5 SATISFACTION-05: Con-sis-
+ []
+
+
+Underfull \hbox (badness 2512) in paragraph at lines 365--365
+[]|\TU/lmr/m/n/5 SHARED-01: Shared Mem-ory
+ []
+
+
+Underfull \hbox (badness 4913) in paragraph at lines 377--377
+[]|\TU/lmr/m/n/5 WIDGET-04: Wid-gets main-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 379--379
+[]|\TU/lmr/m/n/5 WORKFLOW-01: Com-plete
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 381--381
+[]|\TU/lmr/m/n/5 WORKFLOW-03: Multi-region
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 382--382
+[]|\TU/lmr/m/n/5 WORKFLOW-04: Hid-den pro-
+ []
+
+
+Overfull \hbox (18.87714pt too wide) in alignment at lines 317--383
+ [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+[10] (./metrics-table.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+)
+
+Here is how much of LuaTeX's memory you used:
+ 2943 strings out of 476553
+ 476939,1977958 words of node,token memory allocated
+ 451 words of node memory still in use:
+   3 hlist, 1 vlist, 1 rule, 2 glue, 3 kern, 1 glyph, 4 attribute, 57 glue_spec,
+ 4 attribute_list, 1 write nodes
+   avail lists: 1:1,2:9240,3:407,4:15,5:416,6:136,7:43348,8:1,9:9978,10:6,11:326
+
+ 24900 multiletter control sequences out of 65536+600000
+ 40 fonts using 3320823 bytes
+ 72i,5n,75p,525b,229s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/opentype/public/lm/lmroman5-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman5-bold.otf></usr/share/texmf/fonts/opentype/pu
+blic/lm/lmroman7-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman7-
+regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman7-bold.otf></usr/s
+hare/texmf/fonts/opentype/public/lm/lmroman9-italic.otf></usr/share/texmf/fonts/
+opentype/public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/
+lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic
+.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/t
+exmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/texmf/fonts/open
+type/public/lm/lmroman12-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmr
+oman12-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman17-regular.
+otf>
+Output written on metrics-table.pdf (10 pages, 138492 bytes).
+
+PDF statistics: 133 PDF objects out of 1000 (max. 8388607)
+ 78 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 131072)
+ 1 words of extra memory for PDF output out of 10000 (max. 100000000)
+
