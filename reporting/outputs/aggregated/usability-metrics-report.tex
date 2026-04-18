@@ -6,6 +6,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{fancyhdr}
+\usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
 \usepackage{amssymb}
 
@@ -13,9 +14,10 @@
 \definecolor{darkorange}{RGB}{255,165,0}
 \definecolor{darkred}{RGB}{220,20,60}
 \definecolor{lightgray}{gray}{0.95}
+\definecolor{lightblue}{RGB}{173,216,230}
 
 \pagestyle{fancy}
-\fancyhead[C]{Usability Evaluation Metrics Report}
+\fancyhead[C]{Usability Metrics Report}
 \fancyfoot[C]{\thepage}
 
 \setlength{\arraycolsep}{2pt}
@@ -31,32 +33,37 @@
 
 \section*{Executive Summary}
 
-This report aggregates usability test results across multiple test runs. All time-based measurements are expressed in \textbf{seconds (s)}, organized by functional area:
+This report aggregates usability test results across multiple test runs. Accessibility tests (A11Y-01 through A11Y-06) measure WCAG 2.1 AA conformity using the specification-level status (ok: true/false) from the test report. All other performance metrics are expressed in \textbf{seconds (s)}.
 
+\subsection*{Accessibility Conformity Tests (A11Y-01 to A11Y-06)}
+
+These tests measure WCAG 2.1 AA compliance and report binary pass/fail/skip outcomes based on the `ok` field in report.json:
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\rowcolor{white} \textbf{Spec ok Value} & \textbf{Result} & \textbf{Meaning} \\
+\hline
+\rowcolor{white} \cellcolor{lightgray} true & ✅ PASS & Test spec passed \\
+\hline
+\rowcolor{red!15} false & ❌ FAIL & Test spec failed \\
+\hline
+\rowcolor{lightblue} skipped & ⊘ N/A & Test was skipped \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{Pass Rate Calculation}
+
+For accessibility conformity tests:
 \begin{itemize}
-  \item \textbf{Accessibility (A11Y)}: WCAG 2.1 AA compliance
-  \item \textbf{Effectiveness (EFF)}: Task completion rates and success metrics
-  \item \textbf{Efficiency (EFCY)}: Performance metrics (seconds)
-  \item \textbf{Error Recovery (ERROR)}: Error handling and resilience
-  \item \textbf{Learnability (LEARN)}: First-time user success and feature discoverability
-  \item \textbf{Satisfaction (SAT)}: User experience quality and satisfaction
-  \item \textbf{Domain Workflows}: 
-    \begin{itemize}
-      \item Workflows (WRKFLW): General forensics workflows (seconds)
-      \item Shared Memory (SHMEM): Shared memory analysis features
-      \item Forensics Detection (DF): Digital forensics detection capabilities
-    \end{itemize}
-  \item \textbf{Widget Management (WIDGET)}: Interactive component responsiveness
-  \item \textbf{User Profiles}: 
-    \begin{itemize}
-      \item Analyst (ANALYST): Expert user workflows (seconds)
-      \item Student (STUDENT): Learning user workflows (seconds)
-    \end{itemize}
+  \item \textbf{Pass Rate} = (Passed Tests / (Passed + Failed)) $\times$ 100\%
+  \item \textbf{Skip Rate} = (Skipped Tests / Total Tests) $\times$ 100\%
+  \item Skipped tests are tracked separately and excluded from pass rate calculation
 \end{itemize}
 
-Stability metrics (CV - Coefficient of Variation) indicate measurement reliability across multiple runs. All temporal measurements are reported in \textbf{seconds (s)}.
-
-\subsection*{Color Legend for Stability Indicators}
+\subsection*{Color Legend for Performance Test Stability}
 
 \begin{table}[ht]
 \centering
@@ -64,28 +71,11 @@ Stability metrics (CV - Coefficient of Variation) indicate measurement reliabili
 \hline
 \rowcolor{white} \textbf{Row Color} & \textbf{CV Range} & \textbf{Meaning} \\
 \hline
-\rowcolor{white} \cellcolor{lightgray} None (white) & CV $\leq 10\%$ & \textbf{Stable} --- Highly reliable measurements \\
+\rowcolor{white} \cellcolor{lightgray} None (white) & CV $\leq$ 10\% & \textbf{Stable} --- Highly reliable \\
 \hline
 \rowcolor{orange!15} Orange tint & CV 10--20\% & \textbf{Acceptable} --- Usable with caution \\
 \hline
-\rowcolor{red!15} Red tint & CV $> 20\%$ & \textbf{Unstable} --- Recommend additional runs \\
-\hline
-\end{tabular}
-\end{table}
-
-\vspace{0.3cm}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\rowcolor{white} \textbf{Text Color (CV\%)} & \textbf{CV Range} & \textbf{Meaning} \\
-\hline
-\rowcolor{white} \textcolor{darkgreen}{\textbf{Green}} & CV $\leq 10\%$ & \textbf{Stable} --- Measurements are consistent \\
-\hline
-\rowcolor{white} \textcolor{darkorange}{\textbf{Orange}} & CV 10--20\% & \textbf{Acceptable} --- Some variability observed \\
-\hline
-\rowcolor{white} \textcolor{darkred}{\textbf{Red}} & CV $> 20\%$ & \textbf{Unstable} --- High variability, unreliable \\
+\rowcolor{red!15} Red tint & CV $>$ 20\% & \textbf{Unstable} --- Recommend more runs \\
 \hline
 \end{tabular}
 \end{table}
@@ -94,975 +84,1149 @@ Stability metrics (CV - Coefficient of Variation) indicate measurement reliabili
 \tableofcontents
 \clearpage
 
-\section{Test Results: 5 Runs}
-\label{sec:results1}
-
-\subsection*{Experimental Setup}
-\begin{itemize}
-  \item Test runs aggregated: 5
-  \item Environment: Desktop Chrome
-  \item Measurement unit: \textbf{Seconds (s)} for temporal metrics
-  \item Stability metric: Coefficient of Variation (CV)
-  \item Date: \today{}
-\end{itemize}
-
-\subsection*{Overall Stability Assessment}
-
-\subsubsection*{Risk Level: \textcolor{darkorange}{MEDIUM}}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Stability Status} & \textbf{Count} & \textbf{Percentage} \\
-\hline
-Stable (CV $\leq 10\%$) & 24 & 77.4\% \\
-\hline
-Acceptable (CV 10--20\%) & 3 & 9.7\% \\
-\hline
-Unstable (CV $> 20\%$) & 4 & 12.9\% \\
-\hline
-\textbf{Total} & 31 & 100.0\% \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsubsection*{Recommendation}
-NEEDS MORE RUNS --- 77.4\% stable. Too much variability across 7 tests. Recommend 2--3 additional runs.
-
-
-\subsubsection*{Saturation Analysis}
-
-Based on CV trajectory, confidence interval width, and test ranking stability:
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|}
-\hline
-\textbf{Saturation Indicator} & \textbf{Stabilizes at Run} \\
-\hline
-CV Trajectory & 1 \\
-\hline
-Confidence Intervals & 1 \\
-\hline
-Test Ranking Stability & 1 \\
-\hline
-\textbf{Recommended Runs} & \textbf{1} \\
-\hline
-\end{tabular}
-\end{table}
-
-\textbf{Confidence Level:} HIGH
-
-\textit{High confidence saturation at 1 runs. Results are stable and reliable.}
-
-
-\clearpage
+\section{Run 1: 3 Test Run(s)}
 
 \subsection{Accessibility}
-\label{sec:accessibility1}
 
-{\small
-Stability Summary: 4 stable, 3 acceptable, 0 unstable of 7 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{orange!15}
-A11Y-01 & Critical Violations Count & 0 & 3.94 & \textcolor{darkorange}{11.5} \\
-\rowcolor{orange!15}
-A11Y-02 & Serious Violations Count & 0 & 9.74 & \textcolor{darkorange}{17.6} \\
-\rowcolor{orange!15}
-A11Y-03 & Color Contrast Compliance & 100\% & 8.54 & \textcolor{darkorange}{10.7} \\
-A11Y-04 & ARIA Labels Present & 100\% & 6.07 & \textcolor{darkgreen}{5.7} \\
-A11Y-05 & Tab Order Logical & 100\% & 4.62 & \textcolor{darkgreen}{6.5} \\
-A11Y-06 & Focus Indicators Visible & 100\% & 4.05 & \textcolor{darkgreen}{9.5} \\
-A11Y-07 & Keyboard Workflow Complete & 100\% & 6.26 & \textcolor{darkgreen}{8.4} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/3F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
 
 \subsection{Effectiveness}
-\label{sec:effectiveness1}
 
-{\small
-Stability Summary: 6 stable, 0 acceptable, 0 unstable of 6 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-EFF-01 & Load Memory Dump Success & 80\%+ & 3.17 & \textcolor{darkgreen}{5.0} \\
-EFF-02 & Identify Suspicious Processes & 80\%+ & 6.65 & \textcolor{darkgreen}{1.6} \\
-EFF-03 & Drill Down Process Details & 80\%+ & 6.15 & \textcolor{darkgreen}{1.1} \\
-EFF-04 & Details Panel Completeness & --- & 7.33 & \textcolor{darkgreen}{3.3} \\
-EFF-05 & Tooltip Info Completeness & --- & 7.31 & \textcolor{darkgreen}{3.1} \\
-EFF-06 & Error Resilience Success & 80\%+ & 5.64 & \textcolor{darkgreen}{1.0} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.23s & 6.7\% \\
+\hline
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 6.82s & 2.7\% \\
+\hline
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.55s & 4.3\% \\
+\hline
+\rowcolor{white}
+EFF-04 & Details Panel Completeness &  & Avg & 2.85s & 5.6\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.16s & 1.0\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (3 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (3 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
 
 \subsection{Error Recovery}
-\label{sec:errorrecovery1}
 
-{\small
-Stability Summary: 5 stable, 0 acceptable, 0 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ERROR-01 & Wrong Selection Recovery & --- & 6.23 & \textcolor{darkgreen}{0.7} \\
-ERROR-02 & Error Message Clarity & 100\% & 5.04 & \textcolor{darkgreen}{1.7} \\
-ERROR-03 & Crash-Free Rate & 100\% & 6.14 & \textcolor{darkgreen}{1.1} \\
-ERROR-04 & Invalid State Recovery & 100\% & 7.68 & \textcolor{darkgreen}{0.8} \\
-ERROR-05 & Graceful Degradation & 100\% & 3.70 & \textcolor{darkgreen}{4.7} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.06s & 1.0\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.11s & 1.6\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.70s & 3.7\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.52s & 4.2\% \\
+\hline
+\rowcolor{orange!15}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.51s & 12.8\% \\
+\hline
+\end{longtable}
 
 \subsection{User Profiles}
-\label{sec:userprofiles1}
 
-{\small
-Stability Summary: 8 stable, 0 acceptable, 0 unstable of 8 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ANALYST-01 & Suspicious Region ID Speed & --- & 7.23 & \textcolor{darkgreen}{0.6} \\
-ANALYST-02 & Multi-Process Analysis Time & --- & 10.62 & \textcolor{darkgreen}{0.9} \\
-ANALYST-03 & Advanced Filter Workflow & --- & 11.96 & \textcolor{darkgreen}{1.9} \\
-ANALYST-04 & Shared Memory Analysis & --- & 7.47 & \textcolor{darkgreen}{1.1} \\
-STUDENT-01 & Student Exploratory Time & --- & 11.55 & \textcolor{darkgreen}{0.5} \\
-STUDENT-02 & Legend Learning Time & --- & 9.02 & \textcolor{darkgreen}{2.1} \\
-STUDENT-03 & Trial and Error Time & --- & 13.23 & \textcolor{darkgreen}{0.9} \\
-STUDENT-04 & Filter Discovery Time & --- & 8.78 & \textcolor{darkgreen}{0.6} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 7.74s & 4.2\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.48s & 2.3\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 11.93s & 0.4\% \\
+\hline
+\rowcolor{white}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.05s & 5.3\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.25s & 4.1\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 9.71s & 4.3\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 12.98s & 0.4\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 8.86s & 3.3\% \\
+\hline
+\end{longtable}
 
 \subsection{Widget Management}
-\label{sec:widgetmanagement1}
 
-{\small
-Stability Summary: 1 stable, 0 acceptable, 4 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
+
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.80s & 1.3\% \\
 \hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.83s & 5.7\% \\
 \hline
-\endlastfoot
-\rowcolor{red!15}
-WIDGET-01 & Widget Collapse/Expand & 100\% & 14.14 & \textcolor{darkred}{56.5} \\
-\rowcolor{red!15}
-WIDGET-02 & Drag and Reposition & 100\% & 9.03 & \textcolor{darkred}{68.0} \\
-\rowcolor{red!15}
-WIDGET-03 & Resize Success & 100\% & 8.43 & \textcolor{darkred}{67.5} \\
-\rowcolor{red!15}
-WIDGET-04 & Functionality After Manip & 100\% & 14.82 & \textcolor{darkred}{34.9} \\
-WIDGET-05 & Widgets Visible Response & 100\% & 4.17 & \textcolor{darkgreen}{2.3} \\
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.10s & 5.4\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.01s & 4.0\% \\
+\hline
+\rowcolor{white}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.82s & 7.4\% \\
+\hline
 \end{longtable}
-}
 
-\vspace{0.2cm}
+\subsection{Stability Assessment (3 run(s))}
 
-\clearpage
+\textbf{Overall Statistics:}
 
-\section{Test Results: 10 Runs}
-\label{sec:results2}
-
-\subsection*{Experimental Setup}
 \begin{itemize}
-  \item Test runs aggregated: 10
-  \item Environment: Desktop Chrome
-  \item Measurement unit: \textbf{Seconds (s)} for temporal metrics
-  \item Stability metric: Coefficient of Variation (CV)
-  \item Date: \today{}
+  \item Stable Tests (CV ≤ 10\%): 30/32 (93.8\%)
+  \item Acceptable Tests (CV 10-20\%): 2/32
+  \item Unstable Tests (CV > 20\%): 0/32
+  \item \textbf{Risk Level}: LOW
 \end{itemize}
 
-\subsection*{Overall Stability Assessment}
+\textbf{Recommendation:}
 
-\subsubsection*{Risk Level: \textcolor{darkorange}{MEDIUM}}
+ACCEPTABLE --- 93.8\% stable (30/32), 0.0\% unstable (0/32). Can report with confidence.
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Stability Status} & \textbf{Count} & \textbf{Percentage} \\
-\hline
-Stable (CV $\leq 10\%$) & 24 & 77.4\% \\
-\hline
-Acceptable (CV 10--20\%) & 3 & 9.7\% \\
-\hline
-Unstable (CV $> 20\%$) & 4 & 12.9\% \\
-\hline
-\textbf{Total} & 31 & 100.0\% \\
-\hline
-\end{tabular}
-\end{table}
+\subsection{Saturation Analysis}
 
-\subsubsection*{Recommendation}
-NEEDS MORE RUNS --- 77.4\% stable. Too much variability across 7 tests. Recommend 2--3 additional runs.
-
-
-\subsubsection*{Saturation Analysis}
-
-Based on CV trajectory, confidence interval width, and test ranking stability:
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|}
-\hline
-\textbf{Saturation Indicator} & \textbf{Stabilizes at Run} \\
-\hline
-CV Trajectory & 1 \\
-\hline
-Confidence Intervals & 1 \\
-\hline
-Test Ranking Stability & 1 \\
-\hline
-\textbf{Recommended Runs} & \textbf{1} \\
-\hline
-\end{tabular}
-\end{table}
-
-\textbf{Confidence Level:} HIGH
-
-\textit{High confidence saturation at 1 runs. Results are stable and reliable.}
-
-
-\clearpage
-
-\subsection{Accessibility}
-\label{sec:accessibility2}
-
-{\small
-Stability Summary: 4 stable, 3 acceptable, 0 unstable of 7 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
-\hline
-\endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{orange!15}
-A11Y-01 & Critical Violations Count & 0 & 3.87 & \textcolor{darkorange}{11.4} \\
-\rowcolor{orange!15}
-A11Y-02 & Serious Violations Count & 0 & 9.38 & \textcolor{darkorange}{13.8} \\
-A11Y-03 & Color Contrast Compliance & 100\% & 8.51 & \textcolor{darkgreen}{8.2} \\
-A11Y-04 & ARIA Labels Present & 100\% & 6.08 & \textcolor{darkgreen}{6.9} \\
-A11Y-05 & Tab Order Logical & 100\% & 4.65 & \textcolor{darkgreen}{9.6} \\
-\rowcolor{orange!15}
-A11Y-06 & Focus Indicators Visible & 100\% & 4.01 & \textcolor{darkorange}{10.8} \\
-A11Y-07 & Keyboard Workflow Complete & 100\% & 6.21 & \textcolor{darkgreen}{7.4} \\
-\end{longtable}
-}
-
-\vspace{0.2cm}
-
-\subsection{Effectiveness}
-\label{sec:effectiveness2}
-
-{\small
-Stability Summary: 6 stable, 0 acceptable, 0 unstable of 6 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
-\hline
-\endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-EFF-01 & Load Memory Dump Success & 80\%+ & 3.12 & \textcolor{darkgreen}{5.7} \\
-EFF-02 & Identify Suspicious Processes & 80\%+ & 6.70 & \textcolor{darkgreen}{3.4} \\
-EFF-03 & Drill Down Process Details & 80\%+ & 6.24 & \textcolor{darkgreen}{3.6} \\
-EFF-04 & Details Panel Completeness & --- & 7.30 & \textcolor{darkgreen}{3.4} \\
-EFF-05 & Tooltip Info Completeness & --- & 7.32 & \textcolor{darkgreen}{2.7} \\
-EFF-06 & Error Resilience Success & 80\%+ & 5.65 & \textcolor{darkgreen}{1.8} \\
-\end{longtable}
-}
-
-\vspace{0.2cm}
-
-\subsection{Error Recovery}
-\label{sec:errorrecovery2}
-
-{\small
-Stability Summary: 5 stable, 0 acceptable, 0 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
-\hline
-\endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ERROR-01 & Wrong Selection Recovery & --- & 6.22 & \textcolor{darkgreen}{1.4} \\
-ERROR-02 & Error Message Clarity & 100\% & 5.06 & \textcolor{darkgreen}{2.3} \\
-ERROR-03 & Crash-Free Rate & 100\% & 6.17 & \textcolor{darkgreen}{1.3} \\
-ERROR-04 & Invalid State Recovery & 100\% & 7.72 & \textcolor{darkgreen}{1.2} \\
-ERROR-05 & Graceful Degradation & 100\% & 3.75 & \textcolor{darkgreen}{5.3} \\
-\end{longtable}
-}
-
-\vspace{0.2cm}
-
-\subsection{User Profiles}
-\label{sec:userprofiles2}
-
-{\small
-Stability Summary: 8 stable, 0 acceptable, 0 unstable of 8 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
-\hline
-\endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ANALYST-01 & Suspicious Region ID Speed & --- & 7.35 & \textcolor{darkgreen}{3.8} \\
-ANALYST-02 & Multi-Process Analysis Time & --- & 10.64 & \textcolor{darkgreen}{1.0} \\
-ANALYST-03 & Advanced Filter Workflow & --- & 12.01 & \textcolor{darkgreen}{2.2} \\
-ANALYST-04 & Shared Memory Analysis & --- & 7.48 & \textcolor{darkgreen}{1.4} \\
-STUDENT-01 & Student Exploratory Time & --- & 11.60 & \textcolor{darkgreen}{1.0} \\
-STUDENT-02 & Legend Learning Time & --- & 9.05 & \textcolor{darkgreen}{2.2} \\
-STUDENT-03 & Trial and Error Time & --- & 13.18 & \textcolor{darkgreen}{0.8} \\
-STUDENT-04 & Filter Discovery Time & --- & 8.91 & \textcolor{darkgreen}{4.3} \\
-\end{longtable}
-}
-
-\vspace{0.2cm}
-
-\subsection{Widget Management}
-\label{sec:widgetmanagement2}
-
-{\small
-Stability Summary: 1 stable, 0 acceptable, 4 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
-\hline
-\endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{red!15}
-WIDGET-01 & Widget Collapse/Expand & 100\% & 12.13 & \textcolor{darkred}{49.4} \\
-\rowcolor{red!15}
-WIDGET-02 & Drag and Reposition & 100\% & 7.53 & \textcolor{darkred}{61.0} \\
-\rowcolor{red!15}
-WIDGET-03 & Resize Success & 100\% & 6.93 & \textcolor{darkred}{62.0} \\
-\rowcolor{red!15}
-WIDGET-04 & Functionality After Manip & 100\% & 13.49 & \textcolor{darkred}{28.8} \\
-WIDGET-05 & Widgets Visible Response & 100\% & 4.16 & \textcolor{darkgreen}{3.2} \\
-\end{longtable}
-}
-
-\vspace{0.2cm}
-
-\clearpage
-
-\section{Test Results: 20 Runs}
-\label{sec:results3}
-
-\subsection*{Experimental Setup}
 \begin{itemize}
-  \item Test runs aggregated: 20
-  \item Environment: Desktop Chrome
-  \item Measurement unit: \textbf{Seconds (s)} for temporal metrics
-  \item Stability metric: Coefficient of Variation (CV)
-  \item Date: \today{}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
 \end{itemize}
 
-\subsection*{Overall Stability Assessment}
-
-\subsubsection*{Risk Level: \textcolor{darkorange}{MEDIUM}}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Stability Status} & \textbf{Count} & \textbf{Percentage} \\
-\hline
-Stable (CV $\leq 10\%$) & 25 & 80.6\% \\
-\hline
-Acceptable (CV 10--20\%) & 2 & 6.5\% \\
-\hline
-Unstable (CV $> 20\%$) & 4 & 12.9\% \\
-\hline
-\textbf{Total} & 31 & 100.0\% \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsubsection*{Recommendation}
-NEEDS MORE RUNS --- 80.6\% stable. Too much variability across 6 tests. Recommend 2--3 additional runs.
-
-
-\subsubsection*{Saturation Analysis}
-
-Based on CV trajectory, confidence interval width, and test ranking stability:
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|}
-\hline
-\textbf{Saturation Indicator} & \textbf{Stabilizes at Run} \\
-\hline
-CV Trajectory & 1 \\
-\hline
-Confidence Intervals & 1 \\
-\hline
-Test Ranking Stability & 1 \\
-\hline
-\textbf{Recommended Runs} & \textbf{1} \\
-\hline
-\end{tabular}
-\end{table}
-
-\textbf{Confidence Level:} HIGH
-
-\textit{High confidence saturation at 1 runs. Results are stable and reliable.}
-
-
 \clearpage
+
+\section{Run 2: 5 Test Run(s)}
 
 \subsection{Accessibility}
-\label{sec:accessibility3}
 
-{\small
-Stability Summary: 5 stable, 2 acceptable, 0 unstable of 7 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{orange!15}
-A11Y-01 & Critical Violations Count & 0 & 3.77 & \textcolor{darkorange}{10.9} \\
-\rowcolor{orange!15}
-A11Y-02 & Serious Violations Count & 0 & 9.17 & \textcolor{darkorange}{10.9} \\
-A11Y-03 & Color Contrast Compliance & 100\% & 8.34 & \textcolor{darkgreen}{6.4} \\
-A11Y-04 & ARIA Labels Present & 100\% & 5.91 & \textcolor{darkgreen}{6.2} \\
-A11Y-05 & Tab Order Logical & 100\% & 4.50 & \textcolor{darkgreen}{8.1} \\
-A11Y-06 & Focus Indicators Visible & 100\% & 3.88 & \textcolor{darkgreen}{9.4} \\
-A11Y-07 & Keyboard Workflow Complete & 100\% & 6.12 & \textcolor{darkgreen}{6.6} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/5F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
 
 \subsection{Effectiveness}
-\label{sec:effectiveness3}
 
-{\small
-Stability Summary: 6 stable, 0 acceptable, 0 unstable of 6 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-EFF-01 & Load Memory Dump Success & 80\%+ & 3.09 & \textcolor{darkgreen}{4.5} \\
-EFF-02 & Identify Suspicious Processes & 80\%+ & 6.66 & \textcolor{darkgreen}{2.6} \\
-EFF-03 & Drill Down Process Details & 80\%+ & 6.23 & \textcolor{darkgreen}{3.5} \\
-EFF-04 & Details Panel Completeness & --- & 7.27 & \textcolor{darkgreen}{2.6} \\
-EFF-05 & Tooltip Info Completeness & --- & 7.31 & \textcolor{darkgreen}{2.9} \\
-EFF-06 & Error Resilience Success & 80\%+ & 5.67 & \textcolor{darkgreen}{1.8} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{red!15}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.59s & 33.3\% \\
+\hline
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 6.83s & 2.5\% \\
+\hline
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.40s & 4.6\% \\
+\hline
+\rowcolor{orange!15}
+EFF-04 & Details Panel Completeness &  & Avg & 2.69s & 10.5\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.15s & 1.2\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (5 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (5 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
 
 \subsection{Error Recovery}
-\label{sec:errorrecovery3}
 
-{\small
-Stability Summary: 5 stable, 0 acceptable, 0 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ERROR-01 & Wrong Selection Recovery & --- & 6.23 & \textcolor{darkgreen}{2.1} \\
-ERROR-02 & Error Message Clarity & 100\% & 5.06 & \textcolor{darkgreen}{2.3} \\
-ERROR-03 & Crash-Free Rate & 100\% & 6.23 & \textcolor{darkgreen}{2.1} \\
-ERROR-04 & Invalid State Recovery & 100\% & 7.72 & \textcolor{darkgreen}{1.2} \\
-ERROR-05 & Graceful Degradation & 100\% & 3.72 & \textcolor{darkgreen}{4.6} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.25s & 5.8\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.24s & 3.6\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.60s & 3.8\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.41s & 3.8\% \\
+\hline
+\rowcolor{orange!15}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.49s & 10.2\% \\
+\hline
+\end{longtable}
 
 \subsection{User Profiles}
-\label{sec:userprofiles3}
 
-{\small
-Stability Summary: 8 stable, 0 acceptable, 0 unstable of 8 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ANALYST-01 & Suspicious Region ID Speed & --- & 7.35 & \textcolor{darkgreen}{3.2} \\
-ANALYST-02 & Multi-Process Analysis Time & --- & 10.69 & \textcolor{darkgreen}{1.6} \\
-ANALYST-03 & Advanced Filter Workflow & --- & 12.00 & \textcolor{darkgreen}{2.0} \\
-ANALYST-04 & Shared Memory Analysis & --- & 7.51 & \textcolor{darkgreen}{1.7} \\
-STUDENT-01 & Student Exploratory Time & --- & 11.65 & \textcolor{darkgreen}{1.3} \\
-STUDENT-02 & Legend Learning Time & --- & 9.02 & \textcolor{darkgreen}{1.9} \\
-STUDENT-03 & Trial and Error Time & --- & 13.22 & \textcolor{darkgreen}{1.5} \\
-STUDENT-04 & Filter Discovery Time & --- & 8.87 & \textcolor{darkgreen}{3.3} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.13s & 7.8\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.09s & 4.7\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.27s & 4.6\% \\
+\hline
+\rowcolor{orange!15}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.36s & 11.3\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.37s & 5.8\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 10.14s & 6.4\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 13.29s & 4.5\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 9.14s & 6.9\% \\
+\hline
+\end{longtable}
 
 \subsection{Widget Management}
-\label{sec:widgetmanagement3}
 
-{\small
-Stability Summary: 1 stable, 0 acceptable, 4 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
+
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.63s & 2.2\% \\
 \hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.86s & 4.7\% \\
 \hline
-\endlastfoot
-\rowcolor{red!15}
-WIDGET-01 & Widget Collapse/Expand & 100\% & 11.11 & \textcolor{darkred}{39.3} \\
-\rowcolor{red!15}
-WIDGET-02 & Drag and Reposition & 100\% & 6.75 & \textcolor{darkred}{49.5} \\
-\rowcolor{red!15}
-WIDGET-03 & Resize Success & 100\% & 6.26 & \textcolor{darkred}{49.7} \\
-\rowcolor{red!15}
-WIDGET-04 & Functionality After Manip & 100\% & 12.76 & \textcolor{darkred}{22.3} \\
-WIDGET-05 & Widgets Visible Response & 100\% & 4.13 & \textcolor{darkgreen}{3.6} \\
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.19s & 5.1\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.04s & 3.5\% \\
+\hline
+\rowcolor{white}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.79s & 6.0\% \\
+\hline
 \end{longtable}
-}
 
-\vspace{0.2cm}
+\subsection{Stability Assessment (5 run(s))}
 
-\clearpage
+\textbf{Overall Statistics:}
 
-\section{Test Results: 30 Runs}
-\label{sec:results4}
-
-\subsection*{Experimental Setup}
 \begin{itemize}
-  \item Test runs aggregated: 30
-  \item Environment: Desktop Chrome
-  \item Measurement unit: \textbf{Seconds (s)} for temporal metrics
-  \item Stability metric: Coefficient of Variation (CV)
-  \item Date: \today{}
+  \item Stable Tests (CV ≤ 10\%): 25/32 (78.1\%)
+  \item Acceptable Tests (CV 10-20\%): 6/32
+  \item Unstable Tests (CV > 20\%): 1/32
+  \item \textbf{Risk Level}: MEDIUM
 \end{itemize}
 
-\subsection*{Overall Stability Assessment}
+\textbf{Recommendation:}
 
-\subsubsection*{Risk Level: \textcolor{darkorange}{MEDIUM}}
+BORDERLINE --- 78.1\% stable (25/32), 18.8\% acceptable. Recommend 1-2 additional runs.
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Stability Status} & \textbf{Count} & \textbf{Percentage} \\
-\hline
-Stable (CV $\leq 10\%$) & 25 & 80.6\% \\
-\hline
-Acceptable (CV 10--20\%) & 3 & 9.7\% \\
-\hline
-Unstable (CV $> 20\%$) & 3 & 9.7\% \\
-\hline
-\textbf{Total} & 31 & 100.0\% \\
-\hline
-\end{tabular}
-\end{table}
+\subsection{Saturation Analysis}
 
-\subsubsection*{Recommendation}
-NEEDS MORE RUNS --- 80.6\% stable. Too much variability across 6 tests. Recommend 2--3 additional runs.
-
-
-\subsubsection*{Saturation Analysis}
-
-Based on CV trajectory, confidence interval width, and test ranking stability:
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|}
-\hline
-\textbf{Saturation Indicator} & \textbf{Stabilizes at Run} \\
-\hline
-CV Trajectory & 1 \\
-\hline
-Confidence Intervals & 1 \\
-\hline
-Test Ranking Stability & 1 \\
-\hline
-\textbf{Recommended Runs} & \textbf{1} \\
-\hline
-\end{tabular}
-\end{table}
-
-\textbf{Confidence Level:} HIGH
-
-\textit{High confidence saturation at 1 runs. Results are stable and reliable.}
-
+\begin{itemize}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
+\end{itemize}
 
 \clearpage
 
+\section{Run 3: 7 Test Run(s)}
+
 \subsection{Accessibility}
-\label{sec:accessibility4}
 
-{\small
-Stability Summary: 5 stable, 2 acceptable, 0 unstable of 7 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{orange!15}
-A11Y-01 & Critical Violations Count & 0 & 3.78 & \textcolor{darkorange}{10.3} \\
-\rowcolor{orange!15}
-A11Y-02 & Serious Violations Count & 0 & 9.03 & \textcolor{darkorange}{10.0} \\
-A11Y-03 & Color Contrast Compliance & 100\% & 8.26 & \textcolor{darkgreen}{5.6} \\
-A11Y-04 & ARIA Labels Present & 100\% & 5.89 & \textcolor{darkgreen}{5.1} \\
-A11Y-05 & Tab Order Logical & 100\% & 4.50 & \textcolor{darkgreen}{7.0} \\
-A11Y-06 & Focus Indicators Visible & 100\% & 3.86 & \textcolor{darkgreen}{8.0} \\
-A11Y-07 & Keyboard Workflow Complete & 100\% & 6.10 & \textcolor{darkgreen}{5.7} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/7F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
 
 \subsection{Effectiveness}
-\label{sec:effectiveness4}
 
-{\small
-Stability Summary: 6 stable, 0 acceptable, 0 unstable of 6 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-EFF-01 & Load Memory Dump Success & 80\%+ & 3.08 & \textcolor{darkgreen}{4.8} \\
-EFF-02 & Identify Suspicious Processes & 80\%+ & 6.66 & \textcolor{darkgreen}{2.5} \\
-EFF-03 & Drill Down Process Details & 80\%+ & 6.21 & \textcolor{darkgreen}{3.0} \\
-EFF-04 & Details Panel Completeness & --- & 7.23 & \textcolor{darkgreen}{2.5} \\
-EFF-05 & Tooltip Info Completeness & --- & 7.28 & \textcolor{darkgreen}{2.5} \\
-EFF-06 & Error Resilience Success & 80\%+ & 5.65 & \textcolor{darkgreen}{1.9} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{red!15}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.54s & 29.2\% \\
+\hline
+\rowcolor{orange!15}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.28s & 11.1\% \\
+\hline
+\rowcolor{orange!15}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.84s & 12.6\% \\
+\hline
+\rowcolor{orange!15}
+EFF-04 & Details Panel Completeness &  & Avg & 3.02s & 19.9\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.45s & 7.2\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (7 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (7 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
 
 \subsection{Error Recovery}
-\label{sec:errorrecovery4}
 
-{\small
-Stability Summary: 5 stable, 0 acceptable, 0 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ERROR-01 & Wrong Selection Recovery & --- & 6.22 & \textcolor{darkgreen}{2.0} \\
-ERROR-02 & Error Message Clarity & 100\% & 5.09 & \textcolor{darkgreen}{2.5} \\
-ERROR-03 & Crash-Free Rate & 100\% & 6.24 & \textcolor{darkgreen}{2.1} \\
-ERROR-04 & Invalid State Recovery & 100\% & 7.76 & \textcolor{darkgreen}{1.8} \\
-ERROR-05 & Graceful Degradation & 100\% & 3.75 & \textcolor{darkgreen}{5.5} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.32s & 5.4\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.49s & 7.8\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.83s & 6.1\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.39s & 3.3\% \\
+\hline
+\rowcolor{white}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.50s & 8.6\% \\
+\hline
+\end{longtable}
 
 \subsection{User Profiles}
-\label{sec:userprofiles4}
 
-{\small
-Stability Summary: 8 stable, 0 acceptable, 0 unstable of 8 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-ANALYST-01 & Suspicious Region ID Speed & --- & 7.33 & \textcolor{darkgreen}{2.8} \\
-ANALYST-02 & Multi-Process Analysis Time & --- & 10.69 & \textcolor{darkgreen}{1.6} \\
-ANALYST-03 & Advanced Filter Workflow & --- & 11.99 & \textcolor{darkgreen}{1.8} \\
-ANALYST-04 & Shared Memory Analysis & --- & 7.50 & \textcolor{darkgreen}{1.6} \\
-STUDENT-01 & Student Exploratory Time & --- & 11.65 & \textcolor{darkgreen}{1.2} \\
-STUDENT-02 & Legend Learning Time & --- & 8.98 & \textcolor{darkgreen}{1.8} \\
-STUDENT-03 & Trial and Error Time & --- & 13.22 & \textcolor{darkgreen}{2.0} \\
-STUDENT-04 & Filter Discovery Time & --- & 8.86 & \textcolor{darkgreen}{2.9} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.28s & 7.7\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.33s & 7.2\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.31s & 4.3\% \\
+\hline
+\rowcolor{white}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.31s & 9.7\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.45s & 5.6\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 10.04s & 5.8\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 13.25s & 3.9\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 5.8\% \\
+\hline
+\end{longtable}
 
 \subsection{Widget Management}
-\label{sec:widgetmanagement4}
 
-{\small
-Stability Summary: 1 stable, 1 acceptable, 3 unstable of 5 tests
-
-\setlength{\LTpost}{0pt}
-\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
 \hline
-\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\% \\
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
-\hline
-\multicolumn{5}{r}{\textit{continued on next page}} \\
-\endfoot
-\hline
-\endlastfoot
-\rowcolor{red!15}
-WIDGET-01 & Widget Collapse/Expand & 100\% & 10.73 & \textcolor{darkred}{33.6} \\
-\rowcolor{red!15}
-WIDGET-02 & Drag and Reposition & 100\% & 6.47 & \textcolor{darkred}{42.7} \\
-\rowcolor{red!15}
-WIDGET-03 & Resize Success & 100\% & 5.99 & \textcolor{darkred}{42.9} \\
-\rowcolor{orange!15}
-WIDGET-04 & Functionality After Manip & 100\% & 12.51 & \textcolor{darkorange}{18.8} \\
-WIDGET-05 & Widgets Visible Response & 100\% & 4.12 & \textcolor{darkgreen}{4.3} \\
-\end{longtable}
-}
 
-\vspace{0.2cm}
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.90s & 4.3\% \\
+\hline
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.83s & 5.6\% \\
+\hline
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.27s & 5.5\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.08s & 3.2\% \\
+\hline
+\rowcolor{orange!15}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.93s & 13.8\% \\
+\hline
+\end{longtable}
+
+\subsection{Stability Assessment (7 run(s))}
+
+\textbf{Overall Statistics:}
+
+\begin{itemize}
+  \item Stable Tests (CV ≤ 10\%): 23/32 (71.9\%)
+  \item Acceptable Tests (CV 10-20\%): 8/32
+  \item Unstable Tests (CV > 20\%): 1/32
+  \item \textbf{Risk Level}: MEDIUM
+\end{itemize}
+
+\textbf{Recommendation:}
+
+NEEDS MORE RUNS --- 71.9\% stable. Too much variability across 9 tests. Recommend 2-3 additional runs.
+
+\subsection{Saturation Analysis}
+
+\begin{itemize}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
+\end{itemize}
+
+\clearpage
+
+\section{Run 4: 10 Test Run(s)}
+
+\subsection{Accessibility}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/10F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
+
+\subsection{Effectiveness}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{red!15}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.47s & 25.7\% \\
+\hline
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.25s & 10.0\% \\
+\hline
+\rowcolor{orange!15}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.79s & 11.6\% \\
+\hline
+\rowcolor{red!15}
+EFF-04 & Details Panel Completeness &  & Avg & 2.98s & 22.0\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.30s & 7.3\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (10 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (10 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
+
+\subsection{Error Recovery}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.47s & 7.6\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.53s & 6.7\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.92s & 6.9\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.52s & 5.0\% \\
+\hline
+\rowcolor{orange!15}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.68s & 16.6\% \\
+\hline
+\end{longtable}
+
+\subsection{User Profiles}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.11s & 7.4\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.29s & 6.4\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.31s & 3.6\% \\
+\hline
+\rowcolor{white}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.20s & 8.6\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.39s & 4.9\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 10.10s & 5.7\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 13.31s & 3.6\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 9.16s & 5.2\% \\
+\hline
+\end{longtable}
+
+\subsection{Widget Management}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.87s & 4.2\% \\
+\hline
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.77s & 5.3\% \\
+\hline
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.21s & 5.6\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.08s & 3.1\% \\
+\hline
+\rowcolor{orange!15}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.04s & 11.8\% \\
+\hline
+\end{longtable}
+
+\subsection{Stability Assessment (10 run(s))}
+
+\textbf{Overall Statistics:}
+
+\begin{itemize}
+  \item Stable Tests (CV ≤ 10\%): 22/32 (68.8\%)
+  \item Acceptable Tests (CV 10-20\%): 8/32
+  \item Unstable Tests (CV > 20\%): 2/32
+  \item \textbf{Risk Level}: HIGH
+\end{itemize}
+
+\textbf{Recommendation:}
+
+INSUFFICIENT STABILITY --- Only 68.8\% stable. High variability detected. Recommend 3-5 additional runs.
+
+\subsection{Saturation Analysis}
+
+\begin{itemize}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
+\end{itemize}
+
+\clearpage
+
+\section{Run 5: 20 Test Run(s)}
+
+\subsection{Accessibility}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/20F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
+
+\subsection{Effectiveness}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{orange!15}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.50s & 19.3\% \\
+\hline
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.11s & 7.7\% \\
+\hline
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.69s & 9.2\% \\
+\hline
+\rowcolor{red!15}
+EFF-04 & Details Panel Completeness &  & Avg & 2.95s & 21.9\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.11s & 6.7\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (20 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (20 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
+
+\subsection{Error Recovery}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.57s & 5.9\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.57s & 6.5\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.82s & 5.7\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.38s & 4.6\% \\
+\hline
+\rowcolor{orange!15}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.53s & 13.7\% \\
+\hline
+\end{longtable}
+
+\subsection{User Profiles}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.22s & 6.0\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.32s & 5.3\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.43s & 3.8\% \\
+\hline
+\rowcolor{white}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.17s & 7.3\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.40s & 4.4\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 10.06s & 6.2\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 13.36s & 2.9\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 4.1\% \\
+\hline
+\end{longtable}
+
+\subsection{Widget Management}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.88s & 4.5\% \\
+\hline
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.59s & 5.7\% \\
+\hline
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.20s & 5.5\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 12.84s & 3.4\% \\
+\hline
+\rowcolor{orange!15}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.09s & 10.3\% \\
+\hline
+\end{longtable}
+
+\subsection{Stability Assessment (20 run(s))}
+
+\textbf{Overall Statistics:}
+
+\begin{itemize}
+  \item Stable Tests (CV ≤ 10\%): 22/32 (68.8\%)
+  \item Acceptable Tests (CV 10-20\%): 9/32
+  \item Unstable Tests (CV > 20\%): 1/32
+  \item \textbf{Risk Level}: HIGH
+\end{itemize}
+
+\textbf{Recommendation:}
+
+INSUFFICIENT STABILITY --- Only 68.8\% stable. High variability detected. Recommend 3-5 additional runs.
+
+\subsection{Saturation Analysis}
+
+\begin{itemize}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
+\end{itemize}
+
+\clearpage
+
+\section{Run 6: 30 Test Run(s)}
+
+\subsection{Accessibility}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{red!15}
+A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/30F & ❌ 0\% \\
+\hline
+\rowcolor{white}
+A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
+\hline
+\end{longtable}
+
+\subsection{Effectiveness}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{orange!15}
+EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.47s & 16.3\% \\
+\hline
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.13s & 6.6\% \\
+\hline
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.70s & 7.8\% \\
+\hline
+\rowcolor{red!15}
+EFF-04 & Details Panel Completeness &  & Avg & 2.82s & 20.7\% \\
+\hline
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness &  & Avg & 8.12s & 5.8\% \\
+\hline
+\rowcolor{red!15}
+EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (30 skip) & ❌ 0\% \\
+\hline
+\rowcolor{red!15}
+EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (30 skip) & ❌ 0\% \\
+\hline
+\end{longtable}
+
+\subsection{Error Recovery}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ERROR-01 & Wrong Selection Recovery &  & Avg & 6.61s & 5.8\% \\
+\hline
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & 100\% & Avg & 5.65s & 9.3\% \\
+\hline
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.84s & 7.5\% \\
+\hline
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.45s & 6.4\% \\
+\hline
+\rowcolor{orange!15}
+ERROR-05 & Graceful Degradation & 100\% & Avg & 4.65s & 13.9\% \\
+\hline
+\end{longtable}
+
+\subsection{User Profiles}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.21s & 5.4\% \\
+\hline
+\rowcolor{white}
+ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.32s & 5.2\% \\
+\hline
+\rowcolor{white}
+ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.49s & 3.8\% \\
+\hline
+\rowcolor{white}
+ANALYST-04 & Shared Memory Analysis &  & Avg & 8.18s & 6.4\% \\
+\hline
+\rowcolor{white}
+STUDENT-01 & Student Exploratory Time &  & Avg & 12.38s & 3.7\% \\
+\hline
+\rowcolor{white}
+STUDENT-02 & Legend Learning Time &  & Avg & 9.96s & 6.0\% \\
+\hline
+\rowcolor{white}
+STUDENT-03 & Trial and Error Time &  & Avg & 13.43s & 3.2\% \\
+\hline
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 3.9\% \\
+\hline
+\end{longtable}
+
+\subsection{Widget Management}
+
+\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.89s & 4.3\% \\
+\hline
+\rowcolor{white}
+WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.58s & 5.2\% \\
+\hline
+\rowcolor{white}
+WIDGET-03 & Resize Success & 100\% & Avg & 6.20s & 5.4\% \\
+\hline
+\rowcolor{white}
+WIDGET-04 & Functionality After Manip & 100\% & Avg & 12.82s & 3.2\% \\
+\hline
+\rowcolor{white}
+WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.12s & 9.8\% \\
+\hline
+\end{longtable}
+
+\subsection{Stability Assessment (30 run(s))}
+
+\textbf{Overall Statistics:}
+
+\begin{itemize}
+  \item Stable Tests (CV ≤ 10\%): 23/32 (71.9\%)
+  \item Acceptable Tests (CV 10-20\%): 8/32
+  \item Unstable Tests (CV > 20\%): 1/32
+  \item \textbf{Risk Level}: MEDIUM
+\end{itemize}
+
+\textbf{Recommendation:}
+
+NEEDS MORE RUNS --- 71.9\% stable. Too much variability across 9 tests. Recommend 2-3 additional runs.
+
+\subsection{Saturation Analysis}
+
+\begin{itemize}
+  \item Recommended Runs: 1
+  \item Confidence Level: HIGH
+  \item High confidence saturation at 1 runs. Results are stable and reliable.
+\end{itemize}
 
 
 \clearpage
 \appendix
-\section{Stability Assessment Methodology}
+\section{Measurement Methodology}
 
-\subsection{Coefficient of Variation (CV)}
+\subsection{Accessibility Conformity Tests (A11Y-01 through A11Y-06)}
 
-The Coefficient of Variation measures relative variability:
-
-\[
-  CV = \frac{\sigma}{\mu} \times 100\%
-\]
-
-where $\sigma$ is standard deviation and $\mu$ is the mean. CV is unit-agnostic, making it ideal for comparing variability across different measurement types.
-
-\subsection{Classification Standards}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|c|l|l|}
-\hline
-\textbf{CV Range} & \textbf{Count} & \textbf{Confidence} & \textbf{Recommendation} \\
-\hline
-$\leq 10\%$ & Stable & 95\%+ & Report directly \\
-\hline
-10--20\% & Acceptable & 85--90\% & Report with caution \\
-\hline
-$> 20\%$ & Unstable & $< 85\%$ & Investigate or rerun \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsection{Unit Consistency}
-
-All measurements in this report use consistent units:
+Accessibility tests measure WCAG 2.1 AA compliance and use the specification-level `ok` field from Playwright's report.json:
 
 \begin{itemize}
-  \item \textbf{Internal calculations}: Milliseconds (ms) for precision
-  \item \textbf{Reported values}: Seconds (s) for readability
-  \item \textbf{Conversion}: 1 second = 1000 milliseconds
-  \item \textbf{Stability analysis (CV)}: Unit-agnostic percentage
+  \item \textbf{ok: true} = Test specification passed (conformity requirement met)
+  \item \textbf{ok: false} = Test specification failed (conformity requirement NOT met)
+  \item \textbf{Skipped} = Test was skipped (not executed due to data unavailability or test conditions)
 \end{itemize}
 
-\subsection{Saturation Analysis}
+Pass rates are calculated only from executed tests (pass + fail), with skipped tests tracked separately.
 
-Three complementary methods detect when additional test runs yield diminishing returns:
+\subsection{Performance Tests (All Other Tests)}
 
-\begin{enumerate}
-  \item \textbf{CV Trajectory}: Monitors coefficient of variation across runs
-  \item \textbf{Confidence Intervals}: Tracks CI width shrinkage (diminishing at $< 5\%$ improvement)
-  \item \textbf{Ranking Stability}: Detects when test ordering stabilizes (Spearman $> 0.95$)
-\end{enumerate}
+Performance metrics measure task completion times and efficiency. Stability is assessed using Coefficient of Variation (CV):
 
-\section{Test Key Reference}
+\[
+\text{CV} = \frac{\text{Standard Deviation}}{\text{Mean}} \times 100\%
+\]
 
-\subsection{Accessibility (A11Y-0X)}
-Tests WCAG 2.1 AA compliance: color contrast, keyboard navigation, ARIA labels, focus indicators.
+\begin{itemize}
+  \item \textbf{Stable} (CV $\leq$ 10\%): Measurements are consistent and reliable
+  \item \textbf{Acceptable} (10\% $<$ CV $\leq$ 20\%): Measurements show moderate variability
+  \item \textbf{Unstable} (CV $>$ 20\%): High variability; recommend additional test runs
+\end{itemize}
 
-\subsection{Effectiveness (EFF-0X)}
-Measures task completion success rates and ability to use core application features.
+\section{Test Categories}
 
-\subsection{Efficiency (EFCY-0X)}
-Time-based performance metrics measured in seconds, including interaction responsiveness.
+\subsection{Accessibility (A11Y)}
 
-\subsection{Error Recovery (ERROR-0X)}
-Evaluates graceful error handling and recovery from edge cases.
+WCAG 2.1 AA Level compliance testing:
 
-\subsection{Learnability (LEARN-0X)}
-Measures first-time user success rates and feature discoverability in seconds.
+\begin{itemize}
+  \item A11Y-01: No critical or serious violations (initial load)
+  \item A11Y-02: No violations after interaction
+  \item A11Y-03: Color contrast ratios meet WCAG AA standards
+  \item A11Y-04: ARIA labels on interactive elements
+  \item A11Y-05: Logical tab order for keyboard navigation
+  \item A11Y-06: Focus indicators visible on all interactive elements
+  \item A11Y-07: Keyboard-only workflow performance
+\end{itemize}
 
-\subsection{Satisfaction (SAT-0X)}
-Quantifies user satisfaction through experience quality indicators.
+\subsection{Effectiveness (EFF)}
 
-\subsection{Domain Workflows}
+Task success and data access metrics.
 
-\subsubsection{Workflow (WRKFLW-0X)}
-General forensics analysis workflows in seconds.
+\subsection{Efficiency (EFCY)}
 
-\subsubsection{Shared Memory (SHMEM-0X)}
-Shared memory analysis and cross-process identification features.
+Performance metrics for common workflows.
 
-\subsubsection{Forensics Detection (DF-0X)}
-Suspicious process and malware detection capabilities.
+\subsection{Error Recovery (ERROR)}
 
-\subsection{Widget Management (WIDGET-0X)}
-Interactive component responsiveness, collapse/expand, drag-and-drop, resize functionality.
+Robustness and error handling capabilities.
 
-\subsection{User Profiles}
+\subsection{Learnability (LEARN)}
 
-\subsubsection{Analyst (ANALYST-0X)}
-Advanced workflows for digital forensics experts, measured in seconds.
+First-time user success and feature discoverability.
 
-\subsubsection{Student (STUDENT-0X)}
-Learning workflows for first-time users and students, measured in seconds.
+\subsection{Satisfaction (SAT)}
+
+User experience quality and satisfaction metrics.
+
+\subsection{Domain Workflows (WRKFLW, SHMEM, DF)}
+
+Domain-specific forensics analysis workflows.
+
+\subsection{User Profiles (ANALYST, STUDENT)}
+
+User-profile-specific task performance.
+
+\subsection{Widget Management (WIDGET)}
+
+Interactive component functionality and responsiveness.
 
 \end{document}

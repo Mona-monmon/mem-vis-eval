@@ -3,18 +3,25 @@ import * as path from 'path';
 
 interface TestResult {
   title: string;
-  duration: number; // Stored in milliseconds
-  status: 'pass' | 'fail';
+  duration: number;
+  status: 'pass' | 'fail' | 'skipped';
+  specOk?: boolean;
 }
 
 interface AggregatedTest {
   testKey: string;
   metric: string;
   benchmark: string;
-  durations: number[]; // Milliseconds
-  average: number;     // Milliseconds
-  stdDev: number;      // Milliseconds
-  cv: number;          // Percentage
+  durations: number[];
+  average: number;
+  stdDev: number;
+  cv: number;
+  passCount?: number;
+  skipCount?: number;
+  failCount?: number;
+  passRate?: number;
+  skipRate?: number;
+  isConformity?: boolean;
 }
 
 interface CategoryMetrics {
@@ -51,29 +58,34 @@ interface TableData {
   saturation?: SaturationAnalysis;
 }
 
-// Test categorization by functional area
 const TEST_CATEGORIES = {
   accessibility: {
     name: 'Accessibility',
     tests: {
-      'A11Y-01': { metric: 'Critical Violations Count', benchmark: '0', unit: 'count' },
-      'A11Y-02': { metric: 'Serious Violations Count', benchmark: '0', unit: 'count' },
-      'A11Y-03': { metric: 'Color Contrast Compliance', benchmark: '100\\%', unit: 'percent' },
-      'A11Y-04': { metric: 'ARIA Labels Present', benchmark: '100\\%', unit: 'percent' },
-      'A11Y-05': { metric: 'Tab Order Logical', benchmark: '100\\%', unit: 'percent' },
-      'A11Y-06': { metric: 'Focus Indicators Visible', benchmark: '100\\%', unit: 'percent' },
-      'A11Y-07': { metric: 'Keyboard Workflow Complete', benchmark: '100\\%', unit: 'percent' }
+      'A11Y-01': { 
+        metric: 'No critical or serious violations (initial)', 
+        benchmark: '0 critical (2 serious: color-contrast, scrollable-region)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-02': { metric: 'No violations after interaction', benchmark: '0 viol.', unit: 'pass/fail', type: 'conformity' },
+      'A11Y-03': { metric: 'Color contrast ratios meet WCAG AA', benchmark: '0 viol.', unit: 'pass/fail', type: 'conformity' },
+      'A11Y-04': { metric: 'ARIA labels present on interactive elements', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
+      'A11Y-05': { metric: 'Tab order is logical', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
+      'A11Y-06': { metric: 'Focus indicators visible', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
+      'A11Y-07': { metric: 'Keyboard-only workflow completes', benchmark: '100%', unit: 'seconds', type: 'performance' }
     }
   },
   effectiveness: {
     name: 'Effectiveness',
     tests: {
-      'EFF-01': { metric: 'Load Memory Dump Success', benchmark: '80\\%+', unit: 'percent' },
-      'EFF-02': { metric: 'Identify Suspicious Processes', benchmark: '80\\%+', unit: 'percent' },
-      'EFF-03': { metric: 'Drill Down Process Details', benchmark: '80\\%+', unit: 'percent' },
+      'EFF-01': { metric: 'Load Memory Dump Success', benchmark: '80%+', unit: 'percent' },
+      'EFF-02': { metric: 'Identify Suspicious Processes', benchmark: '80%+', unit: 'percent' },
+      'EFF-03': { metric: 'Drill Down Process Details', benchmark: '80%+', unit: 'percent' },
       'EFF-04': { metric: 'Details Panel Completeness', benchmark: '', unit: 'seconds' },
       'EFF-05': { metric: 'Tooltip Info Completeness', benchmark: '', unit: 'seconds' },
-      'EFF-06': { metric: 'Error Resilience Success', benchmark: '80\\%+', unit: 'percent' }
+      'EFF-06': { metric: 'Handle Missing Data Gracefully', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
+      'EFF-07': { metric: 'State Persistence Across Navigation', benchmark: '100%', unit: 'pass/fail', type: 'conformity' }
     }
   },
   efficiency: {
@@ -92,16 +104,16 @@ const TEST_CATEGORIES = {
     name: 'Error Recovery',
     tests: {
       'ERROR-01': { metric: 'Wrong Selection Recovery', benchmark: '', unit: 'seconds' },
-      'ERROR-02': { metric: 'Error Message Clarity', benchmark: '100\\%', unit: 'percent' },
-      'ERROR-03': { metric: 'Crash-Free Rate', benchmark: '100\\%', unit: 'percent' },
-      'ERROR-04': { metric: 'Invalid State Recovery', benchmark: '100\\%', unit: 'percent' },
-      'ERROR-05': { metric: 'Graceful Degradation', benchmark: '100\\%', unit: 'percent' }
+      'ERROR-02': { metric: 'Error Message Clarity', benchmark: '100%', unit: 'percent' },
+      'ERROR-03': { metric: 'Crash-Free Rate', benchmark: '100%', unit: 'percent' },
+      'ERROR-04': { metric: 'Invalid State Recovery', benchmark: '100%', unit: 'percent' },
+      'ERROR-05': { metric: 'Graceful Degradation', benchmark: '100%', unit: 'percent' }
     }
   },
   learnability: {
     name: 'Learnability',
     tests: {
-      'LEARN-01': { metric: 'First-Time User Success', benchmark: '70\\%+', unit: 'percent' },
+      'LEARN-01': { metric: 'First-Time User Success', benchmark: '70%+', unit: 'percent' },
       'LEARN-02': { metric: 'Image Dropdown Discovery', benchmark: '5s or less', unit: 'seconds' },
       'LEARN-03': { metric: 'Tooltip Helpfulness Rating', benchmark: '', unit: 'seconds' },
       'LEARN-04': { metric: 'Visual Feedback Clarity', benchmark: '', unit: 'seconds' },
@@ -113,10 +125,10 @@ const TEST_CATEGORIES = {
   satisfaction: {
     name: 'Satisfaction',
     tests: {
-      'SAT-01': { metric: 'Frustration-Free Completion', benchmark: '100\\%', unit: 'percent' },
+      'SAT-01': { metric: 'Frustration-Free Completion', benchmark: '100%', unit: 'percent' },
       'SAT-02': { metric: 'Confidence Score', benchmark: '80+', unit: 'score' },
       'SAT-03': { metric: 'Perceived Ease', benchmark: '6+', unit: 'score' },
-      'SAT-04': { metric: 'Error-Free Execution', benchmark: '100\\%', unit: 'percent' },
+      'SAT-04': { metric: 'Error-Free Execution', benchmark: '100%', unit: 'percent' },
       'SAT-05': { metric: 'UI Consistency Score', benchmark: '90+', unit: 'score' },
       'SAT-06': { metric: 'Aesthetic Score', benchmark: '80+', unit: 'score' }
     }
@@ -124,34 +136,29 @@ const TEST_CATEGORIES = {
   domainWorkflows: {
     name: 'Domain Workflows',
     tests: {
-      // Workflow subgroup
       'WRKFLW-01': { metric: 'Suspicious Region Analysis', benchmark: '', unit: 'seconds' },
       'WRKFLW-02': { metric: 'Memory Range Exploration', benchmark: '', unit: 'seconds' },
       'WRKFLW-03': { metric: 'Multi-Region Analysis', benchmark: '', unit: 'seconds' },
       'WRKFLW-04': { metric: 'Hidden Process Identification', benchmark: '', unit: 'seconds' },
-      // Shared Memory subgroup
-      'SHMEM-01': { metric: 'Shared Memory Filter Works', benchmark: '100\\%', unit: 'percent' },
-      'SHMEM-02': { metric: 'Sharing PIDs List Available', benchmark: '100\\%', unit: 'percent' },
-      'SHMEM-03': { metric: 'ControlArea Display Rate', benchmark: '100\\%', unit: 'percent' },
-      'SHMEM-04': { metric: 'Offset Display Rate', benchmark: '100\\%', unit: 'percent' },
-      'SHMEM-05': { metric: 'Cross-Process Sharing ID', benchmark: '100\\%', unit: 'percent' },
-      // Forensics Detection subgroup
-      'DF-01': { metric: 'Suspicious Visual Indicator', benchmark: '100\\%', unit: 'percent' },
-      'DF-02': { metric: 'Suspicious Label Display', benchmark: '100\\%', unit: 'percent' },
-      'DF-03': { metric: 'Suspicious Filter Isolation', benchmark: '100\\%', unit: 'percent' },
-      'DF-04': { metric: 'Base Address Display Rate', benchmark: '100\\%', unit: 'percent' },
-      'DF-05': { metric: 'Malicious Pattern Preview', benchmark: '100\\%', unit: 'percent' }
+      'SHMEM-01': { metric: 'Shared Memory Filter Works', benchmark: '100%', unit: 'percent' },
+      'SHMEM-02': { metric: 'Sharing PIDs List Available', benchmark: '100%', unit: 'percent' },
+      'SHMEM-03': { metric: 'ControlArea Display Rate', benchmark: '100%', unit: 'percent' },
+      'SHMEM-04': { metric: 'Offset Display Rate', benchmark: '100%', unit: 'percent' },
+      'SHMEM-05': { metric: 'Cross-Process Sharing ID', benchmark: '100%', unit: 'percent' },
+      'DF-01': { metric: 'Suspicious Visual Indicator', benchmark: '100%', unit: 'percent' },
+      'DF-02': { metric: 'Suspicious Label Display', benchmark: '100%', unit: 'percent' },
+      'DF-03': { metric: 'Suspicious Filter Isolation', benchmark: '100%', unit: 'percent' },
+      'DF-04': { metric: 'Base Address Display Rate', benchmark: '100%', unit: 'percent' },
+      'DF-05': { metric: 'Malicious Pattern Preview', benchmark: '100%', unit: 'percent' }
     }
   },
   userProfiles: {
     name: 'User Profiles',
     tests: {
-      // Analyst profile
       'ANALYST-01': { metric: 'Suspicious Region ID Speed', benchmark: '', unit: 'seconds' },
       'ANALYST-02': { metric: 'Multi-Process Analysis Time', benchmark: '', unit: 'seconds' },
       'ANALYST-03': { metric: 'Advanced Filter Workflow', benchmark: '', unit: 'seconds' },
       'ANALYST-04': { metric: 'Shared Memory Analysis', benchmark: '', unit: 'seconds' },
-      // Student profile
       'STUDENT-01': { metric: 'Student Exploratory Time', benchmark: '', unit: 'seconds' },
       'STUDENT-02': { metric: 'Legend Learning Time', benchmark: '', unit: 'seconds' },
       'STUDENT-03': { metric: 'Trial and Error Time', benchmark: '', unit: 'seconds' },
@@ -161,11 +168,11 @@ const TEST_CATEGORIES = {
   widgetManagement: {
     name: 'Widget Management',
     tests: {
-      'WIDGET-01': { metric: 'Widget Collapse/Expand', benchmark: '100\\%', unit: 'percent' },
-      'WIDGET-02': { metric: 'Drag and Reposition', benchmark: '100\\%', unit: 'percent' },
-      'WIDGET-03': { metric: 'Resize Success', benchmark: '100\\%', unit: 'percent' },
-      'WIDGET-04': { metric: 'Functionality After Manip', benchmark: '100\\%', unit: 'percent' },
-      'WIDGET-05': { metric: 'Widgets Visible Response', benchmark: '100\\%', unit: 'percent' }
+      'WIDGET-01': { metric: 'Widget Collapse/Expand', benchmark: '100%', unit: 'percent' },
+      'WIDGET-02': { metric: 'Drag and Reposition', benchmark: '100%', unit: 'percent' },
+      'WIDGET-03': { metric: 'Resize Success', benchmark: '100%', unit: 'percent' },
+      'WIDGET-04': { metric: 'Functionality After Manip', benchmark: '100%', unit: 'percent' },
+      'WIDGET-05': { metric: 'Widgets Visible Response', benchmark: '100%', unit: 'percent' }
     }
   }
 };
@@ -181,19 +188,16 @@ function buildTestTitleMap() {
 }
 
 function extractTestKey(testTitle: string): string | null {
-  // Try exact match first
   for (const key of Object.keys(TEST_TITLE_MAP)) {
     if (testTitle.includes(key)) {
       return key;
     }
   }
 
-  // Fallback: extract pattern like "A11Y-01", "EFF-01", etc.
   const match = testTitle.match(/(A11Y|EFF|EFCY|ERROR|SAT|LEARN|WRKFLW|SHMEM|DF|WIDGET|ANALYST|STUDENT)-\d{2}/);
   return match ? match[0] : null;
 }
 
-// Sanitize text for LaTeX
 function sanitizeLatexText(text: string): string {
   return text
     .replace(/&/g, '\\&')
@@ -223,13 +227,28 @@ async function parseJsonReport(reportPath: string): Promise<TestResult[]> {
                   const test = spec.tests[0];
                   if (test.results && test.results.length > 0) {
                     const result = test.results[0];
-                    // ✅ Keep as milliseconds from JSON
                     const durationMs = result.duration || 0;
+
+                    // Extract test key to identify accessibility tests
+                    const testKey = extractTestKey(spec.title);
+                    const isA11yTest = testKey?.startsWith('A11Y-') || false;
+
+                    // For A11Y tests, use spec.ok from report.json
+                    // For other tests, use result.status
+                    let status: 'pass' | 'fail' | 'skipped';
+                    if (isA11yTest) {
+                      // Use spec.ok for A11Y tests: true = pass, false = fail
+                      status = spec.ok ? 'pass' : 'fail';
+                    } else {
+                      // Use result.status for other tests
+                      status = result.status === 'passed' ? 'pass' : result.status === 'skipped' ? 'skipped' : 'fail';
+                    }
 
                     results.push({
                       title: spec.title || 'unknown',
-                      duration: durationMs, // Store in milliseconds
-                      status: result.status === 'passed' ? 'pass' : 'fail'
+                      duration: durationMs,
+                      status,
+                      specOk: spec.ok
                     });
                   }
                 }
@@ -258,6 +277,27 @@ function calculateStats(values: number[]): { mean: number; stdDev: number; cv: n
   return { mean, stdDev, cv };
 }
 
+function calculatePassSkipFailStats(statuses: ('pass' | 'fail' | 'skipped')[]): {
+  passCount: number;
+  skipCount: number;
+  failCount: number;
+  passRate: number;
+  skipRate: number;
+} {
+  if (statuses.length === 0) return { passCount: 0, skipCount: 0, failCount: 0, passRate: 0, skipRate: 0 };
+
+  const passCount = statuses.filter(s => s === 'pass').length;
+  const skipCount = statuses.filter(s => s === 'skipped').length;
+  const failCount = statuses.filter(s => s === 'fail').length;
+
+  // Calculate pass rate only from executed tests (not skipped)
+  const executedCount = passCount + failCount;
+  const passRate = executedCount > 0 ? (passCount / executedCount) * 100 : 0;
+  const skipRate = (skipCount / statuses.length) * 100;
+
+  return { passCount, skipCount, failCount, passRate, skipRate };
+}
+
 function assessStability(categories: CategoryMetrics[]): StabilityAssessment {
   let totalTests = 0;
   let stableCount = 0;
@@ -269,9 +309,11 @@ function assessStability(categories: CategoryMetrics[]): StabilityAssessment {
   for (const category of categories) {
     for (const test of category.tests) {
       totalTests++;
-      if (test.cv <= 10) {
+      const cvValue = test.cv || 0;
+
+      if (cvValue <= 10) {
         stableCount++;
-      } else if (test.cv <= 20) {
+      } else if (cvValue <= 20) {
         acceptableCount++;
         acceptableTestKeys.push(test.testKey);
       } else {
@@ -281,27 +323,27 @@ function assessStability(categories: CategoryMetrics[]): StabilityAssessment {
     }
   }
 
-  const stablePercent = (stableCount / totalTests) * 100;
-  const acceptablePercent = (acceptableCount / totalTests) * 100;
-  const unstablePercent = (unstableCount / totalTests) * 100;
+  const stablePercent = totalTests > 0 ? (stableCount / totalTests) * 100 : 0;
+  const acceptablePercent = totalTests > 0 ? (acceptableCount / totalTests) * 100 : 0;
+  const unstablePercent = totalTests > 0 ? (unstableCount / totalTests) * 100 : 0;
 
   let recommendation = '';
   let riskLevel: 'low' | 'medium' | 'high' = 'low';
 
   if (stablePercent >= 95 && unstableCount === 0) {
-    recommendation = `EXCELLENT --- ${stablePercent.toFixed(1)}\\% stable (${stableCount}/${totalTests}), no unstable tests. Results are highly reliable for reporting.`;
+    recommendation = `EXCELLENT --- ${stablePercent.toFixed(1)}% stable (${stableCount}/${totalTests}), no unstable tests. Results are highly reliable for reporting.`;
     riskLevel = 'low';
   } else if (stablePercent >= 85 && unstablePercent <= 3) {
-    recommendation = `ACCEPTABLE --- ${stablePercent.toFixed(1)}\\% stable (${stableCount}/${totalTests}), ${unstablePercent.toFixed(1)}\\% unstable (${unstableCount}/${totalTests}). Can report with caution. Unstable: ${unstableTestKeys.length > 0 ? unstableTestKeys.join(', ') : 'none'}.`;
+    recommendation = `ACCEPTABLE --- ${stablePercent.toFixed(1)}% stable (${stableCount}/${totalTests}), ${unstablePercent.toFixed(1)}% unstable (${unstableCount}/${totalTests}). Can report with confidence.`;
     riskLevel = 'low';
   } else if (stablePercent >= 75 && unstablePercent <= 5) {
-    recommendation = `BORDERLINE --- ${stablePercent.toFixed(1)}\\% stable (${stableCount}/${totalTests}), ${acceptablePercent.toFixed(1)}\\% acceptable. Recommend 1--2 additional runs.`;
+    recommendation = `BORDERLINE --- ${stablePercent.toFixed(1)}% stable (${stableCount}/${totalTests}), ${acceptablePercent.toFixed(1)}% acceptable. Recommend 1-2 additional runs.`;
     riskLevel = 'medium';
   } else if (stablePercent >= 70) {
-    recommendation = `NEEDS MORE RUNS --- ${stablePercent.toFixed(1)}\\% stable. Too much variability across ${acceptableCount + unstableCount} tests. Recommend 2--3 additional runs.`;
+    recommendation = `NEEDS MORE RUNS --- ${stablePercent.toFixed(1)}% stable. Too much variability across ${acceptableCount + unstableCount} tests. Recommend 2-3 additional runs.`;
     riskLevel = 'medium';
   } else {
-    recommendation = `INSUFFICIENT STABILITY --- Only ${stablePercent.toFixed(1)}\\% stable. High variability detected. Recommend 3--5 additional runs.`;
+    recommendation = `INSUFFICIENT STABILITY --- Only ${stablePercent.toFixed(1)}% stable. High variability detected. Recommend 3-5 additional runs.`;
     riskLevel = 'high';
   }
 
@@ -324,7 +366,6 @@ function detectSaturationCV(trajectory: number[]): number {
     const slope1 = Math.abs(trajectory[i - 1] - trajectory[i - 2]);
     const slope2 = Math.abs(trajectory[i] - trajectory[i - 1]);
 
-    // If improvement rate drops by 80%+, we're saturated
     if (slope1 > 0 && slope2 / slope1 < 0.2) {
       return i;
     }
@@ -338,7 +379,7 @@ function calculateConfidenceIntervals(
   runCount: number,
   confidenceLevel: number = 0.95
 ): { testKey: string; ciWidth: number }[] {
-  const zScore = 1.96; // 95% confidence
+  const zScore = 1.96;
 
   return tests.map(test => {
     const stdError = test.stdDev / Math.sqrt(runCount);
@@ -366,17 +407,16 @@ function detectCISaturation(tables: TableData[]): number {
     ciWidths.push(widths);
   }
 
-  // Calculate mean CI width per run count
   const meanWidths = ciWidths.map(widths =>
-    widths.reduce((a, b) => a + b) / widths.length
+    widths.length > 0 ? widths.reduce((a, b) => a + b) / widths.length : 0
   );
 
-  // Find where width reduction slows dramatically
   for (let i = 1; i < meanWidths.length; i++) {
-    const reduction = (meanWidths[i - 1] - meanWidths[i]) / meanWidths[i - 1];
-    if (reduction < 0.05) {
-      // < 5% improvement
-      return i;
+    if (meanWidths[i - 1] > 0) {
+      const reduction = (meanWidths[i - 1] - meanWidths[i]) / meanWidths[i - 1];
+      if (reduction < 0.05) {
+        return i;
+      }
     }
   }
 
@@ -386,7 +426,6 @@ function detectCISaturation(tables: TableData[]): number {
 function rankingStability(rank1: string[], rank2: string[]): number {
   if (rank1.length === 0) return 0;
 
-  // Calculate Spearman's rank correlation
   let concordant = 0;
   for (let i = 0; i < Math.min(rank1.length, rank2.length); i++) {
     if (rank1[i] === rank2[i]) concordant++;
@@ -409,18 +448,14 @@ function detectRankSaturation(tables: TableData[]): number {
       }
     }
 
-    // Sort by average duration (descending)
     const ranked = allTests.sort((a, b) => b.average - a.average).map(t => t.testKey);
-
     rankings.push(ranked);
   }
 
-  // Find where ranking stabilizes
   for (let i = 2; i < rankings.length; i++) {
     const stability1 = rankingStability(rankings[i - 2], rankings[i - 1]);
     const stability2 = rankingStability(rankings[i - 1], rankings[i]);
 
-    // If stability > 95%, ranking is stable
     if (stability2 > 0.95) {
       return i;
     }
@@ -430,7 +465,6 @@ function detectRankSaturation(tables: TableData[]): number {
 }
 
 async function analyzeSaturation(tables: TableData[]): Promise<SaturationAnalysis> {
-  // 1. CV Trajectory
   const cvTrajectory = tables.map(table => {
     let totalCV = 0;
     let count = 0;
@@ -440,28 +474,27 @@ async function analyzeSaturation(tables: TableData[]): Promise<SaturationAnalysi
         count++;
       }
     }
-    return totalCV / count;
+    return count > 0 ? totalCV / count : 0;
   });
 
-  // 2. Stability Indices
   const stabilityIndices = tables.map(table => {
     const { stable, acceptable, total } = table.overallStability;
-    return (stable * 100 + acceptable * 50) / total;
+    return total > 0 ? (stable * 100 + acceptable * 50) / total : 0;
   });
 
-  // 3. Detect saturation points
   const saturationPointCV = detectSaturationCV(cvTrajectory);
   const saturationPointCI = detectCISaturation(tables);
   const saturationPointRank = detectRankSaturation(tables);
 
-  // Vote on saturation
   const saturationVotes = [saturationPointCV, saturationPointCI, saturationPointRank].filter(p => p > 0);
-  const recommendedRuns = Math.round(saturationVotes.reduce((a, b) => a + b) / saturationVotes.length);
+  const recommendedRuns = saturationVotes.length > 0
+    ? Math.round(saturationVotes.reduce((a, b) => a + b) / saturationVotes.length)
+    : tables.length;
 
   const confidenceValues = saturationVotes.map(p =>
     Math.abs(p - recommendedRuns) <= 1 ? 0.9 : 0.6
   );
-  const confidence = Math.min(...confidenceValues);
+  const confidence = confidenceValues.length > 0 ? Math.min(...confidenceValues) : 0.5;
 
   let explanation = '';
   if (confidence >= 0.85) {
@@ -482,6 +515,388 @@ async function analyzeSaturation(tables: TableData[]): Promise<SaturationAnalysi
     confidenceLevel: confidence >= 0.85 ? 'HIGH' : confidence >= 0.7 ? 'MEDIUM' : 'LOW',
     explanation
   };
+}
+
+function generateLatexDocument(tables: TableData[]): string {
+  let latex = `\\documentclass[landscape]{article}
+\\usepackage{geometry}
+\\geometry{margin=0.4in, top=0.4in, bottom=0.4in}
+\\usepackage{booktabs}
+\\usepackage[table]{xcolor}
+\\usepackage{array}
+\\usepackage{longtable}
+\\usepackage{fancyhdr}
+\\usepackage{amsmath}
+\\usepackage[hidelinks]{hyperref}
+\\usepackage{amssymb}
+
+\\definecolor{darkgreen}{RGB}{34,139,34}
+\\definecolor{darkorange}{RGB}{255,165,0}
+\\definecolor{darkred}{RGB}{220,20,60}
+\\definecolor{lightgray}{gray}{0.95}
+\\definecolor{lightblue}{RGB}{173,216,230}
+
+\\pagestyle{fancy}
+\\fancyhead[C]{Usability Metrics Report}
+\\fancyfoot[C]{\\thepage}
+
+\\setlength{\\arraycolsep}{2pt}
+\\renewcommand{\\arraystretch}{1.1}
+\\setlength{\\LTpost}{0pt}
+
+\\begin{document}
+
+\\title{Usability Evaluation: Aggregated Performance Metrics}
+\\author{}
+\\date{\\today}
+\\maketitle
+
+\\section*{Executive Summary}
+
+This report aggregates usability test results across multiple test runs. Accessibility tests (A11Y-01 through A11Y-06) measure WCAG 2.1 AA conformity using the specification-level status (ok: true/false) from the test report. All other performance metrics are expressed in \\textbf{seconds (s)}.
+
+\\subsection*{Accessibility Conformity Tests (A11Y-01 to A11Y-06)}
+
+These tests measure WCAG 2.1 AA compliance and report binary pass/fail/skip outcomes based on the \`ok\` field in report.json:
+
+\\begin{table}[ht]
+\\centering
+\\begin{tabular}{|l|l|l|}
+\\hline
+\\rowcolor{white} \\textbf{Spec ok Value} & \\textbf{Result} & \\textbf{Meaning} \\\\
+\\hline
+\\rowcolor{white} \\cellcolor{lightgray} true & ✅ PASS & Test spec passed \\\\
+\\hline
+\\rowcolor{red!15} false & ❌ FAIL & Test spec failed \\\\
+\\hline
+\\rowcolor{lightblue} skipped & ⊘ N/A & Test was skipped \\\\
+\\hline
+\\end{tabular}
+\\end{table}
+
+\\subsection*{Pass Rate Calculation}
+
+For accessibility conformity tests:
+\\begin{itemize}
+  \\item \\textbf{Pass Rate} = (Passed Tests / (Passed + Failed)) $\\times$ 100\\%
+  \\item \\textbf{Skip Rate} = (Skipped Tests / Total Tests) $\\times$ 100\\%
+  \\item Skipped tests are tracked separately and excluded from pass rate calculation
+\\end{itemize}
+
+\\subsection*{Color Legend for Performance Test Stability}
+
+\\begin{table}[ht]
+\\centering
+\\begin{tabular}{|l|l|l|}
+\\hline
+\\rowcolor{white} \\textbf{Row Color} & \\textbf{CV Range} & \\textbf{Meaning} \\\\
+\\hline
+\\rowcolor{white} \\cellcolor{lightgray} None (white) & CV $\\leq$ 10\\% & \\textbf{Stable} --- Highly reliable \\\\
+\\hline
+\\rowcolor{orange!15} Orange tint & CV 10--20\\% & \\textbf{Acceptable} --- Usable with caution \\\\
+\\hline
+\\rowcolor{red!15} Red tint & CV $>$ 20\\% & \\textbf{Unstable} --- Recommend more runs \\\\
+\\hline
+\\end{tabular}
+\\end{table}
+
+\\clearpage
+\\tableofcontents
+\\clearpage
+
+`;
+
+  for (let tableIdx = 0; tableIdx < tables.length; tableIdx++) {
+    const table = tables[tableIdx];
+    latex += generateTableSection(table, tableIdx + 1);
+
+    if (tableIdx < tables.length - 1) {
+      latex += `\\clearpage\n\n`;
+    }
+  }
+
+  latex += `
+\\clearpage
+\\appendix
+\\section{Measurement Methodology}
+
+\\subsection{Accessibility Conformity Tests (A11Y-01 through A11Y-06)}
+
+Accessibility tests measure WCAG 2.1 AA compliance and use the specification-level \`ok\` field from Playwright's report.json:
+
+\\begin{itemize}
+  \\item \\textbf{ok: true} = Test specification passed (conformity requirement met)
+  \\item \\textbf{ok: false} = Test specification failed (conformity requirement NOT met)
+  \\item \\textbf{Skipped} = Test was skipped (not executed due to data unavailability or test conditions)
+\\end{itemize}
+
+Pass rates are calculated only from executed tests (pass + fail), with skipped tests tracked separately.
+
+\\subsection{Performance Tests (All Other Tests)}
+
+Performance metrics measure task completion times and efficiency. Stability is assessed using Coefficient of Variation (CV):
+
+\\[
+\\text{CV} = \\frac{\\text{Standard Deviation}}{\\text{Mean}} \\times 100\\%
+\\]
+
+\\begin{itemize}
+  \\item \\textbf{Stable} (CV $\\leq$ 10\\%): Measurements are consistent and reliable
+  \\item \\textbf{Acceptable} (10\\% $<$ CV $\\leq$ 20\\%): Measurements show moderate variability
+  \\item \\textbf{Unstable} (CV $>$ 20\\%): High variability; recommend additional test runs
+\\end{itemize}
+
+\\section{Test Categories}
+
+\\subsection{Accessibility (A11Y)}
+
+WCAG 2.1 AA Level compliance testing:
+
+\\begin{itemize}
+  \\item A11Y-01: No critical or serious violations (initial load)
+  \\item A11Y-02: No violations after interaction
+  \\item A11Y-03: Color contrast ratios meet WCAG AA standards
+  \\item A11Y-04: ARIA labels on interactive elements
+  \\item A11Y-05: Logical tab order for keyboard navigation
+  \\item A11Y-06: Focus indicators visible on all interactive elements
+  \\item A11Y-07: Keyboard-only workflow performance
+\\end{itemize}
+
+\\subsection{Effectiveness (EFF)}
+
+Task success and data access metrics.
+
+\\subsection{Efficiency (EFCY)}
+
+Performance metrics for common workflows.
+
+\\subsection{Error Recovery (ERROR)}
+
+Robustness and error handling capabilities.
+
+\\subsection{Learnability (LEARN)}
+
+First-time user success and feature discoverability.
+
+\\subsection{Satisfaction (SAT)}
+
+User experience quality and satisfaction metrics.
+
+\\subsection{Domain Workflows (WRKFLW, SHMEM, DF)}
+
+Domain-specific forensics analysis workflows.
+
+\\subsection{User Profiles (ANALYST, STUDENT)}
+
+User-profile-specific task performance.
+
+\\subsection{Widget Management (WIDGET)}
+
+Interactive component functionality and responsiveness.
+
+\\end{document}
+`;
+
+  return latex;
+}
+function generateTableSection(table: TableData, runIndex: number): string {
+  let latex = `\\section{Run ${runIndex}: ${table.runCount} Test Run(s)}
+
+`;
+
+  for (const category of table.categories) {
+    latex += `\\subsection{${sanitizeLatexText(category.category)}}
+
+\\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\\hline
+\\rowcolor{white}
+\\textbf{Test ID} & \\textbf{Metric} & \\textbf{Benchmark} & \\textbf{Measure} & \\textbf{Value} & \\textbf{Stability} \\\\
+\\hline
+\\endhead
+
+`;
+
+    for (const test of category.tests) {
+      let rowColor = '';
+      let measureValue = '';
+      let measureLabel = '';
+      let stabilityLabel = '';
+
+      if (test.isConformity) {
+        // Accessibility conformity test
+        const passRateStr = test.passRate?.toFixed(1) || '0.0';
+        const skipRateStr = test.skipRate?.toFixed(1) || '0.0';
+
+        // Determine row color based on pass rate
+        if (test.passRate === 100) {
+          rowColor = 'white';
+          stabilityLabel = '✅ 100\\%';
+        } else if (test.passRate && test.passRate >= 50) {
+          rowColor = 'orange!15';
+          stabilityLabel = '⚠️  Mixed';
+        } else {
+          rowColor = 'red!15';
+          stabilityLabel = '❌ 0\\%';
+        }
+
+        let skipStr = '';
+        if (test.skipCount && test.skipCount > 0) {
+          skipStr = ` (${test.skipCount} skip)`;
+        }
+
+        measureValue = `${test.passCount}P/${test.failCount}F${skipStr}`;
+        measureLabel = 'Pass/Fail';
+      } else {
+        // Performance test
+        const avg = test.average / 1000; // Convert ms to seconds
+        const stdDev = test.stdDev / 1000;
+
+        if (test.cv <= 10) {
+          rowColor = 'white';
+        } else if (test.cv <= 20) {
+          rowColor = 'orange!15';
+        } else {
+          rowColor = 'red!15';
+        }
+
+        measureValue = `${avg.toFixed(2)}s`;
+        stabilityLabel = `${test.cv.toFixed(1)}\\%`;
+        measureLabel = 'Avg';
+      }
+
+      latex += `\\rowcolor{${rowColor}}
+${sanitizeLatexText(test.testKey)} & ${sanitizeLatexText(test.metric)} & ${sanitizeLatexText(test.benchmark)} & ${measureLabel} & ${measureValue} & ${stabilityLabel} \\\\
+\\hline
+`;
+    }
+
+    latex += `\\end{longtable}
+
+`;
+  }
+
+  // Add stability summary
+  const { stable, acceptable, unstable, total, recommendation, riskLevel } = table.overallStability;
+  const stablePercent = total > 0 ? (stable / total) * 100 : 0;
+
+  latex += `\\subsection{Stability Assessment (${table.runCount} run(s))}
+
+\\textbf{Overall Statistics:}
+
+\\begin{itemize}
+  \\item Stable Tests (CV ≤ 10\\%): ${stable}/${total} (${stablePercent.toFixed(1)}\\%)
+  \\item Acceptable Tests (CV 10-20\\%): ${acceptable}/${total}
+  \\item Unstable Tests (CV > 20\\%): ${unstable}/${total}
+  \\item \\textbf{Risk Level}: ${riskLevel.toUpperCase()}
+\\end{itemize}
+
+\\textbf{Recommendation:}
+
+${sanitizeLatexText(recommendation)}
+
+`;
+
+  if (table.saturation) {
+    latex += `\\subsection{Saturation Analysis}
+
+\\begin{itemize}
+  \\item Recommended Runs: ${table.saturation.recommendedRuns}
+  \\item Confidence Level: ${table.saturation.confidenceLevel}
+  \\item ${sanitizeLatexText(table.saturation.explanation)}
+\\end{itemize}
+
+`;
+  }
+
+  return latex;
+}
+
+function generateCsvDocument(tables: TableData[]): string {
+  let csv = 'Run,Category,Test ID,Metric,Type,Pass Count,Fail Count,Skip Count,Pass Rate,Skip Rate,Average (s),Std Dev (s),CV (%)\\n';
+
+  for (const table of tables) {
+    for (const category of table.categories) {
+      for (const test of category.tests) {
+        const type = test.isConformity ? 'Conformity' : 'Performance';
+
+        if (test.isConformity) {
+          const passRate = test.passRate?.toFixed(1) || '0.0';
+          const skipRate = test.skipRate?.toFixed(1) || '0.0';
+          csv += `${table.runCount},"${category.category}","${test.testKey}","${test.metric}","${type}",${test.passCount},${test.failCount},${test.skipCount},"${passRate}%","${skipRate}%","---","---","---"\n`;
+        } else {
+          const avg = (test.average / 1000).toFixed(2);
+          const stdDev = (test.stdDev / 1000).toFixed(2);
+          const cv = test.cv.toFixed(1);
+          csv += `${table.runCount},"${category.category}","${test.testKey}","${test.metric}","${type}","---","---","---","---","---","${avg}","${stdDev}","${cv}%"\n`;
+        }
+      }
+    }
+  }
+
+  return csv;
+}
+
+function parseRunCounts(args: string[], allRuns: string[]): number[] {
+  if (args.length === 0) {
+    console.log('📊 Mode: All reports');
+    return [allRuns.length];
+  }
+
+  const isNumeric = args.every(arg => !isNaN(parseInt(arg, 10)));
+
+  if (isNumeric) {
+    const counts = args.map(arg => parseInt(arg, 10)).sort((a, b) => a - b);
+    console.log(`📊 Mode: Multiple checkpoints at ${counts.join(', ')} runs`);
+    return counts;
+  } else {
+    console.log('📊 Mode: Specific reports');
+    return [allRuns.length];
+  }
+}
+
+function printStabilitySummary(tables: TableData[]): void {
+  console.log('📊 Stability Analysis Summary:');
+  console.log('================================================\n');
+
+  for (const table of tables) {
+    console.log(`📈 For ${table.runCount} run(s):\n`);
+
+    const {
+      stable,
+      acceptable,
+      unstable,
+      total,
+      riskLevel,
+      unstableTestKeys,
+      acceptableTestKeys
+    } = table.overallStability;
+
+    console.log(`   Overall Statistics:`);
+    console.log(`   ✅ Stable (CV <= 10%):        ${stable}/${total} (${(stable / total * 100).toFixed(1)}%)`);
+    console.log(`   ⚠️  Acceptable (CV 10-20%):  ${acceptable}/${total} (${(acceptable / total * 100).toFixed(1)}%)`);
+    console.log(`   ❌ Unstable (CV > 20%):      ${unstable}/${total} (${(unstable / total * 100).toFixed(1)}%)\n`);
+
+    if (unstableTestKeys.length > 0) {
+      console.log(`   ⚠️  Unstable Tests: ${unstableTestKeys.join(', ')}\n`);
+    }
+
+    if (acceptableTestKeys.length > 0) {
+      console.log(`   ⚠️  Acceptable Tests: ${acceptableTestKeys.join(', ')}\n`);
+    }
+
+    console.log(`   Risk Level: ${riskLevel.toUpperCase()}\n`);
+
+    if (table.saturation) {
+      console.log(`   📊 SATURATION ANALYSIS:`);
+      console.log(
+        `   Recommended Test Runs: ${table.saturation.recommendedRuns} (Confidence: ${table.saturation.confidenceLevel})`
+      );
+      console.log(`   CV Saturation at: ${table.saturation.saturationPointCV} runs`);
+      console.log(`   CI Saturation at: ${table.saturation.saturationPointCI} runs`);
+      console.log(`   Rank Saturation at: ${table.saturation.saturationPointRank} runs`);
+      console.log(`   ${table.saturation.explanation}\n`);
+    }
+  }
 }
 
 async function aggregateReports(): Promise<void> {
@@ -557,27 +972,61 @@ async function aggregateReports(): Promise<void> {
 
         for (const [testKey, testInfo] of Object.entries(categoryData.tests)) {
           const durations: number[] = [];
+          const statuses: ('pass' | 'fail' | 'skipped')[] = [];
 
           for (const runResults of allResults) {
             for (const result of runResults) {
               const resultTestKey = extractTestKey(result.title);
               if (resultTestKey === testKey) {
-                durations.push(result.duration); // Milliseconds
+                durations.push(result.duration);
+                statuses.push(result.status);
               }
             }
           }
 
           if (durations.length > 0) {
             const { mean, stdDev, cv } = calculateStats(durations);
-            categoryMetrics.push({
+
+            // For A11Y tests, always treat as conformity tests
+            const isA11yTest = testKey.startsWith('A11Y-');
+            const isConformity = isA11yTest || (testInfo as any).type === 'conformity';
+
+            const aggregatedTest: AggregatedTest = {
               testKey,
               metric: testInfo.metric,
               benchmark: testInfo.benchmark,
               durations,
-              average: mean,    // Milliseconds
-              stdDev,           // Milliseconds
-              cv                // Percentage
-            });
+              average: mean,
+              stdDev,
+              cv,
+              isConformity
+            };
+
+            // Add pass/skip/fail stats for conformity tests
+            if (isConformity && statuses.length > 0) {
+              const { passCount, skipCount, failCount, passRate, skipRate } = calculatePassSkipFailStats(statuses);
+              aggregatedTest.passCount = passCount;
+              aggregatedTest.skipCount = skipCount;
+              aggregatedTest.failCount = failCount;
+              aggregatedTest.passRate = passRate;
+              aggregatedTest.skipRate = skipRate;
+
+              // Debug logging - show pass/fail/skip breakdown
+              let statusStr = `${passCount} pass, ${failCount} fail`;
+              if (skipCount > 0) {
+                statusStr += `, ${skipCount} skip`;
+              }
+              const passRateStr = passRate.toFixed(1);
+              const skipRateStr = skipRate.toFixed(1);
+
+              if (skipCount > 0) {
+                console.log(`   [${testKey}] ${statusStr} = ${passRateStr}% pass rate (${skipRateStr}% skipped)`);
+              } else {
+                console.log(`   [${testKey}] ${statusStr} = ${passRateStr}% pass rate`);
+              }
+            }
+
+            categoryMetrics.push(aggregatedTest);
           }
         }
 
@@ -637,9 +1086,18 @@ async function aggregateReports(): Promise<void> {
           testKey: test.testKey,
           metric: test.metric,
           benchmark: test.benchmark,
-          average: `${(test.average / 1000).toFixed(2)}s`,
-          stdDev: `${(test.stdDev / 1000).toFixed(2)}s`,
-          cv: `${test.cv.toFixed(2)}%`
+          type: test.isConformity ? 'conformity' : 'performance',
+          ...(test.isConformity ? {
+            passCount: test.passCount,
+            skipCount: test.skipCount,
+            failCount: test.failCount,
+            passRate: `${test.passRate?.toFixed(1)}%`,
+            skipRate: `${test.skipRate?.toFixed(1)}%`
+          } : {
+            average: `${(test.average / 1000).toFixed(2)}s`,
+            stdDev: `${(test.stdDev / 1000).toFixed(2)}s`,
+            cv: `${test.cv.toFixed(2)}%`
+          })
         }))
       }))
     }));
@@ -663,468 +1121,4 @@ async function aggregateReports(): Promise<void> {
   }
 }
 
-function parseRunCounts(args: string[], allRuns: string[]): number[] {
-  if (args.length === 0) {
-    console.log('📊 Mode: All reports');
-    return [allRuns.length];
-  }
-
-  const isNumeric = args.every(arg => !isNaN(parseInt(arg, 10)));
-
-  if (isNumeric) {
-    const counts = args.map(arg => parseInt(arg, 10)).sort((a, b) => a - b);
-    console.log(`📊 Mode: Multiple checkpoints at ${counts.join(', ')} runs`);
-    return counts;
-  } else {
-    console.log('📊 Mode: Specific reports');
-    return [allRuns.length];
-  }
-}
-
-function printStabilitySummary(tables: TableData[]): void {
-  console.log('📊 Stability Analysis Summary:');
-  console.log('================================================\n');
-
-  for (const table of tables) {
-    console.log(`📈 For ${table.runCount} run(s):\n`);
-
-    const {
-      stable,
-      acceptable,
-      unstable,
-      total,
-      riskLevel,
-      unstableTestKeys,
-      acceptableTestKeys
-    } = table.overallStability;
-
-    console.log(`   Overall Statistics:`);
-    console.log(`   ✅ Stable (CV <= 10%):        ${stable}/${total} (${(stable / total * 100).toFixed(1)}%)`);
-    console.log(`   ⚠️  Acceptable (CV 10-20%):  ${acceptable}/${total} (${(acceptable / total * 100).toFixed(1)}%)`);
-    console.log(`   ❌ Unstable (CV > 20%):      ${unstable}/${total} (${(unstable / total * 100).toFixed(1)}%)\n`);
-
-    if (unstableTestKeys.length > 0) {
-      console.log(`   ⚠️  Unstable Tests: ${unstableTestKeys.join(', ')}\n`);
-    }
-
-    if (acceptableTestKeys.length > 0) {
-      console.log(`   ⚠️  Acceptable Tests: ${acceptableTestKeys.join(', ')}\n`);
-    }
-
-    console.log(`   Risk Level: ${riskLevel.toUpperCase()}\n`);
-
-    if (table.saturation) {
-      console.log(`   📊 SATURATION ANALYSIS:`);
-      console.log(
-        `   Recommended Test Runs: ${table.saturation.recommendedRuns} (Confidence: ${table.saturation.confidenceLevel})`
-      );
-      console.log(`   CV Saturation at: ${table.saturation.saturationPointCV} runs`);
-      console.log(`   CI Saturation at: ${table.saturation.saturationPointCI} runs`);
-      console.log(`   Rank Saturation at: ${table.saturation.saturationPointRank} runs`);
-      console.log(`   ${table.saturation.explanation}\n`);
-    }
-  }
-}
-
-function generateLatexDocument(tables: TableData[]): string {
-  let latex = `\\documentclass[landscape]{article}
-\\usepackage{geometry}
-\\geometry{margin=0.4in, top=0.4in, bottom=0.4in}
-\\usepackage{booktabs}
-\\usepackage[table]{xcolor}
-\\usepackage{array}
-\\usepackage{longtable}
-\\usepackage{fancyhdr}
-\\usepackage[hidelinks]{hyperref}
-\\usepackage{amssymb}
-
-\\definecolor{darkgreen}{RGB}{34,139,34}
-\\definecolor{darkorange}{RGB}{255,165,0}
-\\definecolor{darkred}{RGB}{220,20,60}
-\\definecolor{lightgray}{gray}{0.95}
-
-\\pagestyle{fancy}
-\\fancyhead[C]{Usability Evaluation Metrics Report}
-\\fancyfoot[C]{\\thepage}
-
-\\setlength{\\arraycolsep}{2pt}
-\\renewcommand{\\arraystretch}{1.1}
-\\setlength{\\LTpost}{0pt}
-
-\\begin{document}
-
-\\title{Usability Evaluation: Aggregated Performance Metrics}
-\\author{}
-\\date{\\today}
-\\maketitle
-
-\\section*{Executive Summary}
-
-This report aggregates usability test results across multiple test runs. All time-based measurements are expressed in \\textbf{seconds (s)}, organized by functional area:
-
-\\begin{itemize}
-  \\item \\textbf{Accessibility (A11Y)}: WCAG 2.1 AA compliance
-  \\item \\textbf{Effectiveness (EFF)}: Task completion rates and success metrics
-  \\item \\textbf{Efficiency (EFCY)}: Performance metrics (seconds)
-  \\item \\textbf{Error Recovery (ERROR)}: Error handling and resilience
-  \\item \\textbf{Learnability (LEARN)}: First-time user success and feature discoverability
-  \\item \\textbf{Satisfaction (SAT)}: User experience quality and satisfaction
-  \\item \\textbf{Domain Workflows}: 
-    \\begin{itemize}
-      \\item Workflows (WRKFLW): General forensics workflows (seconds)
-      \\item Shared Memory (SHMEM): Shared memory analysis features
-      \\item Forensics Detection (DF): Digital forensics detection capabilities
-    \\end{itemize}
-  \\item \\textbf{Widget Management (WIDGET)}: Interactive component responsiveness
-  \\item \\textbf{User Profiles}: 
-    \\begin{itemize}
-      \\item Analyst (ANALYST): Expert user workflows (seconds)
-      \\item Student (STUDENT): Learning user workflows (seconds)
-    \\end{itemize}
-\\end{itemize}
-
-Stability metrics (CV - Coefficient of Variation) indicate measurement reliability across multiple runs. All temporal measurements are reported in \\textbf{seconds (s)}.
-
-\\subsection*{Color Legend for Stability Indicators}
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|l|l|}
-\\hline
-\\rowcolor{white} \\textbf{Row Color} & \\textbf{CV Range} & \\textbf{Meaning} \\\\
-\\hline
-\\rowcolor{white} \\cellcolor{lightgray} None (white) & CV $\\leq 10\\%$ & \\textbf{Stable} --- Highly reliable measurements \\\\
-\\hline
-\\rowcolor{orange!15} Orange tint & CV 10--20\\% & \\textbf{Acceptable} --- Usable with caution \\\\
-\\hline
-\\rowcolor{red!15} Red tint & CV $> 20\\%$ & \\textbf{Unstable} --- Recommend additional runs \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\vspace{0.3cm}
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|l|l|}
-\\hline
-\\rowcolor{white} \\textbf{Text Color (CV\\%)} & \\textbf{CV Range} & \\textbf{Meaning} \\\\
-\\hline
-\\rowcolor{white} \\textcolor{darkgreen}{\\textbf{Green}} & CV $\\leq 10\\%$ & \\textbf{Stable} --- Measurements are consistent \\\\
-\\hline
-\\rowcolor{white} \\textcolor{darkorange}{\\textbf{Orange}} & CV 10--20\\% & \\textbf{Acceptable} --- Some variability observed \\\\
-\\hline
-\\rowcolor{white} \\textcolor{darkred}{\\textbf{Red}} & CV $> 20\\%$ & \\textbf{Unstable} --- High variability, unreliable \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\clearpage
-\\tableofcontents
-\\clearpage
-
-`;
-
-  for (let tableIdx = 0; tableIdx < tables.length; tableIdx++) {
-    const table = tables[tableIdx];
-    latex += generateTableSection(table, tableIdx + 1);
-
-    if (tableIdx < tables.length - 1) {
-      latex += `\\clearpage\n\n`;
-    }
-  }
-
-  latex += `
-\\clearpage
-\\appendix
-\\section{Stability Assessment Methodology}
-
-\\subsection{Coefficient of Variation (CV)}
-
-The Coefficient of Variation measures relative variability:
-
-\\[
-  CV = \\frac{\\sigma}{\\mu} \\times 100\\%
-\\]
-
-where $\\sigma$ is standard deviation and $\\mu$ is the mean. CV is unit-agnostic, making it ideal for comparing variability across different measurement types.
-
-\\subsection{Classification Standards}
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|c|l|l|}
-\\hline
-\\textbf{CV Range} & \\textbf{Count} & \\textbf{Confidence} & \\textbf{Recommendation} \\\\
-\\hline
-$\\leq 10\\%$ & Stable & 95\\%+ & Report directly \\\\
-\\hline
-10--20\\% & Acceptable & 85--90\\% & Report with caution \\\\
-\\hline
-$> 20\\%$ & Unstable & $< 85\\%$ & Investigate or rerun \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\subsection{Unit Consistency}
-
-All measurements in this report use consistent units:
-
-\\begin{itemize}
-  \\item \\textbf{Internal calculations}: Milliseconds (ms) for precision
-  \\item \\textbf{Reported values}: Seconds (s) for readability
-  \\item \\textbf{Conversion}: 1 second = 1000 milliseconds
-  \\item \\textbf{Stability analysis (CV)}: Unit-agnostic percentage
-\\end{itemize}
-
-\\subsection{Saturation Analysis}
-
-Three complementary methods detect when additional test runs yield diminishing returns:
-
-\\begin{enumerate}
-  \\item \\textbf{CV Trajectory}: Monitors coefficient of variation across runs
-  \\item \\textbf{Confidence Intervals}: Tracks CI width shrinkage (diminishing at $< 5\\%$ improvement)
-  \\item \\textbf{Ranking Stability}: Detects when test ordering stabilizes (Spearman $> 0.95$)
-\\end{enumerate}
-
-\\section{Test Key Reference}
-
-\\subsection{Accessibility (A11Y-0X)}
-Tests WCAG 2.1 AA compliance: color contrast, keyboard navigation, ARIA labels, focus indicators.
-
-\\subsection{Effectiveness (EFF-0X)}
-Measures task completion success rates and ability to use core application features.
-
-\\subsection{Efficiency (EFCY-0X)}
-Time-based performance metrics measured in seconds, including interaction responsiveness.
-
-\\subsection{Error Recovery (ERROR-0X)}
-Evaluates graceful error handling and recovery from edge cases.
-
-\\subsection{Learnability (LEARN-0X)}
-Measures first-time user success rates and feature discoverability in seconds.
-
-\\subsection{Satisfaction (SAT-0X)}
-Quantifies user satisfaction through experience quality indicators.
-
-\\subsection{Domain Workflows}
-
-\\subsubsection{Workflow (WRKFLW-0X)}
-General forensics analysis workflows in seconds.
-
-\\subsubsection{Shared Memory (SHMEM-0X)}
-Shared memory analysis and cross-process identification features.
-
-\\subsubsection{Forensics Detection (DF-0X)}
-Suspicious process and malware detection capabilities.
-
-\\subsection{Widget Management (WIDGET-0X)}
-Interactive component responsiveness, collapse/expand, drag-and-drop, resize functionality.
-
-\\subsection{User Profiles}
-
-\\subsubsection{Analyst (ANALYST-0X)}
-Advanced workflows for digital forensics experts, measured in seconds.
-
-\\subsubsection{Student (STUDENT-0X)}
-Learning workflows for first-time users and students, measured in seconds.
-
-\\end{document}
-`;
-
-  return latex;
-}
-
-function generateTableSection(tableData: TableData, sectionNumber: number): string {
-  const { stable, acceptable, unstable, total, recommendation, riskLevel } = tableData.overallStability;
-
-  let riskColor = 'black';
-  if (riskLevel === 'low') {
-    riskColor = 'darkgreen';
-  } else if (riskLevel === 'medium') {
-    riskColor = 'darkorange';
-  } else {
-    riskColor = 'darkred';
-  }
-
-  let latex = `\\section{Test Results: ${tableData.runCount} Run${tableData.runCount > 1 ? 's' : ''}}
-\\label{sec:results${sectionNumber}}
-
-\\subsection*{Experimental Setup}
-\\begin{itemize}
-  \\item Test runs aggregated: ${tableData.runCount}
-  \\item Environment: Desktop Chrome
-  \\item Measurement unit: \\textbf{Seconds (s)} for temporal metrics
-  \\item Stability metric: Coefficient of Variation (CV)
-  \\item Date: \\today{}
-\\end{itemize}
-
-\\subsection*{Overall Stability Assessment}
-
-\\subsubsection*{Risk Level: \\textcolor{${riskColor}}{${riskLevel.toUpperCase()}}}
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|c|c|}
-\\hline
-\\textbf{Stability Status} & \\textbf{Count} & \\textbf{Percentage} \\\\
-\\hline
-Stable (CV $\\leq 10\\%$) & ${stable} & ${(stable / total * 100).toFixed(1)}\\% \\\\
-\\hline
-Acceptable (CV 10--20\\%) & ${acceptable} & ${(acceptable / total * 100).toFixed(1)}\\% \\\\
-\\hline
-Unstable (CV $> 20\\%$) & ${unstable} & ${(unstable / total * 100).toFixed(1)}\\% \\\\
-\\hline
-\\textbf{Total} & ${total} & 100.0\\% \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\subsubsection*{Recommendation}
-${recommendation}
-`;
-
-  if (tableData.saturation) {
-    latex += `
-
-\\subsubsection*{Saturation Analysis}
-
-Based on CV trajectory, confidence interval width, and test ranking stability:
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|c|}
-\\hline
-\\textbf{Saturation Indicator} & \\textbf{Stabilizes at Run} \\\\
-\\hline
-CV Trajectory & ${tableData.saturation.saturationPointCV} \\\\
-\\hline
-Confidence Intervals & ${tableData.saturation.saturationPointCI} \\\\
-\\hline
-Test Ranking Stability & ${tableData.saturation.saturationPointRank} \\\\
-\\hline
-\\textbf{Recommended Runs} & \\textbf{${tableData.saturation.recommendedRuns}} \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\textbf{Confidence Level:} ${tableData.saturation.confidenceLevel}
-
-\\textit{${tableData.saturation.explanation}}
-`;
-  }
-
-  latex += `
-
-\\clearpage
-
-`;
-
-  for (const category of tableData.categories) {
-    latex += generateCategoryTable(category, tableData.runCount, sectionNumber);
-  }
-
-  return latex;
-}
-
-function generateCategoryTable(
-  category: CategoryMetrics,
-  runCount: number,
-  sectionNumber: number
-): string {
-  const stableTests = category.tests.filter(t => t.cv <= 10).length;
-  const acceptableTests = category.tests.filter(t => t.cv > 10 && t.cv <= 20).length;
-  const unstableTests = category.tests.filter(t => t.cv > 20).length;
-
-  // Create unique label
-  const sanitizedCategory = category.category
-    .toLowerCase()
-    .replace(/\\s+/g, '')
-    .replace(/[^a-z0-9]/g, '');
-
-  let latex = `\\subsection{${sanitizeLatexText(category.category)}}
-\\label{sec:${sanitizedCategory}${sectionNumber}}
-
-{\\small
-Stability Summary: ${stableTests} stable, ${acceptableTests} acceptable, ${unstableTests} unstable of ${category.tests.length} tests
-
-\\setlength{\\LTpost}{0pt}
-\\begin{longtable}{|p{1.8cm}|p{3.5cm}|p{1.2cm}|p{1.3cm}|r|}
-\\hline
-\\rowcolor{lightgray}
-Test Key & Metric & Benchmark & Average (s) & CV\\% \\\\
-\\hline
-\\endhead
-\\hline
-\\multicolumn{5}{r}{\\textit{continued on next page}} \\\\
-\\endfoot
-\\hline
-\\endlastfoot
-`;
-
-  for (const test of category.tests) {
-    const benchmark = test.benchmark || '---';
-    // ✅ Convert to seconds for display
-    const average = (test.average / 1000).toFixed(2);
-    const cv = test.cv.toFixed(1);
-
-    // Determine row color based on stability
-    let rowColor = '';
-    let cvColor = 'darkgreen';
-
-    if (test.cv <= 10) {
-      rowColor = '';
-      cvColor = 'darkgreen';
-    } else if (test.cv <= 20) {
-      rowColor = '\\rowcolor{orange!15}';
-      cvColor = 'darkorange';
-    } else {
-      rowColor = '\\rowcolor{red!15}';
-      cvColor = 'darkred';
-    }
-
-    if (rowColor) {
-      latex += `${rowColor}\n`;
-    }
-
-    latex += `${test.testKey} & ${sanitizeLatexText(test.metric)} & ${benchmark} & ${average} & \\textcolor{${cvColor}}{${cv}} \\\\\n`;
-  }
-
-  latex += `\\end{longtable}
-}
-
-\\vspace{0.2cm}
-
-`;
-
-  return latex;
-}
-
-function generateCsvDocument(tables: TableData[]): string {
-  let csv = '';
-
-  for (const table of tables) {
-    csv += `"=== Results for ${table.runCount} Run(s) - All measurements in seconds (s) ==="\n`;
-    csv += `"Overall Stability: ${table.overallStability.stable}/${table.overallStability.total} stable, Risk Level: ${table.overallStability.riskLevel.toUpperCase()}"\n\n`;
-    csv += `Category,Test Key,Metric,Benchmark,Average (s),StdDev (s),CV (%)
-`;
-
-    for (const category of table.categories) {
-      for (const test of category.tests) {
-        const avgSeconds = (test.average / 1000).toFixed(2);
-        const stdDevSeconds = (test.stdDev / 1000).toFixed(2);
-        csv += `"${category.category}","${test.testKey}","${test.metric}","${test.benchmark}","${avgSeconds}","${stdDevSeconds}","${test.cv.toFixed(1)}"
-`;
-      }
-    }
-
-    csv += '\n';
-  }
-
-  return csv;
-}
-
-aggregateReports().catch((error) => {
-  console.error('❌ Error:', error);
-  process.exit(1);
-});
+aggregateReports().catch(console.error);

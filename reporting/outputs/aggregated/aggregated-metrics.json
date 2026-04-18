@@ -1,30 +1,24 @@
 [
   {
-    "runCount": 5,
+    "runCount": 3,
     "overallStability": {
-      "stable": 24,
-      "acceptable": 3,
-      "unstable": 4,
-      "total": 31,
-      "riskLevel": "medium",
-      "unstableTests": [
-        "WIDGET-01",
-        "WIDGET-02",
-        "WIDGET-03",
-        "WIDGET-04"
-      ],
+      "stable": 30,
+      "acceptable": 2,
+      "unstable": 0,
+      "total": 32,
+      "riskLevel": "low",
+      "unstableTests": [],
       "acceptableTests": [
-        "A11Y-01",
-        "A11Y-02",
-        "A11Y-03"
+        "EFF-06",
+        "ERROR-05"
       ]
     },
     "saturation": {
       "cvTrajectory": [
-        10.693116218637467
+        4.580989087623864
       ],
       "stabilityIndices": [
-        82.25806451612904
+        96.875
       ],
       "saturationPointCV": 1,
       "saturationPointCI": 1,
@@ -39,59 +33,80 @@
         "tests": [
           {
             "testKey": "A11Y-01",
-            "metric": "Critical Violations Count",
-            "benchmark": "0",
-            "average": "3.94s",
-            "stdDev": "0.45s",
-            "cv": "11.48%"
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 3,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-02",
-            "metric": "Serious Violations Count",
-            "benchmark": "0",
-            "average": "9.74s",
-            "stdDev": "1.72s",
-            "cv": "17.64%"
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-03",
-            "metric": "Color Contrast Compliance",
-            "benchmark": "100\\%",
-            "average": "8.54s",
-            "stdDev": "0.91s",
-            "cv": "10.70%"
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-04",
-            "metric": "ARIA Labels Present",
-            "benchmark": "100\\%",
-            "average": "6.07s",
-            "stdDev": "0.35s",
-            "cv": "5.72%"
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-05",
-            "metric": "Tab Order Logical",
-            "benchmark": "100\\%",
-            "average": "4.62s",
-            "stdDev": "0.30s",
-            "cv": "6.47%"
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-06",
-            "metric": "Focus Indicators Visible",
-            "benchmark": "100\\%",
-            "average": "4.05s",
-            "stdDev": "0.38s",
-            "cv": "9.46%"
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-07",
-            "metric": "Keyboard Workflow Complete",
-            "benchmark": "100\\%",
-            "average": "6.26s",
-            "stdDev": "0.52s",
-            "cv": "8.36%"
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 3,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           }
         ]
       },
@@ -101,50 +116,69 @@
           {
             "testKey": "EFF-01",
             "metric": "Load Memory Dump Success",
-            "benchmark": "80\\%+",
-            "average": "3.17s",
-            "stdDev": "0.16s",
-            "cv": "5.05%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.23s",
+            "stdDev": "0.15s",
+            "cv": "6.70%"
           },
           {
             "testKey": "EFF-02",
             "metric": "Identify Suspicious Processes",
-            "benchmark": "80\\%+",
-            "average": "6.65s",
-            "stdDev": "0.11s",
-            "cv": "1.63%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.82s",
+            "stdDev": "0.18s",
+            "cv": "2.69%"
           },
           {
             "testKey": "EFF-03",
             "metric": "Drill Down Process Details",
-            "benchmark": "80\\%+",
-            "average": "6.15s",
-            "stdDev": "0.07s",
-            "cv": "1.07%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.55s",
+            "stdDev": "0.28s",
+            "cv": "4.32%"
           },
           {
             "testKey": "EFF-04",
             "metric": "Details Panel Completeness",
             "benchmark": "",
-            "average": "7.33s",
-            "stdDev": "0.24s",
-            "cv": "3.27%"
+            "type": "performance",
+            "average": "2.85s",
+            "stdDev": "0.16s",
+            "cv": "5.57%"
           },
           {
             "testKey": "EFF-05",
             "metric": "Tooltip Info Completeness",
             "benchmark": "",
-            "average": "7.31s",
-            "stdDev": "0.22s",
-            "cv": "3.07%"
+            "type": "performance",
+            "average": "8.16s",
+            "stdDev": "0.08s",
+            "cv": "0.97%"
           },
           {
             "testKey": "EFF-06",
-            "metric": "Error Resilience Success",
-            "benchmark": "80\\%+",
-            "average": "5.64s",
-            "stdDev": "0.06s",
-            "cv": "1.00%"
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 3,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 3,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
           }
         ]
       },
@@ -155,41 +189,46 @@
             "testKey": "ERROR-01",
             "metric": "Wrong Selection Recovery",
             "benchmark": "",
-            "average": "6.23s",
-            "stdDev": "0.04s",
-            "cv": "0.66%"
+            "type": "performance",
+            "average": "6.06s",
+            "stdDev": "0.06s",
+            "cv": "1.02%"
           },
           {
             "testKey": "ERROR-02",
             "metric": "Error Message Clarity",
-            "benchmark": "100\\%",
-            "average": "5.04s",
-            "stdDev": "0.09s",
-            "cv": "1.69%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.11s",
+            "stdDev": "0.08s",
+            "cv": "1.56%"
           },
           {
             "testKey": "ERROR-03",
             "metric": "Crash-Free Rate",
-            "benchmark": "100\\%",
-            "average": "6.14s",
-            "stdDev": "0.07s",
-            "cv": "1.07%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.70s",
+            "stdDev": "0.25s",
+            "cv": "3.71%"
           },
           {
             "testKey": "ERROR-04",
             "metric": "Invalid State Recovery",
-            "benchmark": "100\\%",
-            "average": "7.68s",
-            "stdDev": "0.06s",
-            "cv": "0.82%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.52s",
+            "stdDev": "0.36s",
+            "cv": "4.17%"
           },
           {
             "testKey": "ERROR-05",
             "metric": "Graceful Degradation",
-            "benchmark": "100\\%",
-            "average": "3.70s",
-            "stdDev": "0.17s",
-            "cv": "4.69%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.51s",
+            "stdDev": "0.58s",
+            "cv": "12.78%"
           }
         ]
       },
@@ -200,65 +239,73 @@
             "testKey": "ANALYST-01",
             "metric": "Suspicious Region ID Speed",
             "benchmark": "",
-            "average": "7.23s",
-            "stdDev": "0.04s",
-            "cv": "0.56%"
+            "type": "performance",
+            "average": "7.74s",
+            "stdDev": "0.33s",
+            "cv": "4.25%"
           },
           {
             "testKey": "ANALYST-02",
             "metric": "Multi-Process Analysis Time",
             "benchmark": "",
-            "average": "10.62s",
-            "stdDev": "0.09s",
-            "cv": "0.89%"
+            "type": "performance",
+            "average": "11.48s",
+            "stdDev": "0.27s",
+            "cv": "2.33%"
           },
           {
             "testKey": "ANALYST-03",
             "metric": "Advanced Filter Workflow",
             "benchmark": "",
-            "average": "11.96s",
-            "stdDev": "0.22s",
-            "cv": "1.86%"
+            "type": "performance",
+            "average": "11.93s",
+            "stdDev": "0.05s",
+            "cv": "0.39%"
           },
           {
             "testKey": "ANALYST-04",
             "metric": "Shared Memory Analysis",
             "benchmark": "",
-            "average": "7.47s",
-            "stdDev": "0.08s",
-            "cv": "1.13%"
+            "type": "performance",
+            "average": "8.05s",
+            "stdDev": "0.43s",
+            "cv": "5.32%"
           },
           {
             "testKey": "STUDENT-01",
             "metric": "Student Exploratory Time",
             "benchmark": "",
-            "average": "11.55s",
-            "stdDev": "0.06s",
-            "cv": "0.52%"
+            "type": "performance",
+            "average": "12.25s",
+            "stdDev": "0.50s",
+            "cv": "4.10%"
           },
           {
             "testKey": "STUDENT-02",
             "metric": "Legend Learning Time",
             "benchmark": "",
-            "average": "9.02s",
-            "stdDev": "0.19s",
-            "cv": "2.07%"
+            "type": "performance",
+            "average": "9.71s",
+            "stdDev": "0.41s",
+            "cv": "4.28%"
           },
           {
             "testKey": "STUDENT-03",
             "metric": "Trial and Error Time",
             "benchmark": "",
-            "average": "13.23s",
-            "stdDev": "0.11s",
-            "cv": "0.87%"
+            "type": "performance",
+            "average": "12.98s",
+            "stdDev": "0.05s",
+            "cv": "0.38%"
           },
           {
             "testKey": "STUDENT-04",
             "metric": "Filter Discovery Time",
             "benchmark": "",
-            "average": "8.78s",
-            "stdDev": "0.06s",
-            "cv": "0.63%"
+            "type": "performance",
+            "average": "8.86s",
+            "stdDev": "0.29s",
+            "cv": "3.26%"
           }
         ]
       },
@@ -268,42 +315,785 @@
           {
             "testKey": "WIDGET-01",
             "metric": "Widget Collapse/Expand",
-            "benchmark": "100\\%",
-            "average": "14.14s",
-            "stdDev": "7.99s",
-            "cv": "56.49%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.80s",
+            "stdDev": "0.14s",
+            "cv": "1.31%"
           },
           {
             "testKey": "WIDGET-02",
             "metric": "Drag and Reposition",
-            "benchmark": "100\\%",
-            "average": "9.03s",
-            "stdDev": "6.14s",
-            "cv": "67.96%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.83s",
+            "stdDev": "0.39s",
+            "cv": "5.70%"
           },
           {
             "testKey": "WIDGET-03",
             "metric": "Resize Success",
-            "benchmark": "100\\%",
-            "average": "8.43s",
-            "stdDev": "5.69s",
-            "cv": "67.51%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.10s",
+            "stdDev": "0.33s",
+            "cv": "5.44%"
           },
           {
             "testKey": "WIDGET-04",
             "metric": "Functionality After Manip",
-            "benchmark": "100\\%",
-            "average": "14.82s",
-            "stdDev": "5.16s",
-            "cv": "34.86%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "13.01s",
+            "stdDev": "0.52s",
+            "cv": "4.00%"
           },
           {
             "testKey": "WIDGET-05",
             "metric": "Widgets Visible Response",
-            "benchmark": "100\\%",
-            "average": "4.17s",
-            "stdDev": "0.09s",
-            "cv": "2.26%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.82s",
+            "stdDev": "0.36s",
+            "cv": "7.43%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "runCount": 5,
+    "overallStability": {
+      "stable": 25,
+      "acceptable": 6,
+      "unstable": 1,
+      "total": 32,
+      "riskLevel": "medium",
+      "unstableTests": [
+        "EFF-01"
+      ],
+      "acceptableTests": [
+        "A11Y-06",
+        "EFF-04",
+        "EFF-06",
+        "EFF-07",
+        "ERROR-05",
+        "ANALYST-04"
+      ]
+    },
+    "saturation": {
+      "cvTrajectory": [
+        7.37477006142154
+      ],
+      "stabilityIndices": [
+        87.5
+      ],
+      "saturationPointCV": 1,
+      "saturationPointCI": 1,
+      "saturationPointRank": 1,
+      "recommendedRuns": 1,
+      "confidenceLevel": "HIGH",
+      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
+    },
+    "categories": [
+      {
+        "category": "Accessibility",
+        "tests": [
+          {
+            "testKey": "A11Y-01",
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 5,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-02",
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-03",
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-04",
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-05",
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-06",
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-07",
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 5,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      },
+      {
+        "category": "Effectiveness",
+        "tests": [
+          {
+            "testKey": "EFF-01",
+            "metric": "Load Memory Dump Success",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.59s",
+            "stdDev": "0.86s",
+            "cv": "33.32%"
+          },
+          {
+            "testKey": "EFF-02",
+            "metric": "Identify Suspicious Processes",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.83s",
+            "stdDev": "0.17s",
+            "cv": "2.48%"
+          },
+          {
+            "testKey": "EFF-03",
+            "metric": "Drill Down Process Details",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.40s",
+            "stdDev": "0.29s",
+            "cv": "4.55%"
+          },
+          {
+            "testKey": "EFF-04",
+            "metric": "Details Panel Completeness",
+            "benchmark": "",
+            "type": "performance",
+            "average": "2.69s",
+            "stdDev": "0.28s",
+            "cv": "10.53%"
+          },
+          {
+            "testKey": "EFF-05",
+            "metric": "Tooltip Info Completeness",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.15s",
+            "stdDev": "0.10s",
+            "cv": "1.18%"
+          },
+          {
+            "testKey": "EFF-06",
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 5,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 5,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          }
+        ]
+      },
+      {
+        "category": "Error Recovery",
+        "tests": [
+          {
+            "testKey": "ERROR-01",
+            "metric": "Wrong Selection Recovery",
+            "benchmark": "",
+            "type": "performance",
+            "average": "6.25s",
+            "stdDev": "0.36s",
+            "cv": "5.78%"
+          },
+          {
+            "testKey": "ERROR-02",
+            "metric": "Error Message Clarity",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.24s",
+            "stdDev": "0.19s",
+            "cv": "3.61%"
+          },
+          {
+            "testKey": "ERROR-03",
+            "metric": "Crash-Free Rate",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.60s",
+            "stdDev": "0.25s",
+            "cv": "3.83%"
+          },
+          {
+            "testKey": "ERROR-04",
+            "metric": "Invalid State Recovery",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.41s",
+            "stdDev": "0.32s",
+            "cv": "3.82%"
+          },
+          {
+            "testKey": "ERROR-05",
+            "metric": "Graceful Degradation",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.49s",
+            "stdDev": "0.46s",
+            "cv": "10.16%"
+          }
+        ]
+      },
+      {
+        "category": "User Profiles",
+        "tests": [
+          {
+            "testKey": "ANALYST-01",
+            "metric": "Suspicious Region ID Speed",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.13s",
+            "stdDev": "0.64s",
+            "cv": "7.83%"
+          },
+          {
+            "testKey": "ANALYST-02",
+            "metric": "Multi-Process Analysis Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "11.09s",
+            "stdDev": "0.52s",
+            "cv": "4.69%"
+          },
+          {
+            "testKey": "ANALYST-03",
+            "metric": "Advanced Filter Workflow",
+            "benchmark": "",
+            "type": "performance",
+            "average": "12.27s",
+            "stdDev": "0.56s",
+            "cv": "4.59%"
+          },
+          {
+            "testKey": "ANALYST-04",
+            "metric": "Shared Memory Analysis",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.36s",
+            "stdDev": "0.95s",
+            "cv": "11.33%"
+          },
+          {
+            "testKey": "STUDENT-01",
+            "metric": "Student Exploratory Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "12.37s",
+            "stdDev": "0.72s",
+            "cv": "5.81%"
+          },
+          {
+            "testKey": "STUDENT-02",
+            "metric": "Legend Learning Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "10.14s",
+            "stdDev": "0.65s",
+            "cv": "6.42%"
+          },
+          {
+            "testKey": "STUDENT-03",
+            "metric": "Trial and Error Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "13.29s",
+            "stdDev": "0.60s",
+            "cv": "4.51%"
+          },
+          {
+            "testKey": "STUDENT-04",
+            "metric": "Filter Discovery Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "9.14s",
+            "stdDev": "0.63s",
+            "cv": "6.87%"
+          }
+        ]
+      },
+      {
+        "category": "Widget Management",
+        "tests": [
+          {
+            "testKey": "WIDGET-01",
+            "metric": "Widget Collapse/Expand",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.63s",
+            "stdDev": "0.23s",
+            "cv": "2.20%"
+          },
+          {
+            "testKey": "WIDGET-02",
+            "metric": "Drag and Reposition",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.86s",
+            "stdDev": "0.32s",
+            "cv": "4.65%"
+          },
+          {
+            "testKey": "WIDGET-03",
+            "metric": "Resize Success",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.19s",
+            "stdDev": "0.31s",
+            "cv": "5.09%"
+          },
+          {
+            "testKey": "WIDGET-04",
+            "metric": "Functionality After Manip",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "13.04s",
+            "stdDev": "0.46s",
+            "cv": "3.49%"
+          },
+          {
+            "testKey": "WIDGET-05",
+            "metric": "Widgets Visible Response",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.79s",
+            "stdDev": "0.29s",
+            "cv": "6.05%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "runCount": 7,
+    "overallStability": {
+      "stable": 23,
+      "acceptable": 8,
+      "unstable": 1,
+      "total": 32,
+      "riskLevel": "medium",
+      "unstableTests": [
+        "EFF-01"
+      ],
+      "acceptableTests": [
+        "A11Y-02",
+        "A11Y-06",
+        "EFF-02",
+        "EFF-03",
+        "EFF-04",
+        "EFF-06",
+        "EFF-07",
+        "WIDGET-05"
+      ]
+    },
+    "saturation": {
+      "cvTrajectory": [
+        9.005403143431886
+      ],
+      "stabilityIndices": [
+        84.375
+      ],
+      "saturationPointCV": 1,
+      "saturationPointCI": 1,
+      "saturationPointRank": 1,
+      "recommendedRuns": 1,
+      "confidenceLevel": "HIGH",
+      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
+    },
+    "categories": [
+      {
+        "category": "Accessibility",
+        "tests": [
+          {
+            "testKey": "A11Y-01",
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 7,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-02",
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-03",
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-04",
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-05",
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-06",
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-07",
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      },
+      {
+        "category": "Effectiveness",
+        "tests": [
+          {
+            "testKey": "EFF-01",
+            "metric": "Load Memory Dump Success",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.54s",
+            "stdDev": "0.74s",
+            "cv": "29.20%"
+          },
+          {
+            "testKey": "EFF-02",
+            "metric": "Identify Suspicious Processes",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "7.28s",
+            "stdDev": "0.81s",
+            "cv": "11.14%"
+          },
+          {
+            "testKey": "EFF-03",
+            "metric": "Drill Down Process Details",
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.84s",
+            "stdDev": "0.86s",
+            "cv": "12.59%"
+          },
+          {
+            "testKey": "EFF-04",
+            "metric": "Details Panel Completeness",
+            "benchmark": "",
+            "type": "performance",
+            "average": "3.02s",
+            "stdDev": "0.60s",
+            "cv": "19.86%"
+          },
+          {
+            "testKey": "EFF-05",
+            "metric": "Tooltip Info Completeness",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.45s",
+            "stdDev": "0.61s",
+            "cv": "7.18%"
+          },
+          {
+            "testKey": "EFF-06",
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 7,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 7,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          }
+        ]
+      },
+      {
+        "category": "Error Recovery",
+        "tests": [
+          {
+            "testKey": "ERROR-01",
+            "metric": "Wrong Selection Recovery",
+            "benchmark": "",
+            "type": "performance",
+            "average": "6.32s",
+            "stdDev": "0.34s",
+            "cv": "5.44%"
+          },
+          {
+            "testKey": "ERROR-02",
+            "metric": "Error Message Clarity",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.49s",
+            "stdDev": "0.43s",
+            "cv": "7.78%"
+          },
+          {
+            "testKey": "ERROR-03",
+            "metric": "Crash-Free Rate",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.83s",
+            "stdDev": "0.41s",
+            "cv": "6.06%"
+          },
+          {
+            "testKey": "ERROR-04",
+            "metric": "Invalid State Recovery",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.39s",
+            "stdDev": "0.28s",
+            "cv": "3.32%"
+          },
+          {
+            "testKey": "ERROR-05",
+            "metric": "Graceful Degradation",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.50s",
+            "stdDev": "0.39s",
+            "cv": "8.58%"
+          }
+        ]
+      },
+      {
+        "category": "User Profiles",
+        "tests": [
+          {
+            "testKey": "ANALYST-01",
+            "metric": "Suspicious Region ID Speed",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.28s",
+            "stdDev": "0.64s",
+            "cv": "7.75%"
+          },
+          {
+            "testKey": "ANALYST-02",
+            "metric": "Multi-Process Analysis Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "11.33s",
+            "stdDev": "0.82s",
+            "cv": "7.21%"
+          },
+          {
+            "testKey": "ANALYST-03",
+            "metric": "Advanced Filter Workflow",
+            "benchmark": "",
+            "type": "performance",
+            "average": "12.31s",
+            "stdDev": "0.53s",
+            "cv": "4.27%"
+          },
+          {
+            "testKey": "ANALYST-04",
+            "metric": "Shared Memory Analysis",
+            "benchmark": "",
+            "type": "performance",
+            "average": "8.31s",
+            "stdDev": "0.81s",
+            "cv": "9.74%"
+          },
+          {
+            "testKey": "STUDENT-01",
+            "metric": "Student Exploratory Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "12.45s",
+            "stdDev": "0.70s",
+            "cv": "5.64%"
+          },
+          {
+            "testKey": "STUDENT-02",
+            "metric": "Legend Learning Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "10.04s",
+            "stdDev": "0.58s",
+            "cv": "5.78%"
+          },
+          {
+            "testKey": "STUDENT-03",
+            "metric": "Trial and Error Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "13.25s",
+            "stdDev": "0.51s",
+            "cv": "3.86%"
+          },
+          {
+            "testKey": "STUDENT-04",
+            "metric": "Filter Discovery Time",
+            "benchmark": "",
+            "type": "performance",
+            "average": "9.17s",
+            "stdDev": "0.53s",
+            "cv": "5.83%"
+          }
+        ]
+      },
+      {
+        "category": "Widget Management",
+        "tests": [
+          {
+            "testKey": "WIDGET-01",
+            "metric": "Widget Collapse/Expand",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.90s",
+            "stdDev": "0.47s",
+            "cv": "4.31%"
+          },
+          {
+            "testKey": "WIDGET-02",
+            "metric": "Drag and Reposition",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.83s",
+            "stdDev": "0.39s",
+            "cv": "5.64%"
+          },
+          {
+            "testKey": "WIDGET-03",
+            "metric": "Resize Success",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.27s",
+            "stdDev": "0.35s",
+            "cv": "5.53%"
+          },
+          {
+            "testKey": "WIDGET-04",
+            "metric": "Functionality After Manip",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "13.08s",
+            "stdDev": "0.41s",
+            "cv": "3.15%"
+          },
+          {
+            "testKey": "WIDGET-05",
+            "metric": "Widgets Visible Response",
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.93s",
+            "stdDev": "0.68s",
+            "cv": "13.83%"
           }
         ]
       }
@@ -312,29 +1102,32 @@
   {
     "runCount": 10,
     "overallStability": {
-      "stable": 24,
-      "acceptable": 3,
-      "unstable": 4,
-      "total": 31,
-      "riskLevel": "medium",
+      "stable": 22,
+      "acceptable": 8,
+      "unstable": 2,
+      "total": 32,
+      "riskLevel": "high",
       "unstableTests": [
-        "WIDGET-01",
-        "WIDGET-02",
-        "WIDGET-03",
-        "WIDGET-04"
+        "EFF-01",
+        "EFF-04"
       ],
       "acceptableTests": [
-        "A11Y-01",
         "A11Y-02",
-        "A11Y-06"
+        "A11Y-03",
+        "A11Y-06",
+        "EFF-03",
+        "EFF-06",
+        "EFF-07",
+        "ERROR-05",
+        "WIDGET-05"
       ]
     },
     "saturation": {
       "cvTrajectory": [
-        10.364919822318356
+        9.164668517749142
       ],
       "stabilityIndices": [
-        82.25806451612904
+        81.25
       ],
       "saturationPointCV": 1,
       "saturationPointCI": 1,
@@ -349,59 +1142,80 @@
         "tests": [
           {
             "testKey": "A11Y-01",
-            "metric": "Critical Violations Count",
-            "benchmark": "0",
-            "average": "3.87s",
-            "stdDev": "0.44s",
-            "cv": "11.42%"
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 10,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-02",
-            "metric": "Serious Violations Count",
-            "benchmark": "0",
-            "average": "9.38s",
-            "stdDev": "1.30s",
-            "cv": "13.84%"
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-03",
-            "metric": "Color Contrast Compliance",
-            "benchmark": "100\\%",
-            "average": "8.51s",
-            "stdDev": "0.70s",
-            "cv": "8.18%"
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-04",
-            "metric": "ARIA Labels Present",
-            "benchmark": "100\\%",
-            "average": "6.08s",
-            "stdDev": "0.42s",
-            "cv": "6.90%"
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-05",
-            "metric": "Tab Order Logical",
-            "benchmark": "100\\%",
-            "average": "4.65s",
-            "stdDev": "0.45s",
-            "cv": "9.59%"
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-06",
-            "metric": "Focus Indicators Visible",
-            "benchmark": "100\\%",
-            "average": "4.01s",
-            "stdDev": "0.43s",
-            "cv": "10.76%"
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-07",
-            "metric": "Keyboard Workflow Complete",
-            "benchmark": "100\\%",
-            "average": "6.21s",
-            "stdDev": "0.46s",
-            "cv": "7.39%"
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 10,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           }
         ]
       },
@@ -411,50 +1225,69 @@
           {
             "testKey": "EFF-01",
             "metric": "Load Memory Dump Success",
-            "benchmark": "80\\%+",
-            "average": "3.12s",
-            "stdDev": "0.18s",
-            "cv": "5.66%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.47s",
+            "stdDev": "0.63s",
+            "cv": "25.74%"
           },
           {
             "testKey": "EFF-02",
             "metric": "Identify Suspicious Processes",
-            "benchmark": "80\\%+",
-            "average": "6.70s",
-            "stdDev": "0.23s",
-            "cv": "3.37%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "7.25s",
+            "stdDev": "0.72s",
+            "cv": "9.98%"
           },
           {
             "testKey": "EFF-03",
             "metric": "Drill Down Process Details",
-            "benchmark": "80\\%+",
-            "average": "6.24s",
-            "stdDev": "0.23s",
-            "cv": "3.62%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.79s",
+            "stdDev": "0.79s",
+            "cv": "11.62%"
           },
           {
             "testKey": "EFF-04",
             "metric": "Details Panel Completeness",
             "benchmark": "",
-            "average": "7.30s",
-            "stdDev": "0.25s",
-            "cv": "3.36%"
+            "type": "performance",
+            "average": "2.98s",
+            "stdDev": "0.65s",
+            "cv": "21.96%"
           },
           {
             "testKey": "EFF-05",
             "metric": "Tooltip Info Completeness",
             "benchmark": "",
-            "average": "7.32s",
-            "stdDev": "0.20s",
-            "cv": "2.73%"
+            "type": "performance",
+            "average": "8.30s",
+            "stdDev": "0.61s",
+            "cv": "7.29%"
           },
           {
             "testKey": "EFF-06",
-            "metric": "Error Resilience Success",
-            "benchmark": "80\\%+",
-            "average": "5.65s",
-            "stdDev": "0.10s",
-            "cv": "1.75%"
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 10,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 10,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
           }
         ]
       },
@@ -465,41 +1298,46 @@
             "testKey": "ERROR-01",
             "metric": "Wrong Selection Recovery",
             "benchmark": "",
-            "average": "6.22s",
-            "stdDev": "0.09s",
-            "cv": "1.45%"
+            "type": "performance",
+            "average": "6.47s",
+            "stdDev": "0.49s",
+            "cv": "7.59%"
           },
           {
             "testKey": "ERROR-02",
             "metric": "Error Message Clarity",
-            "benchmark": "100\\%",
-            "average": "5.06s",
-            "stdDev": "0.11s",
-            "cv": "2.27%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.53s",
+            "stdDev": "0.37s",
+            "cv": "6.66%"
           },
           {
             "testKey": "ERROR-03",
             "metric": "Crash-Free Rate",
-            "benchmark": "100\\%",
-            "average": "6.17s",
-            "stdDev": "0.08s",
-            "cv": "1.33%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.92s",
+            "stdDev": "0.47s",
+            "cv": "6.86%"
           },
           {
             "testKey": "ERROR-04",
             "metric": "Invalid State Recovery",
-            "benchmark": "100\\%",
-            "average": "7.72s",
-            "stdDev": "0.09s",
-            "cv": "1.16%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.52s",
+            "stdDev": "0.43s",
+            "cv": "5.04%"
           },
           {
             "testKey": "ERROR-05",
             "metric": "Graceful Degradation",
-            "benchmark": "100\\%",
-            "average": "3.75s",
-            "stdDev": "0.20s",
-            "cv": "5.31%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.68s",
+            "stdDev": "0.78s",
+            "cv": "16.55%"
           }
         ]
       },
@@ -510,65 +1348,73 @@
             "testKey": "ANALYST-01",
             "metric": "Suspicious Region ID Speed",
             "benchmark": "",
-            "average": "7.35s",
-            "stdDev": "0.28s",
-            "cv": "3.78%"
+            "type": "performance",
+            "average": "8.11s",
+            "stdDev": "0.60s",
+            "cv": "7.40%"
           },
           {
             "testKey": "ANALYST-02",
             "metric": "Multi-Process Analysis Time",
             "benchmark": "",
-            "average": "10.64s",
-            "stdDev": "0.11s",
-            "cv": "1.02%"
+            "type": "performance",
+            "average": "11.29s",
+            "stdDev": "0.72s",
+            "cv": "6.37%"
           },
           {
             "testKey": "ANALYST-03",
             "metric": "Advanced Filter Workflow",
             "benchmark": "",
-            "average": "12.01s",
-            "stdDev": "0.26s",
-            "cv": "2.17%"
+            "type": "performance",
+            "average": "12.31s",
+            "stdDev": "0.45s",
+            "cv": "3.64%"
           },
           {
             "testKey": "ANALYST-04",
             "metric": "Shared Memory Analysis",
             "benchmark": "",
-            "average": "7.48s",
-            "stdDev": "0.11s",
-            "cv": "1.44%"
+            "type": "performance",
+            "average": "8.20s",
+            "stdDev": "0.70s",
+            "cv": "8.59%"
           },
           {
             "testKey": "STUDENT-01",
             "metric": "Student Exploratory Time",
             "benchmark": "",
-            "average": "11.60s",
-            "stdDev": "0.12s",
-            "cv": "1.01%"
+            "type": "performance",
+            "average": "12.39s",
+            "stdDev": "0.60s",
+            "cv": "4.87%"
           },
           {
             "testKey": "STUDENT-02",
             "metric": "Legend Learning Time",
             "benchmark": "",
-            "average": "9.05s",
-            "stdDev": "0.20s",
-            "cv": "2.23%"
+            "type": "performance",
+            "average": "10.10s",
+            "stdDev": "0.58s",
+            "cv": "5.69%"
           },
           {
             "testKey": "STUDENT-03",
             "metric": "Trial and Error Time",
             "benchmark": "",
-            "average": "13.18s",
-            "stdDev": "0.10s",
-            "cv": "0.80%"
+            "type": "performance",
+            "average": "13.31s",
+            "stdDev": "0.48s",
+            "cv": "3.58%"
           },
           {
             "testKey": "STUDENT-04",
             "metric": "Filter Discovery Time",
             "benchmark": "",
-            "average": "8.91s",
-            "stdDev": "0.38s",
-            "cv": "4.26%"
+            "type": "performance",
+            "average": "9.16s",
+            "stdDev": "0.48s",
+            "cv": "5.20%"
           }
         ]
       },
@@ -578,42 +1424,47 @@
           {
             "testKey": "WIDGET-01",
             "metric": "Widget Collapse/Expand",
-            "benchmark": "100\\%",
-            "average": "12.13s",
-            "stdDev": "6.00s",
-            "cv": "49.41%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.87s",
+            "stdDev": "0.45s",
+            "cv": "4.15%"
           },
           {
             "testKey": "WIDGET-02",
             "metric": "Drag and Reposition",
-            "benchmark": "100\\%",
-            "average": "7.53s",
-            "stdDev": "4.59s",
-            "cv": "61.02%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.77s",
+            "stdDev": "0.36s",
+            "cv": "5.30%"
           },
           {
             "testKey": "WIDGET-03",
             "metric": "Resize Success",
-            "benchmark": "100\\%",
-            "average": "6.93s",
-            "stdDev": "4.30s",
-            "cv": "61.99%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.21s",
+            "stdDev": "0.35s",
+            "cv": "5.59%"
           },
           {
             "testKey": "WIDGET-04",
             "metric": "Functionality After Manip",
-            "benchmark": "100\\%",
-            "average": "13.49s",
-            "stdDev": "3.89s",
-            "cv": "28.84%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "13.08s",
+            "stdDev": "0.40s",
+            "cv": "3.06%"
           },
           {
             "testKey": "WIDGET-05",
             "metric": "Widgets Visible Response",
-            "benchmark": "100\\%",
-            "average": "4.16s",
-            "stdDev": "0.13s",
-            "cv": "3.24%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.04s",
+            "stdDev": "0.59s",
+            "cv": "11.81%"
           }
         ]
       }
@@ -622,28 +1473,32 @@
   {
     "runCount": 20,
     "overallStability": {
-      "stable": 25,
-      "acceptable": 2,
-      "unstable": 4,
-      "total": 31,
-      "riskLevel": "medium",
+      "stable": 22,
+      "acceptable": 9,
+      "unstable": 1,
+      "total": 32,
+      "riskLevel": "high",
       "unstableTests": [
-        "WIDGET-01",
-        "WIDGET-02",
-        "WIDGET-03",
-        "WIDGET-04"
+        "EFF-04"
       ],
       "acceptableTests": [
         "A11Y-01",
-        "A11Y-02"
+        "A11Y-02",
+        "A11Y-03",
+        "A11Y-06",
+        "EFF-01",
+        "EFF-06",
+        "EFF-07",
+        "ERROR-05",
+        "WIDGET-05"
       ]
     },
     "saturation": {
       "cvTrajectory": [
-        8.694878165911959
+        8.55735886490861
       ],
       "stabilityIndices": [
-        83.87096774193549
+        82.8125
       ],
       "saturationPointCV": 1,
       "saturationPointCI": 1,
@@ -658,59 +1513,80 @@
         "tests": [
           {
             "testKey": "A11Y-01",
-            "metric": "Critical Violations Count",
-            "benchmark": "0",
-            "average": "3.77s",
-            "stdDev": "0.41s",
-            "cv": "10.86%"
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 20,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-02",
-            "metric": "Serious Violations Count",
-            "benchmark": "0",
-            "average": "9.17s",
-            "stdDev": "1.00s",
-            "cv": "10.86%"
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-03",
-            "metric": "Color Contrast Compliance",
-            "benchmark": "100\\%",
-            "average": "8.34s",
-            "stdDev": "0.54s",
-            "cv": "6.43%"
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-04",
-            "metric": "ARIA Labels Present",
-            "benchmark": "100\\%",
-            "average": "5.91s",
-            "stdDev": "0.36s",
-            "cv": "6.17%"
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-05",
-            "metric": "Tab Order Logical",
-            "benchmark": "100\\%",
-            "average": "4.50s",
-            "stdDev": "0.36s",
-            "cv": "8.08%"
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-06",
-            "metric": "Focus Indicators Visible",
-            "benchmark": "100\\%",
-            "average": "3.88s",
-            "stdDev": "0.36s",
-            "cv": "9.40%"
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-07",
-            "metric": "Keyboard Workflow Complete",
-            "benchmark": "100\\%",
-            "average": "6.12s",
-            "stdDev": "0.40s",
-            "cv": "6.56%"
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 20,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           }
         ]
       },
@@ -720,50 +1596,69 @@
           {
             "testKey": "EFF-01",
             "metric": "Load Memory Dump Success",
-            "benchmark": "80\\%+",
-            "average": "3.09s",
-            "stdDev": "0.14s",
-            "cv": "4.47%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.50s",
+            "stdDev": "0.48s",
+            "cv": "19.29%"
           },
           {
             "testKey": "EFF-02",
             "metric": "Identify Suspicious Processes",
-            "benchmark": "80\\%+",
-            "average": "6.66s",
-            "stdDev": "0.17s",
-            "cv": "2.59%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "7.11s",
+            "stdDev": "0.55s",
+            "cv": "7.68%"
           },
           {
             "testKey": "EFF-03",
             "metric": "Drill Down Process Details",
-            "benchmark": "80\\%+",
-            "average": "6.23s",
-            "stdDev": "0.22s",
-            "cv": "3.49%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.69s",
+            "stdDev": "0.61s",
+            "cv": "9.16%"
           },
           {
             "testKey": "EFF-04",
             "metric": "Details Panel Completeness",
             "benchmark": "",
-            "average": "7.27s",
-            "stdDev": "0.19s",
-            "cv": "2.59%"
+            "type": "performance",
+            "average": "2.95s",
+            "stdDev": "0.65s",
+            "cv": "21.90%"
           },
           {
             "testKey": "EFF-05",
             "metric": "Tooltip Info Completeness",
             "benchmark": "",
-            "average": "7.31s",
-            "stdDev": "0.21s",
-            "cv": "2.87%"
+            "type": "performance",
+            "average": "8.11s",
+            "stdDev": "0.55s",
+            "cv": "6.74%"
           },
           {
             "testKey": "EFF-06",
-            "metric": "Error Resilience Success",
-            "benchmark": "80\\%+",
-            "average": "5.67s",
-            "stdDev": "0.10s",
-            "cv": "1.82%"
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 20,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 20,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
           }
         ]
       },
@@ -774,41 +1669,46 @@
             "testKey": "ERROR-01",
             "metric": "Wrong Selection Recovery",
             "benchmark": "",
-            "average": "6.23s",
-            "stdDev": "0.13s",
-            "cv": "2.14%"
+            "type": "performance",
+            "average": "6.57s",
+            "stdDev": "0.39s",
+            "cv": "5.89%"
           },
           {
             "testKey": "ERROR-02",
             "metric": "Error Message Clarity",
-            "benchmark": "100\\%",
-            "average": "5.06s",
-            "stdDev": "0.11s",
-            "cv": "2.27%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.57s",
+            "stdDev": "0.36s",
+            "cv": "6.52%"
           },
           {
             "testKey": "ERROR-03",
             "metric": "Crash-Free Rate",
-            "benchmark": "100\\%",
-            "average": "6.23s",
-            "stdDev": "0.13s",
-            "cv": "2.10%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.82s",
+            "stdDev": "0.39s",
+            "cv": "5.73%"
           },
           {
             "testKey": "ERROR-04",
             "metric": "Invalid State Recovery",
-            "benchmark": "100\\%",
-            "average": "7.72s",
-            "stdDev": "0.09s",
-            "cv": "1.17%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.38s",
+            "stdDev": "0.39s",
+            "cv": "4.62%"
           },
           {
             "testKey": "ERROR-05",
             "metric": "Graceful Degradation",
-            "benchmark": "100\\%",
-            "average": "3.72s",
-            "stdDev": "0.17s",
-            "cv": "4.61%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.53s",
+            "stdDev": "0.62s",
+            "cv": "13.70%"
           }
         ]
       },
@@ -819,65 +1719,73 @@
             "testKey": "ANALYST-01",
             "metric": "Suspicious Region ID Speed",
             "benchmark": "",
-            "average": "7.35s",
-            "stdDev": "0.23s",
-            "cv": "3.19%"
+            "type": "performance",
+            "average": "8.22s",
+            "stdDev": "0.49s",
+            "cv": "5.99%"
           },
           {
             "testKey": "ANALYST-02",
             "metric": "Multi-Process Analysis Time",
             "benchmark": "",
-            "average": "10.69s",
-            "stdDev": "0.17s",
-            "cv": "1.61%"
+            "type": "performance",
+            "average": "11.32s",
+            "stdDev": "0.60s",
+            "cv": "5.30%"
           },
           {
             "testKey": "ANALYST-03",
             "metric": "Advanced Filter Workflow",
             "benchmark": "",
-            "average": "12.00s",
-            "stdDev": "0.24s",
-            "cv": "1.99%"
+            "type": "performance",
+            "average": "12.43s",
+            "stdDev": "0.47s",
+            "cv": "3.81%"
           },
           {
             "testKey": "ANALYST-04",
             "metric": "Shared Memory Analysis",
             "benchmark": "",
-            "average": "7.51s",
-            "stdDev": "0.13s",
-            "cv": "1.74%"
+            "type": "performance",
+            "average": "8.17s",
+            "stdDev": "0.60s",
+            "cv": "7.34%"
           },
           {
             "testKey": "STUDENT-01",
             "metric": "Student Exploratory Time",
             "benchmark": "",
-            "average": "11.65s",
-            "stdDev": "0.15s",
-            "cv": "1.29%"
+            "type": "performance",
+            "average": "12.40s",
+            "stdDev": "0.54s",
+            "cv": "4.37%"
           },
           {
             "testKey": "STUDENT-02",
             "metric": "Legend Learning Time",
             "benchmark": "",
-            "average": "9.02s",
-            "stdDev": "0.17s",
-            "cv": "1.93%"
+            "type": "performance",
+            "average": "10.06s",
+            "stdDev": "0.62s",
+            "cv": "6.21%"
           },
           {
             "testKey": "STUDENT-03",
             "metric": "Trial and Error Time",
             "benchmark": "",
-            "average": "13.22s",
-            "stdDev": "0.20s",
-            "cv": "1.52%"
+            "type": "performance",
+            "average": "13.36s",
+            "stdDev": "0.39s",
+            "cv": "2.88%"
           },
           {
             "testKey": "STUDENT-04",
             "metric": "Filter Discovery Time",
             "benchmark": "",
-            "average": "8.87s",
-            "stdDev": "0.29s",
-            "cv": "3.30%"
+            "type": "performance",
+            "average": "9.17s",
+            "stdDev": "0.38s",
+            "cv": "4.13%"
           }
         ]
       },
@@ -887,42 +1795,47 @@
           {
             "testKey": "WIDGET-01",
             "metric": "Widget Collapse/Expand",
-            "benchmark": "100\\%",
-            "average": "11.11s",
-            "stdDev": "4.36s",
-            "cv": "39.29%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.88s",
+            "stdDev": "0.49s",
+            "cv": "4.52%"
           },
           {
             "testKey": "WIDGET-02",
             "metric": "Drag and Reposition",
-            "benchmark": "100\\%",
-            "average": "6.75s",
-            "stdDev": "3.34s",
-            "cv": "49.53%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.59s",
+            "stdDev": "0.38s",
+            "cv": "5.73%"
           },
           {
             "testKey": "WIDGET-03",
             "metric": "Resize Success",
-            "benchmark": "100\\%",
-            "average": "6.26s",
-            "stdDev": "3.11s",
-            "cv": "49.75%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.20s",
+            "stdDev": "0.34s",
+            "cv": "5.53%"
           },
           {
             "testKey": "WIDGET-04",
             "metric": "Functionality After Manip",
-            "benchmark": "100\\%",
-            "average": "12.76s",
-            "stdDev": "2.85s",
-            "cv": "22.33%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "12.84s",
+            "stdDev": "0.43s",
+            "cv": "3.35%"
           },
           {
             "testKey": "WIDGET-05",
             "metric": "Widgets Visible Response",
-            "benchmark": "100\\%",
-            "average": "4.13s",
-            "stdDev": "0.15s",
-            "cv": "3.60%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.09s",
+            "stdDev": "0.52s",
+            "cv": "10.30%"
           }
         ]
       }
@@ -931,28 +1844,31 @@
   {
     "runCount": 30,
     "overallStability": {
-      "stable": 25,
-      "acceptable": 3,
-      "unstable": 3,
-      "total": 31,
+      "stable": 23,
+      "acceptable": 8,
+      "unstable": 1,
+      "total": 32,
       "riskLevel": "medium",
       "unstableTests": [
-        "WIDGET-01",
-        "WIDGET-02",
-        "WIDGET-03"
+        "EFF-04"
       ],
       "acceptableTests": [
         "A11Y-01",
         "A11Y-02",
-        "WIDGET-04"
+        "A11Y-03",
+        "A11Y-06",
+        "EFF-01",
+        "EFF-06",
+        "EFF-07",
+        "ERROR-05"
       ]
     },
     "saturation": {
       "cvTrajectory": [
-        7.774697274671786
+        8.556280711147924
       ],
       "stabilityIndices": [
-        85.48387096774194
+        84.375
       ],
       "saturationPointCV": 1,
       "saturationPointCI": 1,
@@ -967,59 +1883,80 @@
         "tests": [
           {
             "testKey": "A11Y-01",
-            "metric": "Critical Violations Count",
-            "benchmark": "0",
-            "average": "3.78s",
-            "stdDev": "0.39s",
-            "cv": "10.33%"
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 30,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-02",
-            "metric": "Serious Violations Count",
-            "benchmark": "0",
-            "average": "9.03s",
-            "stdDev": "0.91s",
-            "cv": "10.02%"
+            "metric": "No violations after interaction",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-03",
-            "metric": "Color Contrast Compliance",
-            "benchmark": "100\\%",
-            "average": "8.26s",
-            "stdDev": "0.46s",
-            "cv": "5.58%"
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "0 viol.",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-04",
-            "metric": "ARIA Labels Present",
-            "benchmark": "100\\%",
-            "average": "5.89s",
-            "stdDev": "0.30s",
-            "cv": "5.14%"
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-05",
-            "metric": "Tab Order Logical",
-            "benchmark": "100\\%",
-            "average": "4.50s",
-            "stdDev": "0.31s",
-            "cv": "6.97%"
+            "metric": "Tab order is logical",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-06",
-            "metric": "Focus Indicators Visible",
-            "benchmark": "100\\%",
-            "average": "3.86s",
-            "stdDev": "0.31s",
-            "cv": "7.96%"
+            "metric": "Focus indicators visible",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-07",
-            "metric": "Keyboard Workflow Complete",
-            "benchmark": "100\\%",
-            "average": "6.10s",
-            "stdDev": "0.35s",
-            "cv": "5.69%"
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 30,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           }
         ]
       },
@@ -1029,50 +1966,69 @@
           {
             "testKey": "EFF-01",
             "metric": "Load Memory Dump Success",
-            "benchmark": "80\\%+",
-            "average": "3.08s",
-            "stdDev": "0.15s",
-            "cv": "4.82%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "2.47s",
+            "stdDev": "0.40s",
+            "cv": "16.34%"
           },
           {
             "testKey": "EFF-02",
             "metric": "Identify Suspicious Processes",
-            "benchmark": "80\\%+",
-            "average": "6.66s",
-            "stdDev": "0.17s",
-            "cv": "2.53%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "7.13s",
+            "stdDev": "0.47s",
+            "cv": "6.62%"
           },
           {
             "testKey": "EFF-03",
             "metric": "Drill Down Process Details",
-            "benchmark": "80\\%+",
-            "average": "6.21s",
-            "stdDev": "0.19s",
-            "cv": "3.01%"
+            "benchmark": "80%+",
+            "type": "performance",
+            "average": "6.70s",
+            "stdDev": "0.53s",
+            "cv": "7.84%"
           },
           {
             "testKey": "EFF-04",
             "metric": "Details Panel Completeness",
             "benchmark": "",
-            "average": "7.23s",
-            "stdDev": "0.18s",
-            "cv": "2.50%"
+            "type": "performance",
+            "average": "2.82s",
+            "stdDev": "0.58s",
+            "cv": "20.71%"
           },
           {
             "testKey": "EFF-05",
             "metric": "Tooltip Info Completeness",
             "benchmark": "",
-            "average": "7.28s",
-            "stdDev": "0.18s",
-            "cv": "2.53%"
+            "type": "performance",
+            "average": "8.12s",
+            "stdDev": "0.47s",
+            "cv": "5.84%"
           },
           {
             "testKey": "EFF-06",
-            "metric": "Error Resilience Success",
-            "benchmark": "80\\%+",
-            "average": "5.65s",
-            "stdDev": "0.11s",
-            "cv": "1.90%"
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 30,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "100%",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 30,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
           }
         ]
       },
@@ -1083,41 +2039,46 @@
             "testKey": "ERROR-01",
             "metric": "Wrong Selection Recovery",
             "benchmark": "",
-            "average": "6.22s",
-            "stdDev": "0.13s",
-            "cv": "2.03%"
+            "type": "performance",
+            "average": "6.61s",
+            "stdDev": "0.39s",
+            "cv": "5.84%"
           },
           {
             "testKey": "ERROR-02",
             "metric": "Error Message Clarity",
-            "benchmark": "100\\%",
-            "average": "5.09s",
-            "stdDev": "0.13s",
-            "cv": "2.50%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.65s",
+            "stdDev": "0.52s",
+            "cv": "9.26%"
           },
           {
             "testKey": "ERROR-03",
             "metric": "Crash-Free Rate",
-            "benchmark": "100\\%",
-            "average": "6.24s",
-            "stdDev": "0.13s",
-            "cv": "2.08%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.84s",
+            "stdDev": "0.52s",
+            "cv": "7.54%"
           },
           {
             "testKey": "ERROR-04",
             "metric": "Invalid State Recovery",
-            "benchmark": "100\\%",
-            "average": "7.76s",
-            "stdDev": "0.14s",
-            "cv": "1.84%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "8.45s",
+            "stdDev": "0.54s",
+            "cv": "6.45%"
           },
           {
             "testKey": "ERROR-05",
             "metric": "Graceful Degradation",
-            "benchmark": "100\\%",
-            "average": "3.75s",
-            "stdDev": "0.21s",
-            "cv": "5.54%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "4.65s",
+            "stdDev": "0.64s",
+            "cv": "13.87%"
           }
         ]
       },
@@ -1128,65 +2089,73 @@
             "testKey": "ANALYST-01",
             "metric": "Suspicious Region ID Speed",
             "benchmark": "",
-            "average": "7.33s",
-            "stdDev": "0.21s",
-            "cv": "2.83%"
+            "type": "performance",
+            "average": "8.21s",
+            "stdDev": "0.44s",
+            "cv": "5.36%"
           },
           {
             "testKey": "ANALYST-02",
             "metric": "Multi-Process Analysis Time",
             "benchmark": "",
-            "average": "10.69s",
-            "stdDev": "0.17s",
-            "cv": "1.58%"
+            "type": "performance",
+            "average": "11.32s",
+            "stdDev": "0.59s",
+            "cv": "5.17%"
           },
           {
             "testKey": "ANALYST-03",
             "metric": "Advanced Filter Workflow",
             "benchmark": "",
-            "average": "11.99s",
-            "stdDev": "0.22s",
-            "cv": "1.85%"
+            "type": "performance",
+            "average": "12.49s",
+            "stdDev": "0.47s",
+            "cv": "3.78%"
           },
           {
             "testKey": "ANALYST-04",
             "metric": "Shared Memory Analysis",
             "benchmark": "",
-            "average": "7.50s",
-            "stdDev": "0.12s",
-            "cv": "1.60%"
+            "type": "performance",
+            "average": "8.18s",
+            "stdDev": "0.52s",
+            "cv": "6.39%"
           },
           {
             "testKey": "STUDENT-01",
             "metric": "Student Exploratory Time",
             "benchmark": "",
-            "average": "11.65s",
-            "stdDev": "0.14s",
-            "cv": "1.24%"
+            "type": "performance",
+            "average": "12.38s",
+            "stdDev": "0.46s",
+            "cv": "3.74%"
           },
           {
             "testKey": "STUDENT-02",
             "metric": "Legend Learning Time",
             "benchmark": "",
-            "average": "8.98s",
-            "stdDev": "0.16s",
-            "cv": "1.79%"
+            "type": "performance",
+            "average": "9.96s",
+            "stdDev": "0.59s",
+            "cv": "5.96%"
           },
           {
             "testKey": "STUDENT-03",
             "metric": "Trial and Error Time",
             "benchmark": "",
-            "average": "13.22s",
-            "stdDev": "0.26s",
-            "cv": "1.99%"
+            "type": "performance",
+            "average": "13.43s",
+            "stdDev": "0.43s",
+            "cv": "3.19%"
           },
           {
             "testKey": "STUDENT-04",
             "metric": "Filter Discovery Time",
             "benchmark": "",
-            "average": "8.86s",
-            "stdDev": "0.26s",
-            "cv": "2.93%"
+            "type": "performance",
+            "average": "9.17s",
+            "stdDev": "0.35s",
+            "cv": "3.86%"
           }
         ]
       },
@@ -1196,42 +2165,47 @@
           {
             "testKey": "WIDGET-01",
             "metric": "Widget Collapse/Expand",
-            "benchmark": "100\\%",
-            "average": "10.73s",
-            "stdDev": "3.60s",
-            "cv": "33.58%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "10.89s",
+            "stdDev": "0.46s",
+            "cv": "4.26%"
           },
           {
             "testKey": "WIDGET-02",
             "metric": "Drag and Reposition",
-            "benchmark": "100\\%",
-            "average": "6.47s",
-            "stdDev": "2.76s",
-            "cv": "42.68%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.58s",
+            "stdDev": "0.34s",
+            "cv": "5.17%"
           },
           {
             "testKey": "WIDGET-03",
             "metric": "Resize Success",
-            "benchmark": "100\\%",
-            "average": "5.99s",
-            "stdDev": "2.57s",
-            "cv": "42.89%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "6.20s",
+            "stdDev": "0.33s",
+            "cv": "5.38%"
           },
           {
             "testKey": "WIDGET-04",
             "metric": "Functionality After Manip",
-            "benchmark": "100\\%",
-            "average": "12.51s",
-            "stdDev": "2.35s",
-            "cv": "18.81%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "12.82s",
+            "stdDev": "0.42s",
+            "cv": "3.25%"
           },
           {
             "testKey": "WIDGET-05",
             "metric": "Widgets Visible Response",
-            "benchmark": "100\\%",
-            "average": "4.12s",
-            "stdDev": "0.18s",
-            "cv": "4.28%"
+            "benchmark": "100%",
+            "type": "performance",
+            "average": "5.12s",
+            "stdDev": "0.50s",
+            "cv": "9.85%"
           }
         ]
       }

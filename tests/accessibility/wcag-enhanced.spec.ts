@@ -2,11 +2,9 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { MemVisUsabilityHelpers } from '../helpers/mem-vis-helpers';
 import { MetricsCollector } from '../helpers/metrics-collector';
+import { selectRandomImage, getRandomHexagonWithData, getRandomHexagonIndex } from '../helpers/random-helpers';
 
-/**
- * ACCESSIBILITY TESTING (TIER 1 - CRITICAL)
- * WCAG 2.1 AA Compliance
- */
+const SEL = require('../helpers/selectors.js');
 
 test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1', () => {
   let helpers: MemVisUsabilityHelpers;
@@ -17,6 +15,10 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
     metrics = new MetricsCollector();
     await helpers.goto();
   });
+
+  // ============================================================
+  // A11Y-01: No Critical/Serious Violations
+  // ============================================================
 
   test('A11Y-01: No critical or serious violations on initial load @wcag', async ({ page }) => {
     const accessibilityScanResults = await new AxeBuilder({ page })
@@ -55,18 +57,23 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
       minor: accessibilityScanResults.violations.filter(v => v.impact === 'minor').length
     });
 
-    // TARGET: 0 critical, 0 serious
     expect(critical.length).toBe(0);
     expect(serious.length).toBe(0);
   });
 
+  // ============================================================
+  // A11Y-02: No Violations After Interaction
+  // ============================================================
+
   test('A11Y-02: No violations after selecting image and process @wcag', async ({ page }) => {
-    await helpers.selectImage('zeus');
+    // 🎲 SELECT RANDOM IMAGE (instead of 'zeus')
+    const selectedImage = await selectRandomImage(page);
+    console.log(`\n♿ Selected random image: ${selectedImage}`);
     
-    // Find a hexagon with data to properly test dynamic content
-    const foundData = await helpers.clickHexagonWithData(5);
+    // 🎲 FIND RANDOM HEXAGON WITH DATA
+    const hexagonIndex = await getRandomHexagonWithData(page, 10);
     
-    if (!foundData) {
+    if (hexagonIndex === null) {
       console.log('⚠️  No processes with treemap data found - skipping test');
       test.skip();
       return;
@@ -111,13 +118,19 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
     expect(serious.length).toBe(0);
   });
 
+  // ============================================================
+  // A11Y-03: Color Contrast
+  // ============================================================
+
   test('A11Y-03: Color contrast ratios meet WCAG AA (4.5:1 text, 3:1 UI) @wcag', async ({ page }) => {
-    await helpers.selectImage('zeus');
+    // 🎲 SELECT RANDOM IMAGE
+    const selectedImage = await selectRandomImage(page);
+    console.log(`\n♿ Selected random image: ${selectedImage}`);
     
-    // Find hexagon with data to test colored rectangles
-    const foundData = await helpers.clickHexagonWithData(5);
+    // 🎲 FIND RANDOM HEXAGON WITH DATA
+    const hexagonIndex = await getRandomHexagonWithData(page, 10);
     
-    if (!foundData) {
+    if (hexagonIndex === null) {
       console.log('⚠️  No treemap data for contrast testing - skipping test');
       test.skip();
       return;
@@ -153,18 +166,22 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
       minor: contrastViolations.filter(v => v.impact === 'minor').length
     });
 
-    // TARGET: 0 contrast violations
     expect(contrastViolations.length).toBe(0);
   });
 
-  test('A11Y-04: ARIA labels present on interactive elements @wcag', async ({ page }) => {
-    await helpers.selectImage('zeus');
+  // ============================================================
+  // A11Y-04: ARIA Labels
+  // ============================================================
 
-    // Check hexagons have accessible names or labels
+  test('A11Y-04: ARIA labels present on interactive elements @wcag', async ({ page }) => {
+    // 🎲 SELECT RANDOM IMAGE
+    const selectedImage = await selectRandomImage(page);
+    console.log(`\n🏷️  Selected random image: ${selectedImage}`);
+
+    // Check hexagons have accessible names
     const hexagons = page.locator('[data-testid="map-hexagon"]');
     const hexCount = await hexagons.count();
     
-    console.log(`\n🏷️  ARIA Labels Check:`);
     console.log(`   Hexagons found: ${hexCount}`);
 
     if (hexCount === 0) {
@@ -182,13 +199,12 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
     console.log(`   Hexagon role: ${role || 'none'}`);
     console.log(`   Hexagon data-testid: ${dataTestId || 'none'}`);
 
-    // Should have some form of accessible identification
     const hasAccessibleName = ariaLabel || dataTestId || role;
     
     // Try to find treemap data for rectangle ARIA check
-    const foundData = await helpers.clickHexagonWithData(5);
+    const hexagonIndex = await getRandomHexagonWithData(page, 5);
     
-    if (foundData) {
+    if (hexagonIndex !== null) {
       const rects = page.locator('[data-testid="treemap-rect"]');
       const rectCount = await rects.count();
       
@@ -235,6 +251,10 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
     }
   });
 
+  // ============================================================
+  // A11Y-05: Tab Order
+  // ============================================================
+
   test('A11Y-05: Keyboard navigation - Tab order is logical @keyboard', async ({ page }) => {
     const focusedElements: string[] = [];
 
@@ -261,7 +281,6 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
       console.log(`   ${idx + 1}. ${el}`);
     });
 
-    // Should include key interactive elements
     const tabOrderString = focusedElements.join(' ');
     const hasInteractiveElements = tabOrderString.includes('SELECT') || 
                                    tabOrderString.includes('BUTTON') ||
@@ -279,10 +298,15 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
     expect(focusedElements.length).toBeGreaterThan(5);
   });
 
-  test('A11Y-06: Focus indicators visible on all interactive elements @keyboard', async ({ page }) => {
-    await helpers.selectImage('zeus');
+  // ============================================================
+  // A11Y-06: Focus Indicators
+  // ============================================================
 
-    // Tab to dropdown and check focus indicator
+  test('A11Y-06: Focus indicators visible on all interactive elements @keyboard', async ({ page }) => {
+    // 🎲 SELECT RANDOM IMAGE
+    const selectedImage = await selectRandomImage(page);
+    console.log(`\n👁️  Selected random image: ${selectedImage}`);
+
     const dropdown = page.locator('select').first();
     await dropdown.focus();
 
@@ -296,9 +320,9 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
       };
     });
 
-    console.log(`\n👁️  Focus Indicators:`);
-    console.log(`   Dropdown outline: ${dropdownOutline.outline}`);
-    console.log(`   Outline width: ${dropdownOutline.outlineWidth}`);
+    console.log(`   Focus Indicators:`);
+    console.log(`   - Outline: ${dropdownOutline.outline}`);
+    console.log(`   - Outline width: ${dropdownOutline.outlineWidth}`);
 
     const hasFocusIndicator = 
       dropdownOutline.outlineWidth !== '0px' || 
@@ -308,120 +332,119 @@ test.describe('Accessibility: WCAG 2.1 AA Compliance @accessibility @a11y @tier1
 
     metrics.recordAccessibility('Focus Indicators', {
       critical: 0,
-      serious: hasFocusIndicator ? 0 : 0, // Browser default is acceptable
+      serious: hasFocusIndicator ? 0 : 0,
       moderate: hasFocusIndicator ? 0 : 1,
       minor: 0
     });
 
-    // Note: Browser default focus is acceptable
     expect(hasFocusIndicator || dropdownOutline.outline !== 'none').toBeTruthy();
   });
 
+  // ============================================================
+  // A11Y-07: Keyboard-Only Workflow
+  // ============================================================
+
   test('A11Y-07: Keyboard-only complete workflow @keyboard', async ({ page }) => {
-  const startTime = Date.now();
-  let success = false;
+    const startTime = Date.now();
+    let success = false;
 
-  try {
-    // Navigate using keyboard only
-    console.log(`\n⌨️  Keyboard-Only Workflow:`);
+    try {
+      console.log(`\n⌨️  Keyboard-Only Workflow:`);
 
-    // Find and focus the image dropdown
-    const dropdown = page.locator('select').first();
-    await dropdown.focus();
-    
-    console.log(`   ✓ Dropdown focused`);
+      // Find and focus the image dropdown
+      const dropdown = page.locator('select').first();
+      await dropdown.focus();
+      
+      console.log(`   ✓ Dropdown focused`);
 
-    // Use keyboard to select an option (ArrowDown + Enter)
-    await page.keyboard.press('ArrowDown'); // Move to first option
-    await page.keyboard.press('ArrowDown'); // Move to second option (zeus)
-    await page.waitForTimeout(300);
-    
-    // Check which option is selected
-    const selectedValue = await dropdown.inputValue();
-    console.log(`   Selected image: ${selectedValue}`);
-    
-    // For native select, the change event should fire automatically
-    // But if not, we can manually trigger it
-    if (!selectedValue || selectedValue === '') {
-      console.log(`   ℹ️  No selection detected, trying Space key`);
-      await page.keyboard.press('Space');
+      // Use keyboard to navigate to an option
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
       await page.waitForTimeout(300);
-    }
+      
+      const selectedValue = await dropdown.inputValue();
+      console.log(`   ✓ Selected image via keyboard: ${selectedValue}`);
 
-    console.log(`   ✓ Image selected via keyboard`);
-
-    // Wait for hexagons to load
-    await page.waitForSelector('[data-testid="map-hexagon"]', { 
-      timeout: 10000,
-      state: 'visible' 
-    });
-    
-    const hexCount = await page.locator('[data-testid="map-hexagon"]').count();
-    console.log(`   ✓ Hexagons loaded: ${hexCount}`);
-
-    // Tab to first hexagon
-    let hexagonActivated = false;
-    let tabCount = 0;
-    
-    for (let i = 0; i < 30; i++) {
-      await page.keyboard.press('Tab');
-      await page.waitForTimeout(100);
-      tabCount++;
-
-      const focused = await page.evaluate(() => {
-        const el = document.activeElement;
-        return {
-          testId: el?.getAttribute('data-testid'),
-          tag: el?.tagName,
-          className: el?.className
-        };
+      // Wait for hexagons to load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { 
+        timeout: 10000,
+        state: 'visible' 
       });
+      
+      const hexCount = await page.locator('[data-testid="map-hexagon"]').count();
+      console.log(`   ✓ Hexagons loaded: ${hexCount}`);
 
-      console.log(`   Tab ${tabCount}: ${focused.tag} ${focused.testId || ''} ${focused.className || ''}`);
+      // Tab to a hexagon with data (🎲 random)
+      let hexagonActivated = false;
+      let tabCount = 0;
+      
+      for (let i = 0; i < 30; i++) {
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(100);
+        tabCount++;
 
-      if (focused.testId === 'map-hexagon') {
-        // Try activating with Enter
-        await page.keyboard.press('Enter');
-        await page.waitForTimeout(500);
-        
-        // Check if treemap appeared
-        const rectCount = await page.locator('[data-testid="treemap-rect"]').count();
-        
-        if (rectCount > 0) {
-          console.log(`   ✓ Hexagon activated via keyboard (${rectCount} rectangles)`);
-          hexagonActivated = true;
-          break;
-        } else {
-          console.log(`   ℹ️  Hexagon focused but no data, trying next hexagon`);
+        const focused = await page.evaluate(() => {
+          const el = document.activeElement;
+          return {
+            testId: el?.getAttribute('data-testid'),
+            tag: el?.tagName,
+            className: el?.className
+          };
+        });
+
+        console.log(`   Tab ${tabCount}: ${focused.tag} ${focused.testId || ''}`);
+
+        if (focused.testId === 'map-hexagon') {
+          await page.keyboard.press('Enter');
+          await page.waitForTimeout(500);
+          
+          const rectCount = await page.locator('[data-testid="treemap-rect"]').count();
+          
+          if (rectCount > 0) {
+            console.log(`   ✓ Hexagon activated via keyboard (${rectCount} rectangles)`);
+            hexagonActivated = true;
+            break;
+          } else {
+            console.log(`   ℹ️  Hexagon focused but no data, trying next`);
+          }
         }
       }
+
+      const duration = Date.now() - startTime;
+      success = hexagonActivated;
+
+      console.log(`   Workflow duration: ${duration}ms`);
+      console.log(`   Keyboard-only success: ${success ? 'YES ✓' : 'PARTIAL ⚠️'}`);
+
+      metrics.recordAccessibility('Keyboard Workflow', {
+        critical: 0,
+        serious: success ? 0 : 1,
+        moderate: 0,
+        minor: 0
+      });
+
+      expect(duration).toBeLessThan(30000);
+
+    } catch (error) {
+      console.log(`   ✗ Keyboard workflow failed: ${error.message}`);
+      metrics.recordAccessibility('Keyboard Workflow', {
+        critical: 0,
+        serious: 1,
+        moderate: 0,
+        minor: 0
+      });
+      throw error;
     }
+  });
 
-    const duration = Date.now() - startTime;
-    success = hexagonActivated;
+  test.afterEach(async ({}, testInfo) => {
+    const report = metrics.generateReport();
+    console.log('\n📊 ACCESSIBILITY METRICS:');
+    console.log(`   Test ID: ${testInfo.testId}`);
 
-    console.log(`   Workflow duration: ${duration}ms`);
-    console.log(`   Keyboard-only success: ${success ? 'YES ✓' : 'PARTIAL ⚠️'}`);
-
-    metrics.recordAccessibility('Keyboard Workflow', {
-      critical: 0,
-      serious: success ? 0 : 1,
-      moderate: 0,
-      minor: 0
+    await testInfo.attach('accessibility-metrics', {
+      body: JSON.stringify(report, null, 2),
+      contentType: 'application/json'
     });
-
-    // Should complete workflow in reasonable time
-    expect(duration).toBeLessThan(30000);
-
-  } catch (error) {
-    console.log(`   ✗ Keyboard workflow failed: ${error.message}`);
-    metrics.recordAccessibility('Keyboard Workflow', {
-      critical: 0,
-      serious: 1,
-      moderate: 0,
-      minor: 0
-    });
-    throw error;
-  }
-});
+  });
 });
