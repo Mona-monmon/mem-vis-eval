@@ -3,6 +3,7 @@
 \geometry{margin=0.4in, top=0.4in, bottom=0.4in}
 \usepackage{booktabs}
 \usepackage[table]{xcolor}
+\usepackage{colortbl}
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{fancyhdr}
@@ -23,6 +24,7 @@
 \setlength{\arraycolsep}{2pt}
 \renewcommand{\arraystretch}{1.1}
 \setlength{\LTpost}{0pt}
+\setlength{\arrayrulewidth}{0.5pt}
 
 \begin{document}
 
@@ -33,35 +35,12 @@
 
 \section*{Executive Summary}
 
-This report aggregates usability test results across multiple test runs. Accessibility tests (A11Y-01 through A11Y-06) measure WCAG 2.1 AA conformity using the specification-level status (ok: true/false) from the test report. All other performance metrics are expressed in \textbf{seconds (s)}.
+This report aggregates usability test results across multiple test runs. All metrics are expressed in \textbf{seconds (s)}.
 
-\subsection*{Accessibility Conformity Tests (A11Y-01 to A11Y-06)}
+\subsection*{Note}
 
-These tests measure WCAG 2.1 AA compliance and report binary pass/fail/skip outcomes based on the `ok` field in report.json:
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\rowcolor{white} \textbf{Spec ok Value} & \textbf{Result} & \textbf{Meaning} \\
-\hline
-\rowcolor{white} \cellcolor{lightgray} true & ✅ PASS & Test spec passed \\
-\hline
-\rowcolor{red!15} false & ❌ FAIL & Test spec failed \\
-\hline
-\rowcolor{lightblue} skipped & ⊘ N/A & Test was skipped \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsection*{Pass Rate Calculation}
-
-For accessibility conformity tests:
-\begin{itemize}
-  \item \textbf{Pass Rate} = (Passed Tests / (Passed + Failed)) $\times$ 100\%
-  \item \textbf{Skip Rate} = (Skipped Tests / Total Tests) $\times$ 100\%
-  \item Skipped tests are tracked separately and excluded from pass rate calculation
-\end{itemize}
+Conformity tests (Pass/Fail tests) are excluded from stability calculations as they measure binary pass/fail outcomes rather than performance variability.
+Stability metrics (CV) apply only to performance tests.
 
 \subsection*{Color Legend for Performance Test Stability}
 
@@ -69,7 +48,7 @@ For accessibility conformity tests:
 \centering
 \begin{tabular}{|l|l|l|}
 \hline
-\rowcolor{white} \textbf{Row Color} & \textbf{CV Range} & \textbf{Meaning} \\
+\rowcolor{white} \textbf{Row Color} & \textbf{Condition} & \textbf{Meaning} \\
 \hline
 \rowcolor{white} \cellcolor{lightgray} None (white) & CV $\leq$ 10\% & \textbf{Stable} --- Highly reliable \\
 \hline
@@ -84,173 +63,319 @@ For accessibility conformity tests:
 \tableofcontents
 \clearpage
 
-\section{Run 1: 3 Test Run(s)}
+\section{Run 1: 22 Test Run(s)}
 
 \subsection{Accessibility}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
-\rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/3F & ❌ 0\% \\
-\hline
 \rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-01 & No critical or serious violations (initial) & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 0P/22F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-02 & No violations after interaction & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-03 & Color contrast ratios meet WCAG AA & 4.5:1 (normal text), 3:1 (large text) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-04 & ARIA labels present on interactive elements & WCAG 2.1 AA conformance (SC-based) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-05 & Tab order is logical & Focus order preserves meaning and operability (SC 2.4.3) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 3P/0F & ✅ 100\% \\
-\hline
+A11Y-06 & Focus indicators visible & Keyboard focus indicator is visible (SC 2.4.7) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & All functionality operable via keyboard (SC 2.1.1) & Avg & 5.15s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Effectiveness}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.23s & 6.7\% \\
+EFF-01 & Load Memory Dump Success & Task success rate (completion of core tasks) & Avg & 1.30s & 4.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & Task success rate (completion of core tasks) & Avg & 5.89s & 0.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & Task success rate (completion of core tasks) & Avg & 5.41s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-04 & Details Panel Completeness & Task success rate (completion of core tasks) & Avg & 1.30s & 4.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness & Task success rate (completion of core tasks) & Avg & 6.51s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-06 & Handle Missing Data Gracefully & Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery & Pass/Fail & 3P/0F (19 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-07 & State Persistence Across Navigation & MISSING & Pass/Fail & 0P/0F (22 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Efficiency}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 6.82s & 2.7\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
+\endhead
+
 \rowcolor{white}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.55s & 4.3\% \\
-\hline
+EFCY-01 & Time to First Interaction & ≤ 0.1s (100ms, feels instantaneous) & Avg & 2.32s & 2.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-EFF-04 & Details Panel Completeness &  & Avg & 2.85s & 5.6\% \\
-\hline
+EFCY-02 & Complete Workflow Time & ≤ 10s (keep attention focused) & Avg & 5.43s & 1.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.16s & 1.0\% \\
-\hline
-\rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (3 skip) & ❌ 0\% \\
-\hline
-\rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (3 skip) & ❌ 0\% \\
-\hline
+EFCY-03 & Clicks to Completion & Low interaction count and non-redundant path relative to defined core workflow & Avg & 7.05s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-04 & Navigation Path Efficiency & Low interaction count and non-redundant path relative to defined core workflow & Avg & 5.92s & 1.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-05 & Click to Panel Display Time & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 5.88s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-06 & Filter Application Speed & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 4.44s & 1.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-07 & Tooltip Latency & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 2.85s & 2.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Error Recovery}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.06s & 1.0\% \\
+ERROR-01 & Wrong Selection Recovery & ≤ 0.1s for immediate feedback; ≤ 1s to preserve flow & Avg & 4.91s & 1.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & Error is visible, understandable, and does not block recovery & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-05 & Graceful Degradation & App remains stable; previously loaded information stays accessible where applicable & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Learnability}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.11s & 1.6\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+LEARN-01 & First-Time User Success & First-time user success (no help) & Avg & 5.22s & 1.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-02 & Image Dropdown Discovery & Feature discovery time (key UI controls) & Avg & 1.25s & 4.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-03 & Tooltip Helpfulness & Feature discovery time (key UI controls) & Avg & 3.64s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-04 & Visual Feedback Clarity & Feature discovery time (key UI controls) & Avg & 4.32s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-05 & Learning Curve Improvement & Attempt 2 faster than Attempt 1 (T2 < T1); report Δ\% improvement & Avg & 12.44s & 0.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-06 & Range Selector Discovery & Feature discovery time (key UI controls) & Avg & 7.21s & 0.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-07 & Suspicious Filter Discovery & Feature discovery time (key UI controls) & Avg & 7.90s & 0.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Satisfaction}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.70s & 3.7\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+SAT-01 & Frustration-Free Completion & Automated workflows complete without application crashes or broken UI state & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-02 & Confidence Score & MISSING & Avg & 10.65s & 0.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-03 & Perceived Ease & MISSING & Avg & 9.13s & 0.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-04 & Error-Free Execution & No uncaught exceptions during scripted interactions & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-05 & UI Consistency Score & MISSING & Avg & 5.10s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-06 & Aesthetic Score & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 4.60s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Domain Workflows}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.52s & 4.2\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
-\rowcolor{orange!15}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.51s & 12.8\% \\
-\hline
+\endhead
+
+\rowcolor{white}
+WRKFLW-01 & Suspicious Region Analysis & Task success rate (completion of core tasks) & Avg & 5.45s & 3.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-02 & Memory Range Exploration & Task success rate (completion of core tasks) & Avg & 9.29s & 2.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-03 & Multi-Region Analysis & Task success rate (completion of core tasks) & Avg & 6.34s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-04 & Hidden Process Identification & Task success rate (completion of core tasks) & Avg & 9.74s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-01 & Shared Memory Filter Works & Task success rate (completion of core tasks) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-02 & Sharing PIDs List Available & Task success rate (completion of core tasks) & Avg & 5.72s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-03 & ControlArea Display Rate & Task success rate (completion of core tasks) & Avg & 5.72s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-04 & Offset Display Rate & Task success rate (completion of core tasks) & Avg & 5.68s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-05 & Cross-Process Sharing ID & Task success rate (completion of core tasks) & Avg & 5.72s & 1.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-01 & Suspicious Visual Indicator & Task success rate (completion of core tasks) & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-02 & Suspicious Label Display & Task success rate (completion of core tasks) & Avg & 5.09s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-03 & Suspicious Filter Isolation & Task success rate (completion of core tasks) & Avg & 5.77s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-04 & Base Address Display Rate & Task success rate (completion of core tasks) & Avg & 4.75s & 1.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-05 & Malicious Pattern Preview & Task success rate (completion of core tasks) & Avg & 5.10s & 1.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{User Profiles}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 7.74s & 4.2\% \\
-\hline
+ANALYST-01 & Suspicious Region ID Speed & Task success rate (completion of core tasks) & Avg & 7.24s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.48s & 2.3\% \\
-\hline
+ANALYST-02 & Multi-Process Analysis Time & Task success rate (completion of core tasks) & Avg & 9.95s & 0.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 11.93s & 0.4\% \\
-\hline
+ANALYST-03 & Advanced Filter Workflow & Task success rate (completion of core tasks) & Avg & 11.99s & 0.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.05s & 5.3\% \\
-\hline
+ANALYST-04 & Shared Memory Analysis & Task success rate (completion of core tasks) & Avg & 7.52s & 0.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.25s & 4.1\% \\
-\hline
+STUDENT-01 & Student Exploratory Time & First-time user success (no help) & Avg & 10.91s & 0.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 9.71s & 4.3\% \\
-\hline
+STUDENT-02 & Legend Learning Time & Feature discovery time (key UI controls) & Avg & 9.51s & 0.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 12.98s & 0.4\% \\
-\hline
+STUDENT-03 & Trial and Error Time & Feature discovery time (key UI controls) & Avg & 13.02s & 1.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 8.86s & 3.3\% \\
-\hline
+STUDENT-04 & Filter Discovery Time & Feature discovery time (key UI controls) & Avg & 8.93s & 0.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Widget Management}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.80s & 1.3\% \\
-\hline
+WIDGET-01 & Widget Collapse/Expand & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 0P/22F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.83s & 5.7\% \\
-\hline
+WIDGET-02 & Drag and Reposition & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 6.08s & 1.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.10s & 5.4\% \\
-\hline
+WIDGET-03 & Resize Success & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 5.75s & 1.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.01s & 4.0\% \\
-\hline
+WIDGET-04 & Functionality After Manip & No crashes; no broken UI state; workflow remains usable & Avg & 15.32s & 0.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.82s & 7.4\% \\
-\hline
+WIDGET-05 & Widgets Visible Response & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 22P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
-\subsection{Stability Assessment (3 run(s))}
+\subsection{Stability Assessment (22 run(s))}
 
 \textbf{Overall Statistics:}
 
 \begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 30/32 (93.8\%)
-  \item Acceptable Tests (CV 10-20\%): 2/32
-  \item Unstable Tests (CV > 20\%): 0/32
+  \item Stable Tests (CV ≤ 10\%): 48/48 (100.0\%)
+  \item Acceptable Tests (CV 10-20\%): 0/48
+  \item Unstable Tests (CV > 20\%): 0/48
   \item \textbf{Risk Level}: LOW
 \end{itemize}
 
 \textbf{Recommendation:}
 
-ACCEPTABLE --- 93.8\% stable (30/32), 0.0\% unstable (0/32). Can report with confidence.
+EXCELLENT --- 100.0\% stable (48/48), no unstable tests. Results are highly reliable for reporting.
 
 \subsection{Saturation Analysis}
 
@@ -262,173 +387,319 @@ ACCEPTABLE --- 93.8\% stable (30/32), 0.0\% unstable (0/32). Can report with con
 
 \clearpage
 
-\section{Run 2: 5 Test Run(s)}
+\section{Run 2: 55 Test Run(s)}
 
 \subsection{Accessibility}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
-\rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/5F & ❌ 0\% \\
-\hline
 \rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-01 & No critical or serious violations (initial) & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 0P/55F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-02 & No violations after interaction & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-03 & Color contrast ratios meet WCAG AA & 4.5:1 (normal text), 3:1 (large text) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-04 & ARIA labels present on interactive elements & WCAG 2.1 AA conformance (SC-based) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-05 & Tab order is logical & Focus order preserves meaning and operability (SC 2.4.3) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 5P/0F & ✅ 100\% \\
-\hline
+A11Y-06 & Focus indicators visible & Keyboard focus indicator is visible (SC 2.4.7) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-07 & Keyboard-only workflow completes & All functionality operable via keyboard (SC 2.1.1) & Avg & 5.03s & 3.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Effectiveness}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
-\rowcolor{red!15}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.59s & 33.3\% \\
-\hline
-\rowcolor{white}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 6.83s & 2.5\% \\
-\hline
-\rowcolor{white}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.40s & 4.6\% \\
-\hline
 \rowcolor{orange!15}
-EFF-04 & Details Panel Completeness &  & Avg & 2.69s & 10.5\% \\
+EFF-01 & Load Memory Dump Success & Task success rate (completion of core tasks) & Avg & 1.22s & 11.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-02 & Identify Suspicious Processes & Task success rate (completion of core tasks) & Avg & 5.78s & 2.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-03 & Drill Down Process Details & Task success rate (completion of core tasks) & Avg & 5.29s & 3.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+EFF-04 & Details Panel Completeness & Task success rate (completion of core tasks) & Avg & 1.18s & 13.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-05 & Tooltip Info Completeness & Task success rate (completion of core tasks) & Avg & 6.36s & 2.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-06 & Handle Missing Data Gracefully & Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery & Pass/Fail & 7P/0F (48 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-07 & State Persistence Across Navigation & MISSING & Pass/Fail & 0P/0F (55 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Efficiency}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.15s & 1.2\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
-\rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (5 skip) & ❌ 0\% \\
-\hline
-\rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (5 skip) & ❌ 0\% \\
-\hline
+\endhead
+
+\rowcolor{white}
+EFCY-01 & Time to First Interaction & ≤ 0.1s (100ms, feels instantaneous) & Avg & 2.22s & 6.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-02 & Complete Workflow Time & ≤ 10s (keep attention focused) & Avg & 5.31s & 3.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-03 & Clicks to Completion & Low interaction count and non-redundant path relative to defined core workflow & Avg & 6.90s & 2.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-04 & Navigation Path Efficiency & Low interaction count and non-redundant path relative to defined core workflow & Avg & 5.80s & 3.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-05 & Click to Panel Display Time & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 5.79s & 2.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-06 & Filter Application Speed & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 4.31s & 3.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFCY-07 & Tooltip Latency & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 2.74s & 5.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Error Recovery}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.25s & 5.8\% \\
+ERROR-01 & Wrong Selection Recovery & ≤ 0.1s for immediate feedback; ≤ 1s to preserve flow & Avg & 4.77s & 4.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & Error is visible, understandable, and does not block recovery & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-05 & Graceful Degradation & App remains stable; previously loaded information stays accessible where applicable & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Learnability}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.24s & 3.6\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
+\endhead
+
 \rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.60s & 3.8\% \\
-\hline
-\rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.41s & 3.8\% \\
-\hline
+LEARN-01 & First-Time User Success & First-time user success (no help) & Avg & 5.08s & 3.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{orange!15}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.49s & 10.2\% \\
+LEARN-02 & Image Dropdown Discovery & Feature discovery time (key UI controls) & Avg & 1.16s & 12.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-03 & Tooltip Helpfulness & Feature discovery time (key UI controls) & Avg & 3.54s & 4.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-04 & Visual Feedback Clarity & Feature discovery time (key UI controls) & Avg & 4.23s & 3.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-05 & Learning Curve Improvement & Attempt 2 faster than Attempt 1 (T2 < T1); report Δ\% improvement & Avg & 12.21s & 2.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-06 & Range Selector Discovery & Feature discovery time (key UI controls) & Avg & 7.10s & 2.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+LEARN-07 & Suspicious Filter Discovery & Feature discovery time (key UI controls) & Avg & 7.74s & 2.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Satisfaction}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
+\rowcolor{white}
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+SAT-01 & Frustration-Free Completion & Automated workflows complete without application crashes or broken UI state & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-02 & Confidence Score & MISSING & Avg & 10.48s & 2.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-03 & Perceived Ease & MISSING & Avg & 8.98s & 2.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-04 & Error-Free Execution & No uncaught exceptions during scripted interactions & Pass/Fail & 54P/1F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-05 & UI Consistency Score & MISSING & Avg & 4.94s & 3.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+SAT-06 & Aesthetic Score & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 4.56s & 19.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Domain Workflows}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{white}
+WRKFLW-01 & Suspicious Region Analysis & Task success rate (completion of core tasks) & Avg & 5.25s & 6.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-02 & Memory Range Exploration & Task success rate (completion of core tasks) & Avg & 9.11s & 5.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-03 & Multi-Region Analysis & Task success rate (completion of core tasks) & Avg & 6.22s & 3.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+WRKFLW-04 & Hidden Process Identification & Task success rate (completion of core tasks) & Avg & 9.60s & 2.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-01 & Shared Memory Filter Works & Task success rate (completion of core tasks) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-02 & Sharing PIDs List Available & Task success rate (completion of core tasks) & Avg & 5.80s & 28.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+SHMEM-03 & ControlArea Display Rate & Task success rate (completion of core tasks) & Avg & 5.63s & 11.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-04 & Offset Display Rate & Task success rate (completion of core tasks) & Avg & 5.73s & 24.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SHMEM-05 & Cross-Process Sharing ID & Task success rate (completion of core tasks) & Avg & 5.61s & 9.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-01 & Suspicious Visual Indicator & Task success rate (completion of core tasks) & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-02 & Suspicious Label Display & Task success rate (completion of core tasks) & Avg & 4.98s & 3.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-03 & Suspicious Filter Isolation & Task success rate (completion of core tasks) & Avg & 5.67s & 2.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-04 & Base Address Display Rate & Task success rate (completion of core tasks) & Avg & 4.61s & 3.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+DF-05 & Malicious Pattern Preview & Task success rate (completion of core tasks) & Avg & 4.97s & 3.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{User Profiles}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.13s & 7.8\% \\
-\hline
+ANALYST-01 & Suspicious Region ID Speed & Task success rate (completion of core tasks) & Avg & 7.10s & 2.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.09s & 4.7\% \\
-\hline
+ANALYST-02 & Multi-Process Analysis Time & Task success rate (completion of core tasks) & Avg & 9.83s & 1.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.27s & 4.6\% \\
-\hline
-\rowcolor{orange!15}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.36s & 11.3\% \\
-\hline
+ANALYST-03 & Advanced Filter Workflow & Task success rate (completion of core tasks) & Avg & 11.85s & 1.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.37s & 5.8\% \\
-\hline
+ANALYST-04 & Shared Memory Analysis & Task success rate (completion of core tasks) & Avg & 7.42s & 2.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 10.14s & 6.4\% \\
-\hline
+STUDENT-01 & Student Exploratory Time & First-time user success (no help) & Avg & 10.79s & 1.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 13.29s & 4.5\% \\
-\hline
+STUDENT-02 & Legend Learning Time & Feature discovery time (key UI controls) & Avg & 9.42s & 1.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 9.14s & 6.9\% \\
-\hline
+STUDENT-03 & Trial and Error Time & Feature discovery time (key UI controls) & Avg & 12.82s & 2.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+STUDENT-04 & Filter Discovery Time & Feature discovery time (key UI controls) & Avg & 8.82s & 1.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Widget Management}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.63s & 2.2\% \\
-\hline
+WIDGET-01 & Widget Collapse/Expand & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 0P/55F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+WIDGET-02 & Drag and Reposition & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 6.03s & 11.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+WIDGET-03 & Resize Success & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 5.73s & 11.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.86s & 4.7\% \\
-\hline
+WIDGET-04 & Functionality After Manip & No crashes; no broken UI state; workflow remains usable & Avg & 15.28s & 4.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.19s & 5.1\% \\
-\hline
-\rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.04s & 3.5\% \\
-\hline
-\rowcolor{white}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.79s & 6.0\% \\
-\hline
+WIDGET-05 & Widgets Visible Response & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 55P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
-\subsection{Stability Assessment (5 run(s))}
+\subsection{Stability Assessment (55 run(s))}
 
 \textbf{Overall Statistics:}
 
 \begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 25/32 (78.1\%)
-  \item Acceptable Tests (CV 10-20\%): 6/32
-  \item Unstable Tests (CV > 20\%): 1/32
+  \item Stable Tests (CV ≤ 10\%): 39/48 (81.3\%)
+  \item Acceptable Tests (CV 10-20\%): 7/48
+  \item Unstable Tests (CV > 20\%): 2/48
   \item \textbf{Risk Level}: MEDIUM
 \end{itemize}
 
 \textbf{Recommendation:}
 
-BORDERLINE --- 78.1\% stable (25/32), 18.8\% acceptable. Recommend 1-2 additional runs.
+BORDERLINE --- 81.3\% stable (39/48), 14.6\% acceptable. Recommend 1-2 additional runs.
 
 \subsection{Saturation Analysis}
 
@@ -440,707 +711,319 @@ BORDERLINE --- 78.1\% stable (25/32), 18.8\% acceptable. Recommend 1-2 additiona
 
 \clearpage
 
-\section{Run 3: 7 Test Run(s)}
+\section{Run 3: 90 Test Run(s)}
 
 \subsection{Accessibility}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
+\rowcolor{white}
+A11Y-01 & No critical or serious violations (initial) & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 0P/90F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-02 & No violations after interaction & No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-03 & Color contrast ratios meet WCAG AA & 4.5:1 (normal text), 3:1 (large text) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-04 & ARIA labels present on interactive elements & WCAG 2.1 AA conformance (SC-based) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-05 & Tab order is logical & Focus order preserves meaning and operability (SC 2.4.3) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+A11Y-06 & Focus indicators visible & Keyboard focus indicator is visible (SC 2.4.7) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/7F & ❌ 0\% \\
-\hline
-\rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 7P/0F & ✅ 100\% \\
-\hline
+A11Y-07 & Keyboard-only workflow completes & All functionality operable via keyboard (SC 2.1.1) & Avg & 5.61s & 26.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Effectiveness}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{red!15}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.54s & 29.2\% \\
-\hline
-\rowcolor{orange!15}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.28s & 11.1\% \\
-\hline
-\rowcolor{orange!15}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.84s & 12.6\% \\
-\hline
-\rowcolor{orange!15}
-EFF-04 & Details Panel Completeness &  & Avg & 3.02s & 19.9\% \\
+EFF-01 & Load Memory Dump Success & Task success rate (completion of core tasks) & Avg & 1.75s & 78.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFF-02 & Identify Suspicious Processes & Task success rate (completion of core tasks) & Avg & 6.29s & 21.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFF-03 & Drill Down Process Details & Task success rate (completion of core tasks) & Avg & 5.86s & 25.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFF-04 & Details Panel Completeness & Task success rate (completion of core tasks) & Avg & 1.78s & 78.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFF-05 & Tooltip Info Completeness & Task success rate (completion of core tasks) & Avg & 6.98s & 21.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-06 & Handle Missing Data Gracefully & Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery & Pass/Fail & 17P/0F (73 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+EFF-07 & State Persistence Across Navigation & MISSING & Pass/Fail & 0P/0F (90 skip) & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Efficiency}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.45s & 7.2\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
+\endhead
+
 \rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (7 skip) & ❌ 0\% \\
-\hline
+EFCY-01 & Time to First Interaction & ≤ 0.1s (100ms, feels instantaneous) & Avg & 2.71s & 42.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (7 skip) & ❌ 0\% \\
-\hline
+EFCY-02 & Complete Workflow Time & ≤ 10s (keep attention focused) & Avg & 5.87s & 22.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+EFCY-03 & Clicks to Completion & Low interaction count and non-redundant path relative to defined core workflow & Avg & 7.43s & 15.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+EFCY-04 & Navigation Path Efficiency & Low interaction count and non-redundant path relative to defined core workflow & Avg & 6.29s & 15.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+EFCY-05 & Click to Panel Display Time & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 6.28s & 15.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFCY-06 & Filter Application Speed & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 4.82s & 20.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+EFCY-07 & Tooltip Latency & ≤ 1s (keeps flow of thought uninterrupted) & Avg & 3.37s & 34.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Error Recovery}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{orange!15}
+ERROR-01 & Wrong Selection Recovery & ≤ 0.1s for immediate feedback; ≤ 1s to preserve flow & Avg & 5.13s & 14.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-02 & Error Message Clarity & Error is visible, understandable, and does not block recovery & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-03 & Crash-Free Rate & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-04 & Invalid State Recovery & No crashes; no broken UI state; workflow remains usable & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+ERROR-05 & Graceful Degradation & App remains stable; previously loaded information stays accessible where applicable & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Learnability}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\hline
+\endhead
+
+\rowcolor{red!15}
+LEARN-01 & First-Time User Success & First-time user success (no help) & Avg & 5.82s & 34.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+LEARN-02 & Image Dropdown Discovery & Feature discovery time (key UI controls) & Avg & 1.69s & 63.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+LEARN-03 & Tooltip Helpfulness & Feature discovery time (key UI controls) & Avg & 4.14s & 33.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+LEARN-04 & Visual Feedback Clarity & Feature discovery time (key UI controls) & Avg & 4.83s & 29.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+LEARN-05 & Learning Curve Improvement & Attempt 2 faster than Attempt 1 (T2 < T1); report Δ\% improvement & Avg & 12.91s & 11.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+LEARN-06 & Range Selector Discovery & Feature discovery time (key UI controls) & Avg & 7.69s & 16.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+LEARN-07 & Suspicious Filter Discovery & Feature discovery time (key UI controls) & Avg & 8.47s & 22.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Satisfaction}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
+\hline
+\rowcolor{white}
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.32s & 5.4\% \\
+SAT-01 & Frustration-Free Completion & Automated workflows complete without application crashes or broken UI state & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+SAT-02 & Confidence Score & MISSING & Avg & 11.10s & 15.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+SAT-03 & Perceived Ease & MISSING & Avg & 9.61s & 17.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{white}
+SAT-04 & Error-Free Execution & No uncaught exceptions during scripted interactions & Pass/Fail & 89P/1F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+SAT-05 & UI Consistency Score & MISSING & Avg & 5.37s & 18.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SAT-06 & Aesthetic Score & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 4.91s & 20.7\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\end{longtable}
+
+\subsection{Domain Workflows}
+
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.49s & 7.8\% \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
+\endhead
+
+\rowcolor{red!15}
+WRKFLW-01 & Suspicious Region Analysis & Task success rate (completion of core tasks) & Avg & 5.81s & 23.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+WRKFLW-02 & Memory Range Exploration & Task success rate (completion of core tasks) & Avg & 9.68s & 18.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+WRKFLW-03 & Multi-Region Analysis & Task success rate (completion of core tasks) & Avg & 6.78s & 20.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+WRKFLW-04 & Hidden Process Identification & Task success rate (completion of core tasks) & Avg & 10.26s & 15.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.83s & 6.1\% \\
-\hline
+SHMEM-01 & Shared Memory Filter Works & Task success rate (completion of core tasks) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-02 & Sharing PIDs List Available & Task success rate (completion of core tasks) & Avg & 6.25s & 28.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-03 & ControlArea Display Rate & Task success rate (completion of core tasks) & Avg & 6.18s & 21.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-04 & Offset Display Rate & Task success rate (completion of core tasks) & Avg & 6.28s & 26.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+SHMEM-05 & Cross-Process Sharing ID & Task success rate (completion of core tasks) & Avg & 6.24s & 22.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.39s & 3.3\% \\
-\hline
-\rowcolor{white}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.50s & 8.6\% \\
-\hline
+DF-01 & Suspicious Visual Indicator & Task success rate (completion of core tasks) & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+DF-02 & Suspicious Label Display & Task success rate (completion of core tasks) & Avg & 5.57s & 24.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+DF-03 & Suspicious Filter Isolation & Task success rate (completion of core tasks) & Avg & 6.36s & 24.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+DF-04 & Base Address Display Rate & Task success rate (completion of core tasks) & Avg & 5.38s & 33.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+DF-05 & Malicious Pattern Preview & Task success rate (completion of core tasks) & Avg & 5.71s & 30.4\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{User Profiles}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
-\rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.28s & 7.7\% \\
-\hline
-\rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.33s & 7.2\% \\
-\hline
-\rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.31s & 4.3\% \\
-\hline
-\rowcolor{white}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.31s & 9.7\% \\
-\hline
-\rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.45s & 5.6\% \\
-\hline
-\rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 10.04s & 5.8\% \\
-\hline
-\rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 13.25s & 3.9\% \\
-\hline
-\rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 5.8\% \\
-\hline
+\rowcolor{red!15}
+ANALYST-01 & Suspicious Region ID Speed & Task success rate (completion of core tasks) & Avg & 7.83s & 23.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+ANALYST-02 & Multi-Process Analysis Time & Task success rate (completion of core tasks) & Avg & 10.63s & 17.1\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+ANALYST-03 & Advanced Filter Workflow & Task success rate (completion of core tasks) & Avg & 12.59s & 14.0\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+ANALYST-04 & Shared Memory Analysis & Task success rate (completion of core tasks) & Avg & 8.07s & 19.3\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+STUDENT-01 & Student Exploratory Time & First-time user success (no help) & Avg & 11.45s & 12.8\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+STUDENT-02 & Legend Learning Time & Feature discovery time (key UI controls) & Avg & 10.18s & 17.9\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+STUDENT-03 & Trial and Error Time & Feature discovery time (key UI controls) & Avg & 13.40s & 11.6\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{orange!15}
+STUDENT-04 & Filter Discovery Time & Feature discovery time (key UI controls) & Avg & 9.30s & 13.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
 \subsection{Widget Management}
 
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \hline
 \rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
+\textbf{Test Key} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
 \hline
 \endhead
 
 \rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.90s & 4.3\% \\
-\hline
+WIDGET-01 & Widget Collapse/Expand & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 0P/90F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+WIDGET-02 & Drag and Reposition & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 6.46s & 20.5\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
+\rowcolor{red!15}
+WIDGET-03 & Resize Success & No missing critical UI elements, no severe layout breakage/overlap during interactions & Avg & 6.15s & 20.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.83s & 5.6\% \\
-\hline
+WIDGET-04 & Functionality After Manip & No crashes; no broken UI state; workflow remains usable & Avg & 15.77s & 8.2\% \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.27s & 5.5\% \\
-\hline
-\rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.08s & 3.2\% \\
-\hline
-\rowcolor{orange!15}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 4.93s & 13.8\% \\
-\hline
+WIDGET-05 & Widgets Visible Response & No missing critical UI elements, no severe layout breakage/overlap during interactions & Pass/Fail & 90P/0F & N/A \\
+\cline{1-1}\cline{2-2}\cline{3-6}
 \end{longtable}
 
-\subsection{Stability Assessment (7 run(s))}
+\subsection{Stability Assessment (90 run(s))}
 
 \textbf{Overall Statistics:}
 
 \begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 23/32 (71.9\%)
-  \item Acceptable Tests (CV 10-20\%): 8/32
-  \item Unstable Tests (CV > 20\%): 1/32
-  \item \textbf{Risk Level}: MEDIUM
-\end{itemize}
-
-\textbf{Recommendation:}
-
-NEEDS MORE RUNS --- 71.9\% stable. Too much variability across 9 tests. Recommend 2-3 additional runs.
-
-\subsection{Saturation Analysis}
-
-\begin{itemize}
-  \item Recommended Runs: 1
-  \item Confidence Level: HIGH
-  \item High confidence saturation at 1 runs. Results are stable and reliable.
-\end{itemize}
-
-\clearpage
-
-\section{Run 4: 10 Test Run(s)}
-
-\subsection{Accessibility}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/10F & ❌ 0\% \\
-\hline
-\rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 10P/0F & ✅ 100\% \\
-\hline
-\end{longtable}
-
-\subsection{Effectiveness}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{red!15}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.47s & 25.7\% \\
-\hline
-\rowcolor{white}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.25s & 10.0\% \\
-\hline
-\rowcolor{orange!15}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.79s & 11.6\% \\
-\hline
-\rowcolor{red!15}
-EFF-04 & Details Panel Completeness &  & Avg & 2.98s & 22.0\% \\
-\hline
-\rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.30s & 7.3\% \\
-\hline
-\rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (10 skip) & ❌ 0\% \\
-\hline
-\rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (10 skip) & ❌ 0\% \\
-\hline
-\end{longtable}
-
-\subsection{Error Recovery}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.47s & 7.6\% \\
-\hline
-\rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.53s & 6.7\% \\
-\hline
-\rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.92s & 6.9\% \\
-\hline
-\rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.52s & 5.0\% \\
-\hline
-\rowcolor{orange!15}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.68s & 16.6\% \\
-\hline
-\end{longtable}
-
-\subsection{User Profiles}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.11s & 7.4\% \\
-\hline
-\rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.29s & 6.4\% \\
-\hline
-\rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.31s & 3.6\% \\
-\hline
-\rowcolor{white}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.20s & 8.6\% \\
-\hline
-\rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.39s & 4.9\% \\
-\hline
-\rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 10.10s & 5.7\% \\
-\hline
-\rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 13.31s & 3.6\% \\
-\hline
-\rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 9.16s & 5.2\% \\
-\hline
-\end{longtable}
-
-\subsection{Widget Management}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.87s & 4.2\% \\
-\hline
-\rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.77s & 5.3\% \\
-\hline
-\rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.21s & 5.6\% \\
-\hline
-\rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 13.08s & 3.1\% \\
-\hline
-\rowcolor{orange!15}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.04s & 11.8\% \\
-\hline
-\end{longtable}
-
-\subsection{Stability Assessment (10 run(s))}
-
-\textbf{Overall Statistics:}
-
-\begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 22/32 (68.8\%)
-  \item Acceptable Tests (CV 10-20\%): 8/32
-  \item Unstable Tests (CV > 20\%): 2/32
+  \item Stable Tests (CV ≤ 10\%): 1/48 (2.1\%)
+  \item Acceptable Tests (CV 10-20\%): 19/48
+  \item Unstable Tests (CV > 20\%): 28/48
   \item \textbf{Risk Level}: HIGH
 \end{itemize}
 
 \textbf{Recommendation:}
 
-INSUFFICIENT STABILITY --- Only 68.8\% stable. High variability detected. Recommend 3-5 additional runs.
-
-\subsection{Saturation Analysis}
-
-\begin{itemize}
-  \item Recommended Runs: 1
-  \item Confidence Level: HIGH
-  \item High confidence saturation at 1 runs. Results are stable and reliable.
-\end{itemize}
-
-\clearpage
-
-\section{Run 5: 20 Test Run(s)}
-
-\subsection{Accessibility}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/20F & ❌ 0\% \\
-\hline
-\rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 20P/0F & ✅ 100\% \\
-\hline
-\end{longtable}
-
-\subsection{Effectiveness}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{orange!15}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.50s & 19.3\% \\
-\hline
-\rowcolor{white}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.11s & 7.7\% \\
-\hline
-\rowcolor{white}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.69s & 9.2\% \\
-\hline
-\rowcolor{red!15}
-EFF-04 & Details Panel Completeness &  & Avg & 2.95s & 21.9\% \\
-\hline
-\rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.11s & 6.7\% \\
-\hline
-\rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (20 skip) & ❌ 0\% \\
-\hline
-\rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (20 skip) & ❌ 0\% \\
-\hline
-\end{longtable}
-
-\subsection{Error Recovery}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.57s & 5.9\% \\
-\hline
-\rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.57s & 6.5\% \\
-\hline
-\rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.82s & 5.7\% \\
-\hline
-\rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.38s & 4.6\% \\
-\hline
-\rowcolor{orange!15}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.53s & 13.7\% \\
-\hline
-\end{longtable}
-
-\subsection{User Profiles}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.22s & 6.0\% \\
-\hline
-\rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.32s & 5.3\% \\
-\hline
-\rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.43s & 3.8\% \\
-\hline
-\rowcolor{white}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.17s & 7.3\% \\
-\hline
-\rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.40s & 4.4\% \\
-\hline
-\rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 10.06s & 6.2\% \\
-\hline
-\rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 13.36s & 2.9\% \\
-\hline
-\rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 4.1\% \\
-\hline
-\end{longtable}
-
-\subsection{Widget Management}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.88s & 4.5\% \\
-\hline
-\rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.59s & 5.7\% \\
-\hline
-\rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.20s & 5.5\% \\
-\hline
-\rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 12.84s & 3.4\% \\
-\hline
-\rowcolor{orange!15}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.09s & 10.3\% \\
-\hline
-\end{longtable}
-
-\subsection{Stability Assessment (20 run(s))}
-
-\textbf{Overall Statistics:}
-
-\begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 22/32 (68.8\%)
-  \item Acceptable Tests (CV 10-20\%): 9/32
-  \item Unstable Tests (CV > 20\%): 1/32
-  \item \textbf{Risk Level}: HIGH
-\end{itemize}
-
-\textbf{Recommendation:}
-
-INSUFFICIENT STABILITY --- Only 68.8\% stable. High variability detected. Recommend 3-5 additional runs.
-
-\subsection{Saturation Analysis}
-
-\begin{itemize}
-  \item Recommended Runs: 1
-  \item Confidence Level: HIGH
-  \item High confidence saturation at 1 runs. Results are stable and reliable.
-\end{itemize}
-
-\clearpage
-
-\section{Run 6: 30 Test Run(s)}
-
-\subsection{Accessibility}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{red!15}
-A11Y-01 & No critical or serious violations (initial) & 0 critical (2 serious: color-contrast, scrollable-region) & Pass/Fail & 0P/30F & ❌ 0\% \\
-\hline
-\rowcolor{white}
-A11Y-02 & No violations after interaction & 0 viol. & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-03 & Color contrast ratios meet WCAG AA & 0 viol. & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-04 & ARIA labels present on interactive elements & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-05 & Tab order is logical & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-06 & Focus indicators visible & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\rowcolor{white}
-A11Y-07 & Keyboard-only workflow completes & 100\% & Pass/Fail & 30P/0F & ✅ 100\% \\
-\hline
-\end{longtable}
-
-\subsection{Effectiveness}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{orange!15}
-EFF-01 & Load Memory Dump Success & 80\%+ & Avg & 2.47s & 16.3\% \\
-\hline
-\rowcolor{white}
-EFF-02 & Identify Suspicious Processes & 80\%+ & Avg & 7.13s & 6.6\% \\
-\hline
-\rowcolor{white}
-EFF-03 & Drill Down Process Details & 80\%+ & Avg & 6.70s & 7.8\% \\
-\hline
-\rowcolor{red!15}
-EFF-04 & Details Panel Completeness &  & Avg & 2.82s & 20.7\% \\
-\hline
-\rowcolor{white}
-EFF-05 & Tooltip Info Completeness &  & Avg & 8.12s & 5.8\% \\
-\hline
-\rowcolor{red!15}
-EFF-06 & Handle Missing Data Gracefully & 100\% & Pass/Fail & 0P/0F (30 skip) & ❌ 0\% \\
-\hline
-\rowcolor{red!15}
-EFF-07 & State Persistence Across Navigation & 100\% & Pass/Fail & 0P/0F (30 skip) & ❌ 0\% \\
-\hline
-\end{longtable}
-
-\subsection{Error Recovery}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ERROR-01 & Wrong Selection Recovery &  & Avg & 6.61s & 5.8\% \\
-\hline
-\rowcolor{white}
-ERROR-02 & Error Message Clarity & 100\% & Avg & 5.65s & 9.3\% \\
-\hline
-\rowcolor{white}
-ERROR-03 & Crash-Free Rate & 100\% & Avg & 6.84s & 7.5\% \\
-\hline
-\rowcolor{white}
-ERROR-04 & Invalid State Recovery & 100\% & Avg & 8.45s & 6.4\% \\
-\hline
-\rowcolor{orange!15}
-ERROR-05 & Graceful Degradation & 100\% & Avg & 4.65s & 13.9\% \\
-\hline
-\end{longtable}
-
-\subsection{User Profiles}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-ANALYST-01 & Suspicious Region ID Speed &  & Avg & 8.21s & 5.4\% \\
-\hline
-\rowcolor{white}
-ANALYST-02 & Multi-Process Analysis Time &  & Avg & 11.32s & 5.2\% \\
-\hline
-\rowcolor{white}
-ANALYST-03 & Advanced Filter Workflow &  & Avg & 12.49s & 3.8\% \\
-\hline
-\rowcolor{white}
-ANALYST-04 & Shared Memory Analysis &  & Avg & 8.18s & 6.4\% \\
-\hline
-\rowcolor{white}
-STUDENT-01 & Student Exploratory Time &  & Avg & 12.38s & 3.7\% \\
-\hline
-\rowcolor{white}
-STUDENT-02 & Legend Learning Time &  & Avg & 9.96s & 6.0\% \\
-\hline
-\rowcolor{white}
-STUDENT-03 & Trial and Error Time &  & Avg & 13.43s & 3.2\% \\
-\hline
-\rowcolor{white}
-STUDENT-04 & Filter Discovery Time &  & Avg & 9.17s & 3.9\% \\
-\hline
-\end{longtable}
-
-\subsection{Widget Management}
-
-\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
-\hline
-\rowcolor{white}
-\textbf{Test ID} & \textbf{Metric} & \textbf{Benchmark} & \textbf{Measure} & \textbf{Value} & \textbf{Stability} \\
-\hline
-\endhead
-
-\rowcolor{white}
-WIDGET-01 & Widget Collapse/Expand & 100\% & Avg & 10.89s & 4.3\% \\
-\hline
-\rowcolor{white}
-WIDGET-02 & Drag and Reposition & 100\% & Avg & 6.58s & 5.2\% \\
-\hline
-\rowcolor{white}
-WIDGET-03 & Resize Success & 100\% & Avg & 6.20s & 5.4\% \\
-\hline
-\rowcolor{white}
-WIDGET-04 & Functionality After Manip & 100\% & Avg & 12.82s & 3.2\% \\
-\hline
-\rowcolor{white}
-WIDGET-05 & Widgets Visible Response & 100\% & Avg & 5.12s & 9.8\% \\
-\hline
-\end{longtable}
-
-\subsection{Stability Assessment (30 run(s))}
-
-\textbf{Overall Statistics:}
-
-\begin{itemize}
-  \item Stable Tests (CV ≤ 10\%): 23/32 (71.9\%)
-  \item Acceptable Tests (CV 10-20\%): 8/32
-  \item Unstable Tests (CV > 20\%): 1/32
-  \item \textbf{Risk Level}: MEDIUM
-\end{itemize}
-
-\textbf{Recommendation:}
-
-NEEDS MORE RUNS --- 71.9\% stable. Too much variability across 9 tests. Recommend 2-3 additional runs.
+INSUFFICIENT STABILITY --- Only 2.1\% stable. High variability detected. Recommend 3-5 additional runs.
 
 \subsection{Saturation Analysis}
 
@@ -1155,19 +1038,19 @@ NEEDS MORE RUNS --- 71.9\% stable. Too much variability across 9 tests. Recommen
 \appendix
 \section{Measurement Methodology}
 
-\subsection{Accessibility Conformity Tests (A11Y-01 through A11Y-06)}
+\subsection{Conformity Tests}
 
-Accessibility tests measure WCAG 2.1 AA compliance and use the specification-level `ok` field from Playwright's report.json:
+Conformity tests measure binary pass/fail outcomes:
 
 \begin{itemize}
-  \item \textbf{ok: true} = Test specification passed (conformity requirement met)
-  \item \textbf{ok: false} = Test specification failed (conformity requirement NOT met)
+  \item \textbf{Pass} = Test specification passed (conformity requirement met)
+  \item \textbf{Fail} = Test specification failed (conformity requirement NOT met)
   \item \textbf{Skipped} = Test was skipped (not executed due to data unavailability or test conditions)
 \end{itemize}
 
 Pass rates are calculated only from executed tests (pass + fail), with skipped tests tracked separately.
 
-\subsection{Performance Tests (All Other Tests)}
+\subsection{Performance Tests}
 
 Performance metrics measure task completion times and efficiency. Stability is assessed using Coefficient of Variation (CV):
 
@@ -1181,52 +1064,54 @@ Performance metrics measure task completion times and efficiency. Stability is a
   \item \textbf{Unstable} (CV $>$ 20\%): High variability; recommend additional test runs
 \end{itemize}
 
+\subsection{Stability Assessment}
+
+Stability assessment is performed only on performance tests (not conformity tests). The overall risk level is determined by:
+
+\begin{itemize}
+  \item \textbf{Low Risk}: $\geq$95\% stable with 0 unstable tests, OR $\geq$85\% stable with $\leq$3\% unstable
+  \item \textbf{Medium Risk}: 75-84\% stable, OR 70-74\% stable with moderate variability
+  \item \textbf{High Risk}: <70\% stable with high variability
+\end{itemize}
+
+Conformity tests are excluded from stability calculations as they measure binary pass/fail outcomes rather than performance variability.
+
 \section{Test Categories}
 
 \subsection{Accessibility (A11Y)}
 
-WCAG 2.1 AA Level compliance testing:
-
-\begin{itemize}
-  \item A11Y-01: No critical or serious violations (initial load)
-  \item A11Y-02: No violations after interaction
-  \item A11Y-03: Color contrast ratios meet WCAG AA standards
-  \item A11Y-04: ARIA labels on interactive elements
-  \item A11Y-05: Logical tab order for keyboard navigation
-  \item A11Y-06: Focus indicators visible on all interactive elements
-  \item A11Y-07: Keyboard-only workflow performance
-\end{itemize}
+WCAG 2.1 AA Level compliance testing - 7 tests covering initial load, interaction, contrast, ARIA, keyboard navigation, focus, and keyboard-only workflows.
 
 \subsection{Effectiveness (EFF)}
 
-Task success and data access metrics.
+Task success metrics - 7 tests covering memory dump loading, suspicious process identification, drill-down navigation, details panel completeness, tooltips, error handling, and state persistence.
 
 \subsection{Efficiency (EFCY)}
 
-Performance metrics for common workflows.
+Performance metrics for common workflows - 7 tests covering time to first interaction, complete workflow time, click count, navigation path efficiency, panel display latency, filter application speed, and tooltip latency.
 
 \subsection{Error Recovery (ERROR)}
 
-Robustness and error handling capabilities.
+Robustness and error handling - 5 tests covering wrong selection recovery, error message clarity, crash-free execution, invalid state recovery, and graceful degradation.
 
 \subsection{Learnability (LEARN)}
 
-First-time user success and feature discoverability.
+First-time user success and feature discoverability - 7 tests covering task completion, dropdown discovery, tooltip helpfulness, visual feedback, learning curve, range selector, and filter discovery.
 
 \subsection{Satisfaction (SAT)}
 
-User experience quality and satisfaction metrics.
+User experience quality - 6 tests covering frustration-free completion, confidence, perceived ease, error-free execution, UI consistency, and aesthetic appeal.
 
 \subsection{Domain Workflows (WRKFLW, SHMEM, DF)}
 
-Domain-specific forensics analysis workflows.
+Domain-specific forensics analysis workflows - 14 tests covering suspicious region analysis, memory exploration, multi-region analysis, hidden processes, shared memory filtering, and forensic detection.
 
 \subsection{User Profiles (ANALYST, STUDENT)}
 
-User-profile-specific task performance.
+User-profile-specific task performance - 8 tests covering analyst suspicious region speed, multi-process analysis, advanced filtering, shared memory analysis, and student exploratory, learning, trial-and-error, and discovery workflows.
 
 \subsection{Widget Management (WIDGET)}
 
-Interactive component functionality and responsiveness.
+Interactive component functionality - 5 tests covering collapse/expand, drag/reposition, resize, post-manipulation functionality, and visibility.
 
 \end{document}

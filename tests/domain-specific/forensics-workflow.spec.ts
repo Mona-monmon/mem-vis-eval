@@ -16,76 +16,89 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
     helpers = new MemVisUsabilityHelpers(page);
     metrics = new MetricsCollector();
     await helpers.goto();
+    // ✅ Wait for page to be ready
+    await page.waitForSelector('[data-testid="image-dropdown"], select', { timeout: 5000 }).catch(() => null);
   });
 
   test('WORKFLOW-01: Complete suspicious region analysis', async ({ page }) => {
-  const scenario = scenarios.suspiciousRegionIdentification;
-  const startTime = Date.now();
-  let completedSteps = 0;
-  
-  try {
-    console.log(`📋 Scenario: ${scenario.name}`);
+    const scenario = scenarios.suspiciousRegionIdentification;
+    const startTime = Date.now();
+    let completedSteps = 0;
     
-    // Step 1: Select image
-    await helpers.selectImage('zeus');
-    completedSteps++;
-    console.log(`   ✓ Step ${completedSteps}: Image selected`);
-    
-    // Step 2: Click process
-    await helpers.clickHexagon(0);
-    completedSteps++;
-    console.log(`   ✓ Step ${completedSteps}: Process selected`);
-    
-    // Step 3: Enable suspicious filter
-    await helpers.toggleSuspiciousFilter();
-    completedSteps++;
-    console.log(`   ✓ Step ${completedSteps}: Filter enabled`);
-    
-    // Step 4: Click suspicious rectangle
-    const suspiciousCount = await helpers.getSuspiciousRectCount();
-    console.log(`   Found ${suspiciousCount} suspicious rectangles`);
-    
-    if (suspiciousCount > 0) {
-      await helpers.clickFirstSuspiciousRect();
+    try {
+      console.log(`📋 Scenario: ${scenario.name}`);
+      
+      // Step 1: Select image
+      await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons to load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
       completedSteps++;
-      console.log(`   ✓ Step ${completedSteps}: Suspicious region clicked`);
+      console.log(`   ✓ Step ${completedSteps}: Image selected`);
       
-      // Step 5: Verify information using individual checks
-      const requiredFields = ['Base Address', 'Protection', 'Suspicious'];
-      const results = await helpers.checkMultipleTextsExist(requiredFields);
-      const hasRequiredInfo = results.found.length >= 2;
+      // Step 2: Click process
+      await helpers.clickHexagon(0);
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
+      completedSteps++;
+      console.log(`   ✓ Step ${completedSteps}: Process selected`);
       
-      if (hasRequiredInfo) {
+      // Step 3: Enable suspicious filter
+      await helpers.toggleSuspiciousFilter();
+      // ✅ Wait for filter to apply
+      await page.waitForTimeout(600);
+      completedSteps++;
+      console.log(`   ✓ Step ${completedSteps}: Filter enabled`);
+      
+      // Step 4: Click suspicious rectangle
+      const suspiciousCount = await helpers.getSuspiciousRectCount();
+      console.log(`   Found ${suspiciousCount} suspicious rectangles`);
+      
+      if (suspiciousCount > 0) {
+        await helpers.clickFirstSuspiciousRect();
+        // ✅ Wait for details panel to render
+        await page.waitForSelector('[data-testid="treemap-details"]', { timeout: 3000 }).catch(() => null);
+        await page.waitForTimeout(300);
         completedSteps++;
-        console.log(`   ✓ Step ${completedSteps}: Information verified`);
-        console.log(`      Found: ${results.found.join(', ')}`);
-        if (results.missing.length > 0) {
-          console.log(`      Missing: ${results.missing.join(', ')}`);
+        console.log(`   ✓ Step ${completedSteps}: Suspicious region clicked`);
+        
+        // Step 5: Verify information using individual checks
+        const requiredFields = ['Base Address', 'Protection', 'Suspicious'];
+        const results = await helpers.checkMultipleTextsExist(requiredFields);
+        const hasRequiredInfo = results.found.length >= 2;
+        
+        if (hasRequiredInfo) {
+          completedSteps++;
+          console.log(`   ✓ Step ${completedSteps}: Information verified`);
+          console.log(`      Found: ${results.found.join(', ')}`);
+          if (results.missing.length > 0) {
+            console.log(`      Missing: ${results.missing.join(', ')}`);
+          }
         }
+      } else {
+        console.log(`   ⚠️  No suspicious rectangles found - skipping verification`);
       }
-    } else {
-      console.log(`   ⚠️  No suspicious rectangles found - skipping verification`);
+      
+      const duration = Date.now() - startTime;
+      const success = completedSteps >= 4;
+      
+      console.log(`\n📊 Workflow Results:`);
+      console.log(`   Completed steps: ${completedSteps}/${scenario.steps.length}`);
+      console.log(`   Duration: ${duration}ms`);
+      console.log(`   Expected: ${scenario.expectedDuration}ms`);
+      console.log(`   Success: ${success ? 'YES' : 'NO'}`);
+      
+      metrics.recordTaskCompletion(scenario.name, success, duration, scenario.expectedClicks, 0);
+      
+      expect(success).toBeTruthy();
+      
+    } catch (error) {
+      console.log(`❌ Workflow failed: ${error.message}`);
+      metrics.recordError('critical', `Workflow failed at step ${completedSteps + 1}`);
+      throw error;
     }
-    
-    const duration = Date.now() - startTime;
-    const success = completedSteps >= 4;
-    
-    console.log(`\n📊 Workflow Results:`);
-    console.log(`   Completed steps: ${completedSteps}/${scenario.steps.length}`);
-    console.log(`   Duration: ${duration}ms`);
-    console.log(`   Expected: ${scenario.expectedDuration}ms`);
-    console.log(`   Success: ${success ? 'YES' : 'NO'}`);
-    
-    metrics.recordTaskCompletion(scenario.name, success, duration, scenario.expectedClicks, 0);
-    
-    expect(success).toBeTruthy();
-    
-  } catch (error) {
-    console.log(`❌ Workflow failed: ${error.message}`);
-    metrics.recordError('critical', `Workflow failed at step ${completedSteps + 1}`);
-    throw error;
-  }
-});
+  });
+
   test('WORKFLOW-02: Memory range exploration', async ({ page }) => {
     const scenario = scenarios.memoryRangeExploration;
     const startTime = Date.now();
@@ -96,14 +109,21 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
       
       // Step 1: Select image
       await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
       completedSteps++;
       
       // Step 2: Click process
       await helpers.clickHexagon(0);
+      // ✅ Wait for treemap
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       completedSteps++;
       
       // Step 3: Click region filter
       await helpers.clickLegendRegion('Stack');
+      // ✅ Wait for filter to apply
+      await page.waitForTimeout(600);
       completedSteps++;
       
       // Step 4: Check for range dropdown
@@ -112,9 +132,9 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
       if (rangeOptions.length > 1) {
         // Step 5: Select different range
         await helpers.selectRange(0);
+        // ✅ Wait for range filter to apply
+        await page.waitForTimeout(700);
         completedSteps++;
-        
-        await page.waitForTimeout(500);
         
         const rectCount = await helpers.getTreemapRectCount();
         expect(rectCount).toBeGreaterThan(0);
@@ -148,12 +168,20 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
     
     try {
       await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
+      
       await helpers.clickHexagon(0);
+      // ✅ Wait for treemap
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Analyze each region type
       for (const region of regions) {
         await helpers.clickLegendRegion(region);
-        await page.waitForTimeout(300);
+        // ✅ Wait for filter to apply
+        await page.waitForTimeout(600);
         
         const count = await helpers.getTreemapRectCount();
         regionData.push({ region, count });
@@ -183,6 +211,9 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
     
     try {
       await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons to load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Look for hidden processes (striped pattern hexagons)
       const hiddenHexagons = page.locator('.hexbin-hidden');
@@ -193,6 +224,8 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
       if (hiddenCount > 0) {
         // Click first hidden process
         await hiddenHexagons.first().click();
+        // ✅ Wait for treemap to render
+        await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
         await page.waitForTimeout(500);
         
         const rectCount = await helpers.getTreemapRectCount();
@@ -201,6 +234,9 @@ test.describe('Domain-Specific: Complete Forensics Workflows @domain @e2e', () =
         
         // Check for suspicious regions in hidden process
         await helpers.toggleSuspiciousFilter();
+        // ✅ Wait for filter to apply
+        await page.waitForTimeout(600);
+        
         const suspiciousCount = await helpers.getSuspiciousRectCount();
         
         console.log(`   Suspicious pages: ${suspiciousCount}`);

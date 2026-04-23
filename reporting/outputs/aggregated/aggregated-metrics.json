@@ -1,24 +1,21 @@
 [
   {
-    "runCount": 3,
+    "runCount": 22,
     "overallStability": {
-      "stable": 30,
-      "acceptable": 2,
+      "stable": 48,
+      "acceptable": 0,
       "unstable": 0,
-      "total": 32,
+      "total": 48,
       "riskLevel": "low",
       "unstableTests": [],
-      "acceptableTests": [
-        "EFF-06",
-        "ERROR-05"
-      ]
+      "acceptableTests": []
     },
     "saturation": {
       "cvTrajectory": [
-        4.580989087623864
+        1.8525344957058056
       ],
       "stabilityIndices": [
-        96.875
+        100
       ],
       "saturationPointCV": 1,
       "saturationPointCI": 1,
@@ -34,20 +31,20 @@
           {
             "testKey": "A11Y-01",
             "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
             "type": "conformity",
             "passCount": 0,
             "skipCount": 0,
-            "failCount": 3,
+            "failCount": 22,
             "passRate": "0.0%",
             "skipRate": "0.0%"
           },
           {
             "testKey": "A11Y-02",
             "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
             "type": "conformity",
-            "passCount": 3,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -56,9 +53,9 @@
           {
             "testKey": "A11Y-03",
             "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
+            "benchmark": "4.5:1 (normal text), 3:1 (large text)",
             "type": "conformity",
-            "passCount": 3,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -67,9 +64,9 @@
           {
             "testKey": "A11Y-04",
             "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
+            "benchmark": "WCAG 2.1 AA conformance (SC-based)",
             "type": "conformity",
-            "passCount": 3,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -78,9 +75,9 @@
           {
             "testKey": "A11Y-05",
             "metric": "Tab order is logical",
-            "benchmark": "100%",
+            "benchmark": "Focus order preserves meaning and operability (SC 2.4.3)",
             "type": "conformity",
-            "passCount": 3,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -89,9 +86,9 @@
           {
             "testKey": "A11Y-06",
             "metric": "Focus indicators visible",
-            "benchmark": "100%",
+            "benchmark": "Keyboard focus indicator is visible (SC 2.4.7)",
             "type": "conformity",
-            "passCount": 3,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -100,13 +97,11 @@
           {
             "testKey": "A11Y-07",
             "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 3,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
+            "benchmark": "All functionality operable via keyboard (SC 2.1.1)",
+            "type": "performance",
+            "average": "5.15s",
+            "stdDev": "0.05s",
+            "cv": "1.00%"
           }
         ]
       },
@@ -116,437 +111,137 @@
           {
             "testKey": "EFF-01",
             "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
+            "benchmark": "Task success rate (completion of core tasks)",
             "type": "performance",
-            "average": "2.23s",
-            "stdDev": "0.15s",
-            "cv": "6.70%"
+            "average": "1.30s",
+            "stdDev": "0.06s",
+            "cv": "4.59%"
           },
           {
             "testKey": "EFF-02",
             "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
+            "benchmark": "Task success rate (completion of core tasks)",
             "type": "performance",
-            "average": "6.82s",
-            "stdDev": "0.18s",
-            "cv": "2.69%"
+            "average": "5.89s",
+            "stdDev": "0.05s",
+            "cv": "0.81%"
           },
           {
             "testKey": "EFF-03",
             "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
+            "benchmark": "Task success rate (completion of core tasks)",
             "type": "performance",
-            "average": "6.55s",
-            "stdDev": "0.28s",
-            "cv": "4.32%"
+            "average": "5.41s",
+            "stdDev": "0.06s",
+            "cv": "1.04%"
           },
           {
             "testKey": "EFF-04",
             "metric": "Details Panel Completeness",
-            "benchmark": "",
+            "benchmark": "Task success rate (completion of core tasks)",
             "type": "performance",
-            "average": "2.85s",
-            "stdDev": "0.16s",
-            "cv": "5.57%"
-          },
-          {
-            "testKey": "EFF-05",
-            "metric": "Tooltip Info Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.16s",
-            "stdDev": "0.08s",
-            "cv": "0.97%"
-          },
-          {
-            "testKey": "EFF-06",
-            "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 3,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          },
-          {
-            "testKey": "EFF-07",
-            "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 3,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          }
-        ]
-      },
-      {
-        "category": "Error Recovery",
-        "tests": [
-          {
-            "testKey": "ERROR-01",
-            "metric": "Wrong Selection Recovery",
-            "benchmark": "",
-            "type": "performance",
-            "average": "6.06s",
+            "average": "1.30s",
             "stdDev": "0.06s",
-            "cv": "1.02%"
-          },
-          {
-            "testKey": "ERROR-02",
-            "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.11s",
-            "stdDev": "0.08s",
-            "cv": "1.56%"
-          },
-          {
-            "testKey": "ERROR-03",
-            "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.70s",
-            "stdDev": "0.25s",
-            "cv": "3.71%"
-          },
-          {
-            "testKey": "ERROR-04",
-            "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.52s",
-            "stdDev": "0.36s",
-            "cv": "4.17%"
-          },
-          {
-            "testKey": "ERROR-05",
-            "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.51s",
-            "stdDev": "0.58s",
-            "cv": "12.78%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "7.74s",
-            "stdDev": "0.33s",
-            "cv": "4.25%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.48s",
-            "stdDev": "0.27s",
-            "cv": "2.33%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.93s",
-            "stdDev": "0.05s",
-            "cv": "0.39%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.05s",
-            "stdDev": "0.43s",
-            "cv": "5.32%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.25s",
-            "stdDev": "0.50s",
-            "cv": "4.10%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.71s",
-            "stdDev": "0.41s",
             "cv": "4.28%"
           },
           {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.98s",
-            "stdDev": "0.05s",
-            "cv": "0.38%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.86s",
-            "stdDev": "0.29s",
-            "cv": "3.26%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.80s",
-            "stdDev": "0.14s",
-            "cv": "1.31%"
-          },
-          {
-            "testKey": "WIDGET-02",
-            "metric": "Drag and Reposition",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.83s",
-            "stdDev": "0.39s",
-            "cv": "5.70%"
-          },
-          {
-            "testKey": "WIDGET-03",
-            "metric": "Resize Success",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.10s",
-            "stdDev": "0.33s",
-            "cv": "5.44%"
-          },
-          {
-            "testKey": "WIDGET-04",
-            "metric": "Functionality After Manip",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "13.01s",
-            "stdDev": "0.52s",
-            "cv": "4.00%"
-          },
-          {
-            "testKey": "WIDGET-05",
-            "metric": "Widgets Visible Response",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.82s",
-            "stdDev": "0.36s",
-            "cv": "7.43%"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "runCount": 5,
-    "overallStability": {
-      "stable": 25,
-      "acceptable": 6,
-      "unstable": 1,
-      "total": 32,
-      "riskLevel": "medium",
-      "unstableTests": [
-        "EFF-01"
-      ],
-      "acceptableTests": [
-        "A11Y-06",
-        "EFF-04",
-        "EFF-06",
-        "EFF-07",
-        "ERROR-05",
-        "ANALYST-04"
-      ]
-    },
-    "saturation": {
-      "cvTrajectory": [
-        7.37477006142154
-      ],
-      "stabilityIndices": [
-        87.5
-      ],
-      "saturationPointCV": 1,
-      "saturationPointCI": 1,
-      "saturationPointRank": 1,
-      "recommendedRuns": 1,
-      "confidenceLevel": "HIGH",
-      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
-    },
-    "categories": [
-      {
-        "category": "Accessibility",
-        "tests": [
-          {
-            "testKey": "A11Y-01",
-            "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 0,
-            "failCount": 5,
-            "passRate": "0.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-02",
-            "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-03",
-            "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-04",
-            "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-05",
-            "metric": "Tab order is logical",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-06",
-            "metric": "Focus indicators visible",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-07",
-            "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 5,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          }
-        ]
-      },
-      {
-        "category": "Effectiveness",
-        "tests": [
-          {
-            "testKey": "EFF-01",
-            "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "2.59s",
-            "stdDev": "0.86s",
-            "cv": "33.32%"
-          },
-          {
-            "testKey": "EFF-02",
-            "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.83s",
-            "stdDev": "0.17s",
-            "cv": "2.48%"
-          },
-          {
-            "testKey": "EFF-03",
-            "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.40s",
-            "stdDev": "0.29s",
-            "cv": "4.55%"
-          },
-          {
-            "testKey": "EFF-04",
-            "metric": "Details Panel Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "2.69s",
-            "stdDev": "0.28s",
-            "cv": "10.53%"
-          },
-          {
             "testKey": "EFF-05",
             "metric": "Tooltip Info Completeness",
-            "benchmark": "",
+            "benchmark": "Task success rate (completion of core tasks)",
             "type": "performance",
-            "average": "8.15s",
-            "stdDev": "0.10s",
+            "average": "6.51s",
+            "stdDev": "0.08s",
             "cv": "1.18%"
           },
           {
             "testKey": "EFF-06",
             "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
+            "benchmark": "Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery",
             "type": "conformity",
-            "passCount": 0,
-            "skipCount": 5,
+            "passCount": 3,
+            "skipCount": 19,
             "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
+            "passRate": "100.0%",
+            "skipRate": "86.4%"
           },
           {
             "testKey": "EFF-07",
             "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
+            "benchmark": "MISSING",
             "type": "conformity",
             "passCount": 0,
-            "skipCount": 5,
+            "skipCount": 22,
             "failCount": 0,
             "passRate": "0.0%",
             "skipRate": "100.0%"
+          }
+        ]
+      },
+      {
+        "category": "Efficiency",
+        "tests": [
+          {
+            "testKey": "EFCY-01",
+            "metric": "Time to First Interaction",
+            "benchmark": "≤ 0.1s (100ms, feels instantaneous)",
+            "type": "performance",
+            "average": "2.32s",
+            "stdDev": "0.05s",
+            "cv": "2.12%"
+          },
+          {
+            "testKey": "EFCY-02",
+            "metric": "Complete Workflow Time",
+            "benchmark": "≤ 10s (keep attention focused)",
+            "type": "performance",
+            "average": "5.43s",
+            "stdDev": "0.07s",
+            "cv": "1.28%"
+          },
+          {
+            "testKey": "EFCY-03",
+            "metric": "Clicks to Completion",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "7.05s",
+            "stdDev": "0.07s",
+            "cv": "0.94%"
+          },
+          {
+            "testKey": "EFCY-04",
+            "metric": "Navigation Path Efficiency",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "5.92s",
+            "stdDev": "0.08s",
+            "cv": "1.35%"
+          },
+          {
+            "testKey": "EFCY-05",
+            "metric": "Click to Panel Display Time",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "5.88s",
+            "stdDev": "0.07s",
+            "cv": "1.16%"
+          },
+          {
+            "testKey": "EFCY-06",
+            "metric": "Filter Application Speed",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "4.44s",
+            "stdDev": "0.06s",
+            "cv": "1.32%"
+          },
+          {
+            "testKey": "EFCY-07",
+            "metric": "Tooltip Latency",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "2.85s",
+            "stdDev": "0.07s",
+            "cv": "2.42%"
           }
         ]
       },
@@ -556,291 +251,51 @@
           {
             "testKey": "ERROR-01",
             "metric": "Wrong Selection Recovery",
-            "benchmark": "",
+            "benchmark": "≤ 0.1s for immediate feedback; ≤ 1s to preserve flow",
             "type": "performance",
-            "average": "6.25s",
-            "stdDev": "0.36s",
-            "cv": "5.78%"
+            "average": "4.91s",
+            "stdDev": "0.07s",
+            "cv": "1.43%"
           },
           {
             "testKey": "ERROR-02",
             "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.24s",
-            "stdDev": "0.19s",
-            "cv": "3.61%"
+            "benchmark": "Error is visible, understandable, and does not block recovery",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "ERROR-03",
             "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.60s",
-            "stdDev": "0.25s",
-            "cv": "3.83%"
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "ERROR-04",
             "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.41s",
-            "stdDev": "0.32s",
-            "cv": "3.82%"
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           },
           {
             "testKey": "ERROR-05",
             "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.49s",
-            "stdDev": "0.46s",
-            "cv": "10.16%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.13s",
-            "stdDev": "0.64s",
-            "cv": "7.83%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.09s",
-            "stdDev": "0.52s",
-            "cv": "4.69%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.27s",
-            "stdDev": "0.56s",
-            "cv": "4.59%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.36s",
-            "stdDev": "0.95s",
-            "cv": "11.33%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.37s",
-            "stdDev": "0.72s",
-            "cv": "5.81%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "10.14s",
-            "stdDev": "0.65s",
-            "cv": "6.42%"
-          },
-          {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "13.29s",
-            "stdDev": "0.60s",
-            "cv": "4.51%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.14s",
-            "stdDev": "0.63s",
-            "cv": "6.87%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.63s",
-            "stdDev": "0.23s",
-            "cv": "2.20%"
-          },
-          {
-            "testKey": "WIDGET-02",
-            "metric": "Drag and Reposition",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.86s",
-            "stdDev": "0.32s",
-            "cv": "4.65%"
-          },
-          {
-            "testKey": "WIDGET-03",
-            "metric": "Resize Success",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.19s",
-            "stdDev": "0.31s",
-            "cv": "5.09%"
-          },
-          {
-            "testKey": "WIDGET-04",
-            "metric": "Functionality After Manip",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "13.04s",
-            "stdDev": "0.46s",
-            "cv": "3.49%"
-          },
-          {
-            "testKey": "WIDGET-05",
-            "metric": "Widgets Visible Response",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.79s",
-            "stdDev": "0.29s",
-            "cv": "6.05%"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "runCount": 7,
-    "overallStability": {
-      "stable": 23,
-      "acceptable": 8,
-      "unstable": 1,
-      "total": 32,
-      "riskLevel": "medium",
-      "unstableTests": [
-        "EFF-01"
-      ],
-      "acceptableTests": [
-        "A11Y-02",
-        "A11Y-06",
-        "EFF-02",
-        "EFF-03",
-        "EFF-04",
-        "EFF-06",
-        "EFF-07",
-        "WIDGET-05"
-      ]
-    },
-    "saturation": {
-      "cvTrajectory": [
-        9.005403143431886
-      ],
-      "stabilityIndices": [
-        84.375
-      ],
-      "saturationPointCV": 1,
-      "saturationPointCI": 1,
-      "saturationPointRank": 1,
-      "recommendedRuns": 1,
-      "confidenceLevel": "HIGH",
-      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
-    },
-    "categories": [
-      {
-        "category": "Accessibility",
-        "tests": [
-          {
-            "testKey": "A11Y-01",
-            "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
+            "benchmark": "App remains stable; previously loaded information stays accessible where applicable",
             "type": "conformity",
-            "passCount": 0,
-            "skipCount": 0,
-            "failCount": 7,
-            "passRate": "0.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-02",
-            "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 7,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-03",
-            "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 7,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-04",
-            "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 7,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-05",
-            "metric": "Tab order is logical",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 7,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-06",
-            "metric": "Focus indicators visible",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 7,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-07",
-            "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 7,
+            "passCount": 22,
             "skipCount": 0,
             "failCount": 0,
             "passRate": "100.0%",
@@ -849,1363 +304,1865 @@
         ]
       },
       {
-        "category": "Effectiveness",
+        "category": "Learnability",
         "tests": [
           {
-            "testKey": "EFF-01",
-            "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
+            "testKey": "LEARN-01",
+            "metric": "First-Time User Success",
+            "benchmark": "First-time user success (no help)",
             "type": "performance",
-            "average": "2.54s",
-            "stdDev": "0.74s",
-            "cv": "29.20%"
+            "average": "5.22s",
+            "stdDev": "0.07s",
+            "cv": "1.26%"
           },
           {
-            "testKey": "EFF-02",
-            "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
+            "testKey": "LEARN-02",
+            "metric": "Image Dropdown Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
             "type": "performance",
-            "average": "7.28s",
-            "stdDev": "0.81s",
-            "cv": "11.14%"
-          },
-          {
-            "testKey": "EFF-03",
-            "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.84s",
-            "stdDev": "0.86s",
-            "cv": "12.59%"
-          },
-          {
-            "testKey": "EFF-04",
-            "metric": "Details Panel Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "3.02s",
-            "stdDev": "0.60s",
-            "cv": "19.86%"
-          },
-          {
-            "testKey": "EFF-05",
-            "metric": "Tooltip Info Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.45s",
-            "stdDev": "0.61s",
-            "cv": "7.18%"
-          },
-          {
-            "testKey": "EFF-06",
-            "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 7,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          },
-          {
-            "testKey": "EFF-07",
-            "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 7,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          }
-        ]
-      },
-      {
-        "category": "Error Recovery",
-        "tests": [
-          {
-            "testKey": "ERROR-01",
-            "metric": "Wrong Selection Recovery",
-            "benchmark": "",
-            "type": "performance",
-            "average": "6.32s",
-            "stdDev": "0.34s",
-            "cv": "5.44%"
-          },
-          {
-            "testKey": "ERROR-02",
-            "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.49s",
-            "stdDev": "0.43s",
-            "cv": "7.78%"
-          },
-          {
-            "testKey": "ERROR-03",
-            "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.83s",
-            "stdDev": "0.41s",
-            "cv": "6.06%"
-          },
-          {
-            "testKey": "ERROR-04",
-            "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.39s",
-            "stdDev": "0.28s",
-            "cv": "3.32%"
-          },
-          {
-            "testKey": "ERROR-05",
-            "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.50s",
-            "stdDev": "0.39s",
-            "cv": "8.58%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.28s",
-            "stdDev": "0.64s",
-            "cv": "7.75%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.33s",
-            "stdDev": "0.82s",
-            "cv": "7.21%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.31s",
-            "stdDev": "0.53s",
-            "cv": "4.27%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.31s",
-            "stdDev": "0.81s",
-            "cv": "9.74%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.45s",
-            "stdDev": "0.70s",
-            "cv": "5.64%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "10.04s",
-            "stdDev": "0.58s",
-            "cv": "5.78%"
-          },
-          {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "13.25s",
-            "stdDev": "0.51s",
-            "cv": "3.86%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.17s",
-            "stdDev": "0.53s",
-            "cv": "5.83%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.90s",
-            "stdDev": "0.47s",
-            "cv": "4.31%"
-          },
-          {
-            "testKey": "WIDGET-02",
-            "metric": "Drag and Reposition",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.83s",
-            "stdDev": "0.39s",
-            "cv": "5.64%"
-          },
-          {
-            "testKey": "WIDGET-03",
-            "metric": "Resize Success",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.27s",
-            "stdDev": "0.35s",
-            "cv": "5.53%"
-          },
-          {
-            "testKey": "WIDGET-04",
-            "metric": "Functionality After Manip",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "13.08s",
-            "stdDev": "0.41s",
-            "cv": "3.15%"
-          },
-          {
-            "testKey": "WIDGET-05",
-            "metric": "Widgets Visible Response",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.93s",
-            "stdDev": "0.68s",
-            "cv": "13.83%"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "runCount": 10,
-    "overallStability": {
-      "stable": 22,
-      "acceptable": 8,
-      "unstable": 2,
-      "total": 32,
-      "riskLevel": "high",
-      "unstableTests": [
-        "EFF-01",
-        "EFF-04"
-      ],
-      "acceptableTests": [
-        "A11Y-02",
-        "A11Y-03",
-        "A11Y-06",
-        "EFF-03",
-        "EFF-06",
-        "EFF-07",
-        "ERROR-05",
-        "WIDGET-05"
-      ]
-    },
-    "saturation": {
-      "cvTrajectory": [
-        9.164668517749142
-      ],
-      "stabilityIndices": [
-        81.25
-      ],
-      "saturationPointCV": 1,
-      "saturationPointCI": 1,
-      "saturationPointRank": 1,
-      "recommendedRuns": 1,
-      "confidenceLevel": "HIGH",
-      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
-    },
-    "categories": [
-      {
-        "category": "Accessibility",
-        "tests": [
-          {
-            "testKey": "A11Y-01",
-            "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 0,
-            "failCount": 10,
-            "passRate": "0.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-02",
-            "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-03",
-            "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-04",
-            "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-05",
-            "metric": "Tab order is logical",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-06",
-            "metric": "Focus indicators visible",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-07",
-            "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 10,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          }
-        ]
-      },
-      {
-        "category": "Effectiveness",
-        "tests": [
-          {
-            "testKey": "EFF-01",
-            "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "2.47s",
-            "stdDev": "0.63s",
-            "cv": "25.74%"
-          },
-          {
-            "testKey": "EFF-02",
-            "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "7.25s",
-            "stdDev": "0.72s",
-            "cv": "9.98%"
-          },
-          {
-            "testKey": "EFF-03",
-            "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.79s",
-            "stdDev": "0.79s",
-            "cv": "11.62%"
-          },
-          {
-            "testKey": "EFF-04",
-            "metric": "Details Panel Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "2.98s",
-            "stdDev": "0.65s",
-            "cv": "21.96%"
-          },
-          {
-            "testKey": "EFF-05",
-            "metric": "Tooltip Info Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.30s",
-            "stdDev": "0.61s",
-            "cv": "7.29%"
-          },
-          {
-            "testKey": "EFF-06",
-            "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 10,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          },
-          {
-            "testKey": "EFF-07",
-            "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 10,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          }
-        ]
-      },
-      {
-        "category": "Error Recovery",
-        "tests": [
-          {
-            "testKey": "ERROR-01",
-            "metric": "Wrong Selection Recovery",
-            "benchmark": "",
-            "type": "performance",
-            "average": "6.47s",
-            "stdDev": "0.49s",
-            "cv": "7.59%"
-          },
-          {
-            "testKey": "ERROR-02",
-            "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.53s",
-            "stdDev": "0.37s",
-            "cv": "6.66%"
-          },
-          {
-            "testKey": "ERROR-03",
-            "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.92s",
-            "stdDev": "0.47s",
-            "cv": "6.86%"
-          },
-          {
-            "testKey": "ERROR-04",
-            "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.52s",
-            "stdDev": "0.43s",
-            "cv": "5.04%"
-          },
-          {
-            "testKey": "ERROR-05",
-            "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.68s",
-            "stdDev": "0.78s",
-            "cv": "16.55%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.11s",
-            "stdDev": "0.60s",
-            "cv": "7.40%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.29s",
-            "stdDev": "0.72s",
-            "cv": "6.37%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.31s",
-            "stdDev": "0.45s",
-            "cv": "3.64%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.20s",
-            "stdDev": "0.70s",
-            "cv": "8.59%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.39s",
-            "stdDev": "0.60s",
-            "cv": "4.87%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "10.10s",
-            "stdDev": "0.58s",
-            "cv": "5.69%"
-          },
-          {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "13.31s",
-            "stdDev": "0.48s",
-            "cv": "3.58%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.16s",
-            "stdDev": "0.48s",
-            "cv": "5.20%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.87s",
-            "stdDev": "0.45s",
-            "cv": "4.15%"
-          },
-          {
-            "testKey": "WIDGET-02",
-            "metric": "Drag and Reposition",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.77s",
-            "stdDev": "0.36s",
-            "cv": "5.30%"
-          },
-          {
-            "testKey": "WIDGET-03",
-            "metric": "Resize Success",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.21s",
-            "stdDev": "0.35s",
-            "cv": "5.59%"
-          },
-          {
-            "testKey": "WIDGET-04",
-            "metric": "Functionality After Manip",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "13.08s",
-            "stdDev": "0.40s",
-            "cv": "3.06%"
-          },
-          {
-            "testKey": "WIDGET-05",
-            "metric": "Widgets Visible Response",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.04s",
-            "stdDev": "0.59s",
-            "cv": "11.81%"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "runCount": 20,
-    "overallStability": {
-      "stable": 22,
-      "acceptable": 9,
-      "unstable": 1,
-      "total": 32,
-      "riskLevel": "high",
-      "unstableTests": [
-        "EFF-04"
-      ],
-      "acceptableTests": [
-        "A11Y-01",
-        "A11Y-02",
-        "A11Y-03",
-        "A11Y-06",
-        "EFF-01",
-        "EFF-06",
-        "EFF-07",
-        "ERROR-05",
-        "WIDGET-05"
-      ]
-    },
-    "saturation": {
-      "cvTrajectory": [
-        8.55735886490861
-      ],
-      "stabilityIndices": [
-        82.8125
-      ],
-      "saturationPointCV": 1,
-      "saturationPointCI": 1,
-      "saturationPointRank": 1,
-      "recommendedRuns": 1,
-      "confidenceLevel": "HIGH",
-      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
-    },
-    "categories": [
-      {
-        "category": "Accessibility",
-        "tests": [
-          {
-            "testKey": "A11Y-01",
-            "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 0,
-            "failCount": 20,
-            "passRate": "0.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-02",
-            "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-03",
-            "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-04",
-            "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-05",
-            "metric": "Tab order is logical",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-06",
-            "metric": "Focus indicators visible",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-07",
-            "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 20,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          }
-        ]
-      },
-      {
-        "category": "Effectiveness",
-        "tests": [
-          {
-            "testKey": "EFF-01",
-            "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "2.50s",
-            "stdDev": "0.48s",
-            "cv": "19.29%"
-          },
-          {
-            "testKey": "EFF-02",
-            "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "7.11s",
-            "stdDev": "0.55s",
-            "cv": "7.68%"
-          },
-          {
-            "testKey": "EFF-03",
-            "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.69s",
-            "stdDev": "0.61s",
-            "cv": "9.16%"
-          },
-          {
-            "testKey": "EFF-04",
-            "metric": "Details Panel Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "2.95s",
-            "stdDev": "0.65s",
-            "cv": "21.90%"
-          },
-          {
-            "testKey": "EFF-05",
-            "metric": "Tooltip Info Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.11s",
-            "stdDev": "0.55s",
-            "cv": "6.74%"
-          },
-          {
-            "testKey": "EFF-06",
-            "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 20,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          },
-          {
-            "testKey": "EFF-07",
-            "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 20,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          }
-        ]
-      },
-      {
-        "category": "Error Recovery",
-        "tests": [
-          {
-            "testKey": "ERROR-01",
-            "metric": "Wrong Selection Recovery",
-            "benchmark": "",
-            "type": "performance",
-            "average": "6.57s",
-            "stdDev": "0.39s",
-            "cv": "5.89%"
-          },
-          {
-            "testKey": "ERROR-02",
-            "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.57s",
-            "stdDev": "0.36s",
-            "cv": "6.52%"
-          },
-          {
-            "testKey": "ERROR-03",
-            "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.82s",
-            "stdDev": "0.39s",
-            "cv": "5.73%"
-          },
-          {
-            "testKey": "ERROR-04",
-            "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.38s",
-            "stdDev": "0.39s",
-            "cv": "4.62%"
-          },
-          {
-            "testKey": "ERROR-05",
-            "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.53s",
-            "stdDev": "0.62s",
-            "cv": "13.70%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.22s",
-            "stdDev": "0.49s",
-            "cv": "5.99%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.32s",
-            "stdDev": "0.60s",
-            "cv": "5.30%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.43s",
-            "stdDev": "0.47s",
-            "cv": "3.81%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.17s",
-            "stdDev": "0.60s",
-            "cv": "7.34%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.40s",
-            "stdDev": "0.54s",
-            "cv": "4.37%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "10.06s",
-            "stdDev": "0.62s",
-            "cv": "6.21%"
-          },
-          {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "13.36s",
-            "stdDev": "0.39s",
-            "cv": "2.88%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.17s",
-            "stdDev": "0.38s",
-            "cv": "4.13%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.88s",
-            "stdDev": "0.49s",
-            "cv": "4.52%"
-          },
-          {
-            "testKey": "WIDGET-02",
-            "metric": "Drag and Reposition",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.59s",
-            "stdDev": "0.38s",
-            "cv": "5.73%"
-          },
-          {
-            "testKey": "WIDGET-03",
-            "metric": "Resize Success",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.20s",
-            "stdDev": "0.34s",
-            "cv": "5.53%"
-          },
-          {
-            "testKey": "WIDGET-04",
-            "metric": "Functionality After Manip",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "12.84s",
-            "stdDev": "0.43s",
-            "cv": "3.35%"
-          },
-          {
-            "testKey": "WIDGET-05",
-            "metric": "Widgets Visible Response",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.09s",
-            "stdDev": "0.52s",
-            "cv": "10.30%"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "runCount": 30,
-    "overallStability": {
-      "stable": 23,
-      "acceptable": 8,
-      "unstable": 1,
-      "total": 32,
-      "riskLevel": "medium",
-      "unstableTests": [
-        "EFF-04"
-      ],
-      "acceptableTests": [
-        "A11Y-01",
-        "A11Y-02",
-        "A11Y-03",
-        "A11Y-06",
-        "EFF-01",
-        "EFF-06",
-        "EFF-07",
-        "ERROR-05"
-      ]
-    },
-    "saturation": {
-      "cvTrajectory": [
-        8.556280711147924
-      ],
-      "stabilityIndices": [
-        84.375
-      ],
-      "saturationPointCV": 1,
-      "saturationPointCI": 1,
-      "saturationPointRank": 1,
-      "recommendedRuns": 1,
-      "confidenceLevel": "HIGH",
-      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
-    },
-    "categories": [
-      {
-        "category": "Accessibility",
-        "tests": [
-          {
-            "testKey": "A11Y-01",
-            "metric": "No critical or serious violations (initial)",
-            "benchmark": "0 critical (2 serious: color-contrast, scrollable-region)",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 0,
-            "failCount": 30,
-            "passRate": "0.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-02",
-            "metric": "No violations after interaction",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-03",
-            "metric": "Color contrast ratios meet WCAG AA",
-            "benchmark": "0 viol.",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-04",
-            "metric": "ARIA labels present on interactive elements",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-05",
-            "metric": "Tab order is logical",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-06",
-            "metric": "Focus indicators visible",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          },
-          {
-            "testKey": "A11Y-07",
-            "metric": "Keyboard-only workflow completes",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 30,
-            "skipCount": 0,
-            "failCount": 0,
-            "passRate": "100.0%",
-            "skipRate": "0.0%"
-          }
-        ]
-      },
-      {
-        "category": "Effectiveness",
-        "tests": [
-          {
-            "testKey": "EFF-01",
-            "metric": "Load Memory Dump Success",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "2.47s",
-            "stdDev": "0.40s",
-            "cv": "16.34%"
-          },
-          {
-            "testKey": "EFF-02",
-            "metric": "Identify Suspicious Processes",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "7.13s",
-            "stdDev": "0.47s",
-            "cv": "6.62%"
-          },
-          {
-            "testKey": "EFF-03",
-            "metric": "Drill Down Process Details",
-            "benchmark": "80%+",
-            "type": "performance",
-            "average": "6.70s",
-            "stdDev": "0.53s",
-            "cv": "7.84%"
-          },
-          {
-            "testKey": "EFF-04",
-            "metric": "Details Panel Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "2.82s",
-            "stdDev": "0.58s",
-            "cv": "20.71%"
-          },
-          {
-            "testKey": "EFF-05",
-            "metric": "Tooltip Info Completeness",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.12s",
-            "stdDev": "0.47s",
-            "cv": "5.84%"
-          },
-          {
-            "testKey": "EFF-06",
-            "metric": "Handle Missing Data Gracefully",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 30,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          },
-          {
-            "testKey": "EFF-07",
-            "metric": "State Persistence Across Navigation",
-            "benchmark": "100%",
-            "type": "conformity",
-            "passCount": 0,
-            "skipCount": 30,
-            "failCount": 0,
-            "passRate": "0.0%",
-            "skipRate": "100.0%"
-          }
-        ]
-      },
-      {
-        "category": "Error Recovery",
-        "tests": [
-          {
-            "testKey": "ERROR-01",
-            "metric": "Wrong Selection Recovery",
-            "benchmark": "",
-            "type": "performance",
-            "average": "6.61s",
-            "stdDev": "0.39s",
-            "cv": "5.84%"
-          },
-          {
-            "testKey": "ERROR-02",
-            "metric": "Error Message Clarity",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "5.65s",
-            "stdDev": "0.52s",
-            "cv": "9.26%"
-          },
-          {
-            "testKey": "ERROR-03",
-            "metric": "Crash-Free Rate",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "6.84s",
-            "stdDev": "0.52s",
-            "cv": "7.54%"
-          },
-          {
-            "testKey": "ERROR-04",
-            "metric": "Invalid State Recovery",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "8.45s",
-            "stdDev": "0.54s",
-            "cv": "6.45%"
-          },
-          {
-            "testKey": "ERROR-05",
-            "metric": "Graceful Degradation",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "4.65s",
-            "stdDev": "0.64s",
-            "cv": "13.87%"
-          }
-        ]
-      },
-      {
-        "category": "User Profiles",
-        "tests": [
-          {
-            "testKey": "ANALYST-01",
-            "metric": "Suspicious Region ID Speed",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.21s",
-            "stdDev": "0.44s",
-            "cv": "5.36%"
-          },
-          {
-            "testKey": "ANALYST-02",
-            "metric": "Multi-Process Analysis Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "11.32s",
-            "stdDev": "0.59s",
-            "cv": "5.17%"
-          },
-          {
-            "testKey": "ANALYST-03",
-            "metric": "Advanced Filter Workflow",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.49s",
-            "stdDev": "0.47s",
-            "cv": "3.78%"
-          },
-          {
-            "testKey": "ANALYST-04",
-            "metric": "Shared Memory Analysis",
-            "benchmark": "",
-            "type": "performance",
-            "average": "8.18s",
-            "stdDev": "0.52s",
-            "cv": "6.39%"
-          },
-          {
-            "testKey": "STUDENT-01",
-            "metric": "Student Exploratory Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "12.38s",
-            "stdDev": "0.46s",
-            "cv": "3.74%"
-          },
-          {
-            "testKey": "STUDENT-02",
-            "metric": "Legend Learning Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.96s",
-            "stdDev": "0.59s",
-            "cv": "5.96%"
-          },
-          {
-            "testKey": "STUDENT-03",
-            "metric": "Trial and Error Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "13.43s",
-            "stdDev": "0.43s",
-            "cv": "3.19%"
-          },
-          {
-            "testKey": "STUDENT-04",
-            "metric": "Filter Discovery Time",
-            "benchmark": "",
-            "type": "performance",
-            "average": "9.17s",
-            "stdDev": "0.35s",
-            "cv": "3.86%"
-          }
-        ]
-      },
-      {
-        "category": "Widget Management",
-        "tests": [
-          {
-            "testKey": "WIDGET-01",
-            "metric": "Widget Collapse/Expand",
-            "benchmark": "100%",
-            "type": "performance",
-            "average": "10.89s",
-            "stdDev": "0.46s",
+            "average": "1.25s",
+            "stdDev": "0.05s",
             "cv": "4.26%"
           },
           {
+            "testKey": "LEARN-03",
+            "metric": "Tooltip Helpfulness",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "3.64s",
+            "stdDev": "0.05s",
+            "cv": "1.24%"
+          },
+          {
+            "testKey": "LEARN-04",
+            "metric": "Visual Feedback Clarity",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "4.32s",
+            "stdDev": "0.04s",
+            "cv": "1.03%"
+          },
+          {
+            "testKey": "LEARN-05",
+            "metric": "Learning Curve Improvement",
+            "benchmark": "Attempt 2 faster than Attempt 1 (T2 < T1); report Δ% improvement",
+            "type": "performance",
+            "average": "12.44s",
+            "stdDev": "0.08s",
+            "cv": "0.64%"
+          },
+          {
+            "testKey": "LEARN-06",
+            "metric": "Range Selector Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "7.21s",
+            "stdDev": "0.05s",
+            "cv": "0.74%"
+          },
+          {
+            "testKey": "LEARN-07",
+            "metric": "Suspicious Filter Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "7.90s",
+            "stdDev": "0.06s",
+            "cv": "0.70%"
+          }
+        ]
+      },
+      {
+        "category": "Satisfaction",
+        "tests": [
+          {
+            "testKey": "SAT-01",
+            "metric": "Frustration-Free Completion",
+            "benchmark": "Automated workflows complete without application crashes or broken UI state",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-02",
+            "metric": "Confidence Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "10.65s",
+            "stdDev": "0.06s",
+            "cv": "0.52%"
+          },
+          {
+            "testKey": "SAT-03",
+            "metric": "Perceived Ease",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "9.13s",
+            "stdDev": "0.07s",
+            "cv": "0.80%"
+          },
+          {
+            "testKey": "SAT-04",
+            "metric": "Error-Free Execution",
+            "benchmark": "No uncaught exceptions during scripted interactions",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-05",
+            "metric": "UI Consistency Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "5.10s",
+            "stdDev": "0.05s",
+            "cv": "0.94%"
+          },
+          {
+            "testKey": "SAT-06",
+            "metric": "Aesthetic Score",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "4.60s",
+            "stdDev": "0.04s",
+            "cv": "0.94%"
+          }
+        ]
+      },
+      {
+        "category": "Domain Workflows",
+        "tests": [
+          {
+            "testKey": "WRKFLW-01",
+            "metric": "Suspicious Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.45s",
+            "stdDev": "0.20s",
+            "cv": "3.68%"
+          },
+          {
+            "testKey": "WRKFLW-02",
+            "metric": "Memory Range Exploration",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.29s",
+            "stdDev": "0.27s",
+            "cv": "2.93%"
+          },
+          {
+            "testKey": "WRKFLW-03",
+            "metric": "Multi-Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.34s",
+            "stdDev": "0.08s",
+            "cv": "1.18%"
+          },
+          {
+            "testKey": "WRKFLW-04",
+            "metric": "Hidden Process Identification",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.74s",
+            "stdDev": "0.09s",
+            "cv": "0.87%"
+          },
+          {
+            "testKey": "SHMEM-01",
+            "metric": "Shared Memory Filter Works",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SHMEM-02",
+            "metric": "Sharing PIDs List Available",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.72s",
+            "stdDev": "0.06s",
+            "cv": "0.97%"
+          },
+          {
+            "testKey": "SHMEM-03",
+            "metric": "ControlArea Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.72s",
+            "stdDev": "0.05s",
+            "cv": "0.91%"
+          },
+          {
+            "testKey": "SHMEM-04",
+            "metric": "Offset Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.68s",
+            "stdDev": "0.05s",
+            "cv": "0.87%"
+          },
+          {
+            "testKey": "SHMEM-05",
+            "metric": "Cross-Process Sharing ID",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.72s",
+            "stdDev": "0.08s",
+            "cv": "1.43%"
+          },
+          {
+            "testKey": "DF-01",
+            "metric": "Suspicious Visual Indicator",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "DF-02",
+            "metric": "Suspicious Label Display",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.09s",
+            "stdDev": "0.05s",
+            "cv": "0.97%"
+          },
+          {
+            "testKey": "DF-03",
+            "metric": "Suspicious Filter Isolation",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.77s",
+            "stdDev": "0.07s",
+            "cv": "1.18%"
+          },
+          {
+            "testKey": "DF-04",
+            "metric": "Base Address Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "4.75s",
+            "stdDev": "0.05s",
+            "cv": "1.08%"
+          },
+          {
+            "testKey": "DF-05",
+            "metric": "Malicious Pattern Preview",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.10s",
+            "stdDev": "0.05s",
+            "cv": "1.07%"
+          }
+        ]
+      },
+      {
+        "category": "User Profiles",
+        "tests": [
+          {
+            "testKey": "ANALYST-01",
+            "metric": "Suspicious Region ID Speed",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "7.24s",
+            "stdDev": "0.06s",
+            "cv": "0.88%"
+          },
+          {
+            "testKey": "ANALYST-02",
+            "metric": "Multi-Process Analysis Time",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.95s",
+            "stdDev": "0.07s",
+            "cv": "0.69%"
+          },
+          {
+            "testKey": "ANALYST-03",
+            "metric": "Advanced Filter Workflow",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "11.99s",
+            "stdDev": "0.06s",
+            "cv": "0.47%"
+          },
+          {
+            "testKey": "ANALYST-04",
+            "metric": "Shared Memory Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "7.52s",
+            "stdDev": "0.07s",
+            "cv": "0.94%"
+          },
+          {
+            "testKey": "STUDENT-01",
+            "metric": "Student Exploratory Time",
+            "benchmark": "First-time user success (no help)",
+            "type": "performance",
+            "average": "10.91s",
+            "stdDev": "0.07s",
+            "cv": "0.63%"
+          },
+          {
+            "testKey": "STUDENT-02",
+            "metric": "Legend Learning Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "9.51s",
+            "stdDev": "0.05s",
+            "cv": "0.54%"
+          },
+          {
+            "testKey": "STUDENT-03",
+            "metric": "Trial and Error Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "13.02s",
+            "stdDev": "0.13s",
+            "cv": "1.02%"
+          },
+          {
+            "testKey": "STUDENT-04",
+            "metric": "Filter Discovery Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "8.93s",
+            "stdDev": "0.05s",
+            "cv": "0.54%"
+          }
+        ]
+      },
+      {
+        "category": "Widget Management",
+        "tests": [
+          {
+            "testKey": "WIDGET-01",
+            "metric": "Widget Collapse/Expand",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 22,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
             "testKey": "WIDGET-02",
             "metric": "Drag and Reposition",
-            "benchmark": "100%",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
             "type": "performance",
-            "average": "6.58s",
-            "stdDev": "0.34s",
-            "cv": "5.17%"
+            "average": "6.08s",
+            "stdDev": "0.08s",
+            "cv": "1.33%"
           },
           {
             "testKey": "WIDGET-03",
             "metric": "Resize Success",
-            "benchmark": "100%",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
             "type": "performance",
-            "average": "6.20s",
-            "stdDev": "0.33s",
-            "cv": "5.38%"
+            "average": "5.75s",
+            "stdDev": "0.07s",
+            "cv": "1.21%"
           },
           {
             "testKey": "WIDGET-04",
             "metric": "Functionality After Manip",
-            "benchmark": "100%",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
             "type": "performance",
-            "average": "12.82s",
-            "stdDev": "0.42s",
-            "cv": "3.25%"
+            "average": "15.32s",
+            "stdDev": "0.07s",
+            "cv": "0.47%"
           },
           {
             "testKey": "WIDGET-05",
             "metric": "Widgets Visible Response",
-            "benchmark": "100%",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 22,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "runCount": 55,
+    "overallStability": {
+      "stable": 39,
+      "acceptable": 7,
+      "unstable": 2,
+      "total": 48,
+      "riskLevel": "medium",
+      "unstableTests": [
+        "SHMEM-02",
+        "SHMEM-04"
+      ],
+      "acceptableTests": [
+        "EFF-01",
+        "EFF-04",
+        "LEARN-02",
+        "SAT-06",
+        "SHMEM-03",
+        "WIDGET-02",
+        "WIDGET-03"
+      ]
+    },
+    "saturation": {
+      "cvTrajectory": [
+        6.182818462264963
+      ],
+      "stabilityIndices": [
+        88.54166666666667
+      ],
+      "saturationPointCV": 1,
+      "saturationPointCI": 1,
+      "saturationPointRank": 1,
+      "recommendedRuns": 1,
+      "confidenceLevel": "HIGH",
+      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
+    },
+    "categories": [
+      {
+        "category": "Accessibility",
+        "tests": [
+          {
+            "testKey": "A11Y-01",
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 55,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-02",
+            "metric": "No violations after interaction",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-03",
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "4.5:1 (normal text), 3:1 (large text)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-04",
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "WCAG 2.1 AA conformance (SC-based)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-05",
+            "metric": "Tab order is logical",
+            "benchmark": "Focus order preserves meaning and operability (SC 2.4.3)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-06",
+            "metric": "Focus indicators visible",
+            "benchmark": "Keyboard focus indicator is visible (SC 2.4.7)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-07",
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "All functionality operable via keyboard (SC 2.1.1)",
             "type": "performance",
-            "average": "5.12s",
+            "average": "5.03s",
+            "stdDev": "0.20s",
+            "cv": "3.90%"
+          }
+        ]
+      },
+      {
+        "category": "Effectiveness",
+        "tests": [
+          {
+            "testKey": "EFF-01",
+            "metric": "Load Memory Dump Success",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "1.22s",
+            "stdDev": "0.14s",
+            "cv": "11.61%"
+          },
+          {
+            "testKey": "EFF-02",
+            "metric": "Identify Suspicious Processes",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.78s",
+            "stdDev": "0.15s",
+            "cv": "2.57%"
+          },
+          {
+            "testKey": "EFF-03",
+            "metric": "Drill Down Process Details",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.29s",
+            "stdDev": "0.16s",
+            "cv": "3.06%"
+          },
+          {
+            "testKey": "EFF-04",
+            "metric": "Details Panel Completeness",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "1.18s",
+            "stdDev": "0.16s",
+            "cv": "13.57%"
+          },
+          {
+            "testKey": "EFF-05",
+            "metric": "Tooltip Info Completeness",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.36s",
+            "stdDev": "0.18s",
+            "cv": "2.88%"
+          },
+          {
+            "testKey": "EFF-06",
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery",
+            "type": "conformity",
+            "passCount": 7,
+            "skipCount": 48,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "87.3%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "MISSING",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 55,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          }
+        ]
+      },
+      {
+        "category": "Efficiency",
+        "tests": [
+          {
+            "testKey": "EFCY-01",
+            "metric": "Time to First Interaction",
+            "benchmark": "≤ 0.1s (100ms, feels instantaneous)",
+            "type": "performance",
+            "average": "2.22s",
+            "stdDev": "0.15s",
+            "cv": "6.74%"
+          },
+          {
+            "testKey": "EFCY-02",
+            "metric": "Complete Workflow Time",
+            "benchmark": "≤ 10s (keep attention focused)",
+            "type": "performance",
+            "average": "5.31s",
+            "stdDev": "0.17s",
+            "cv": "3.19%"
+          },
+          {
+            "testKey": "EFCY-03",
+            "metric": "Clicks to Completion",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "6.90s",
+            "stdDev": "0.19s",
+            "cv": "2.81%"
+          },
+          {
+            "testKey": "EFCY-04",
+            "metric": "Navigation Path Efficiency",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "5.80s",
+            "stdDev": "0.17s",
+            "cv": "2.98%"
+          },
+          {
+            "testKey": "EFCY-05",
+            "metric": "Click to Panel Display Time",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "5.79s",
+            "stdDev": "0.16s",
+            "cv": "2.74%"
+          },
+          {
+            "testKey": "EFCY-06",
+            "metric": "Filter Application Speed",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "4.31s",
+            "stdDev": "0.16s",
+            "cv": "3.78%"
+          },
+          {
+            "testKey": "EFCY-07",
+            "metric": "Tooltip Latency",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "2.74s",
+            "stdDev": "0.16s",
+            "cv": "5.81%"
+          }
+        ]
+      },
+      {
+        "category": "Error Recovery",
+        "tests": [
+          {
+            "testKey": "ERROR-01",
+            "metric": "Wrong Selection Recovery",
+            "benchmark": "≤ 0.1s for immediate feedback; ≤ 1s to preserve flow",
+            "type": "performance",
+            "average": "4.77s",
+            "stdDev": "0.19s",
+            "cv": "4.05%"
+          },
+          {
+            "testKey": "ERROR-02",
+            "metric": "Error Message Clarity",
+            "benchmark": "Error is visible, understandable, and does not block recovery",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-03",
+            "metric": "Crash-Free Rate",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-04",
+            "metric": "Invalid State Recovery",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-05",
+            "metric": "Graceful Degradation",
+            "benchmark": "App remains stable; previously loaded information stays accessible where applicable",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      },
+      {
+        "category": "Learnability",
+        "tests": [
+          {
+            "testKey": "LEARN-01",
+            "metric": "First-Time User Success",
+            "benchmark": "First-time user success (no help)",
+            "type": "performance",
+            "average": "5.08s",
+            "stdDev": "0.17s",
+            "cv": "3.37%"
+          },
+          {
+            "testKey": "LEARN-02",
+            "metric": "Image Dropdown Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "1.16s",
+            "stdDev": "0.15s",
+            "cv": "12.75%"
+          },
+          {
+            "testKey": "LEARN-03",
+            "metric": "Tooltip Helpfulness",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "3.54s",
+            "stdDev": "0.14s",
+            "cv": "3.95%"
+          },
+          {
+            "testKey": "LEARN-04",
+            "metric": "Visual Feedback Clarity",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "4.23s",
+            "stdDev": "0.15s",
+            "cv": "3.57%"
+          },
+          {
+            "testKey": "LEARN-05",
+            "metric": "Learning Curve Improvement",
+            "benchmark": "Attempt 2 faster than Attempt 1 (T2 < T1); report Δ% improvement",
+            "type": "performance",
+            "average": "12.21s",
+            "stdDev": "0.29s",
+            "cv": "2.39%"
+          },
+          {
+            "testKey": "LEARN-06",
+            "metric": "Range Selector Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "7.10s",
+            "stdDev": "0.16s",
+            "cv": "2.19%"
+          },
+          {
+            "testKey": "LEARN-07",
+            "metric": "Suspicious Filter Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "7.74s",
+            "stdDev": "0.20s",
+            "cv": "2.53%"
+          }
+        ]
+      },
+      {
+        "category": "Satisfaction",
+        "tests": [
+          {
+            "testKey": "SAT-01",
+            "metric": "Frustration-Free Completion",
+            "benchmark": "Automated workflows complete without application crashes or broken UI state",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-02",
+            "metric": "Confidence Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "10.48s",
+            "stdDev": "0.21s",
+            "cv": "2.01%"
+          },
+          {
+            "testKey": "SAT-03",
+            "metric": "Perceived Ease",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "8.98s",
+            "stdDev": "0.19s",
+            "cv": "2.16%"
+          },
+          {
+            "testKey": "SAT-04",
+            "metric": "Error-Free Execution",
+            "benchmark": "No uncaught exceptions during scripted interactions",
+            "type": "conformity",
+            "passCount": 54,
+            "skipCount": 0,
+            "failCount": 1,
+            "passRate": "98.2%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-05",
+            "metric": "UI Consistency Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "4.94s",
+            "stdDev": "0.19s",
+            "cv": "3.86%"
+          },
+          {
+            "testKey": "SAT-06",
+            "metric": "Aesthetic Score",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "4.56s",
+            "stdDev": "0.87s",
+            "cv": "19.04%"
+          }
+        ]
+      },
+      {
+        "category": "Domain Workflows",
+        "tests": [
+          {
+            "testKey": "WRKFLW-01",
+            "metric": "Suspicious Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.25s",
+            "stdDev": "0.35s",
+            "cv": "6.71%"
+          },
+          {
+            "testKey": "WRKFLW-02",
+            "metric": "Memory Range Exploration",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.11s",
             "stdDev": "0.50s",
-            "cv": "9.85%"
+            "cv": "5.49%"
+          },
+          {
+            "testKey": "WRKFLW-03",
+            "metric": "Multi-Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.22s",
+            "stdDev": "0.19s",
+            "cv": "3.08%"
+          },
+          {
+            "testKey": "WRKFLW-04",
+            "metric": "Hidden Process Identification",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.60s",
+            "stdDev": "0.21s",
+            "cv": "2.20%"
+          },
+          {
+            "testKey": "SHMEM-01",
+            "metric": "Shared Memory Filter Works",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SHMEM-02",
+            "metric": "Sharing PIDs List Available",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.80s",
+            "stdDev": "1.66s",
+            "cv": "28.69%"
+          },
+          {
+            "testKey": "SHMEM-03",
+            "metric": "ControlArea Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.63s",
+            "stdDev": "0.62s",
+            "cv": "10.95%"
+          },
+          {
+            "testKey": "SHMEM-04",
+            "metric": "Offset Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.73s",
+            "stdDev": "1.41s",
+            "cv": "24.67%"
+          },
+          {
+            "testKey": "SHMEM-05",
+            "metric": "Cross-Process Sharing ID",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.61s",
+            "stdDev": "0.55s",
+            "cv": "9.84%"
+          },
+          {
+            "testKey": "DF-01",
+            "metric": "Suspicious Visual Indicator",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "DF-02",
+            "metric": "Suspicious Label Display",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "4.98s",
+            "stdDev": "0.16s",
+            "cv": "3.23%"
+          },
+          {
+            "testKey": "DF-03",
+            "metric": "Suspicious Filter Isolation",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.67s",
+            "stdDev": "0.16s",
+            "cv": "2.87%"
+          },
+          {
+            "testKey": "DF-04",
+            "metric": "Base Address Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "4.61s",
+            "stdDev": "0.17s",
+            "cv": "3.71%"
+          },
+          {
+            "testKey": "DF-05",
+            "metric": "Malicious Pattern Preview",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "4.97s",
+            "stdDev": "0.19s",
+            "cv": "3.73%"
+          }
+        ]
+      },
+      {
+        "category": "User Profiles",
+        "tests": [
+          {
+            "testKey": "ANALYST-01",
+            "metric": "Suspicious Region ID Speed",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "7.10s",
+            "stdDev": "0.19s",
+            "cv": "2.67%"
+          },
+          {
+            "testKey": "ANALYST-02",
+            "metric": "Multi-Process Analysis Time",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.83s",
+            "stdDev": "0.15s",
+            "cv": "1.56%"
+          },
+          {
+            "testKey": "ANALYST-03",
+            "metric": "Advanced Filter Workflow",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "11.85s",
+            "stdDev": "0.17s",
+            "cv": "1.43%"
+          },
+          {
+            "testKey": "ANALYST-04",
+            "metric": "Shared Memory Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "7.42s",
+            "stdDev": "0.15s",
+            "cv": "2.04%"
+          },
+          {
+            "testKey": "STUDENT-01",
+            "metric": "Student Exploratory Time",
+            "benchmark": "First-time user success (no help)",
+            "type": "performance",
+            "average": "10.79s",
+            "stdDev": "0.16s",
+            "cv": "1.49%"
+          },
+          {
+            "testKey": "STUDENT-02",
+            "metric": "Legend Learning Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "9.42s",
+            "stdDev": "0.14s",
+            "cv": "1.45%"
+          },
+          {
+            "testKey": "STUDENT-03",
+            "metric": "Trial and Error Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "12.82s",
+            "stdDev": "0.27s",
+            "cv": "2.11%"
+          },
+          {
+            "testKey": "STUDENT-04",
+            "metric": "Filter Discovery Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "8.82s",
+            "stdDev": "0.17s",
+            "cv": "1.92%"
+          }
+        ]
+      },
+      {
+        "category": "Widget Management",
+        "tests": [
+          {
+            "testKey": "WIDGET-01",
+            "metric": "Widget Collapse/Expand",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 55,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "WIDGET-02",
+            "metric": "Drag and Reposition",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "6.03s",
+            "stdDev": "0.71s",
+            "cv": "11.79%"
+          },
+          {
+            "testKey": "WIDGET-03",
+            "metric": "Resize Success",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "5.73s",
+            "stdDev": "0.66s",
+            "cv": "11.57%"
+          },
+          {
+            "testKey": "WIDGET-04",
+            "metric": "Functionality After Manip",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "performance",
+            "average": "15.28s",
+            "stdDev": "0.62s",
+            "cv": "4.09%"
+          },
+          {
+            "testKey": "WIDGET-05",
+            "metric": "Widgets Visible Response",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 55,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "runCount": 90,
+    "overallStability": {
+      "stable": 1,
+      "acceptable": 19,
+      "unstable": 28,
+      "total": 48,
+      "riskLevel": "high",
+      "unstableTests": [
+        "A11Y-07",
+        "EFF-01",
+        "EFF-02",
+        "EFF-03",
+        "EFF-04",
+        "EFF-05",
+        "EFCY-01",
+        "EFCY-02",
+        "EFCY-06",
+        "EFCY-07",
+        "LEARN-01",
+        "LEARN-02",
+        "LEARN-03",
+        "LEARN-04",
+        "LEARN-07",
+        "SAT-06",
+        "WRKFLW-01",
+        "SHMEM-02",
+        "SHMEM-03",
+        "SHMEM-04",
+        "SHMEM-05",
+        "DF-02",
+        "DF-03",
+        "DF-04",
+        "DF-05",
+        "ANALYST-01",
+        "WIDGET-02",
+        "WIDGET-03"
+      ],
+      "acceptableTests": [
+        "EFCY-03",
+        "EFCY-04",
+        "EFCY-05",
+        "ERROR-01",
+        "LEARN-05",
+        "LEARN-06",
+        "SAT-02",
+        "SAT-03",
+        "SAT-05",
+        "WRKFLW-02",
+        "WRKFLW-03",
+        "WRKFLW-04",
+        "ANALYST-02",
+        "ANALYST-03",
+        "ANALYST-04",
+        "STUDENT-01",
+        "STUDENT-02",
+        "STUDENT-03",
+        "STUDENT-04"
+      ]
+    },
+    "saturation": {
+      "cvTrajectory": [
+        29.005152912623814
+      ],
+      "stabilityIndices": [
+        21.875
+      ],
+      "saturationPointCV": 1,
+      "saturationPointCI": 1,
+      "saturationPointRank": 1,
+      "recommendedRuns": 1,
+      "confidenceLevel": "HIGH",
+      "explanation": "High confidence saturation at 1 runs. Results are stable and reliable."
+    },
+    "categories": [
+      {
+        "category": "Accessibility",
+        "tests": [
+          {
+            "testKey": "A11Y-01",
+            "metric": "No critical or serious violations (initial)",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 90,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-02",
+            "metric": "No violations after interaction",
+            "benchmark": "No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-03",
+            "metric": "Color contrast ratios meet WCAG AA",
+            "benchmark": "4.5:1 (normal text), 3:1 (large text)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-04",
+            "metric": "ARIA labels present on interactive elements",
+            "benchmark": "WCAG 2.1 AA conformance (SC-based)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-05",
+            "metric": "Tab order is logical",
+            "benchmark": "Focus order preserves meaning and operability (SC 2.4.3)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-06",
+            "metric": "Focus indicators visible",
+            "benchmark": "Keyboard focus indicator is visible (SC 2.4.7)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "A11Y-07",
+            "metric": "Keyboard-only workflow completes",
+            "benchmark": "All functionality operable via keyboard (SC 2.1.1)",
+            "type": "performance",
+            "average": "5.61s",
+            "stdDev": "1.48s",
+            "cv": "26.46%"
+          }
+        ]
+      },
+      {
+        "category": "Effectiveness",
+        "tests": [
+          {
+            "testKey": "EFF-01",
+            "metric": "Load Memory Dump Success",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "1.75s",
+            "stdDev": "1.37s",
+            "cv": "78.12%"
+          },
+          {
+            "testKey": "EFF-02",
+            "metric": "Identify Suspicious Processes",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.29s",
+            "stdDev": "1.32s",
+            "cv": "21.00%"
+          },
+          {
+            "testKey": "EFF-03",
+            "metric": "Drill Down Process Details",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.86s",
+            "stdDev": "1.47s",
+            "cv": "25.09%"
+          },
+          {
+            "testKey": "EFF-04",
+            "metric": "Details Panel Completeness",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "1.78s",
+            "stdDev": "1.40s",
+            "cv": "78.70%"
+          },
+          {
+            "testKey": "EFF-05",
+            "metric": "Tooltip Info Completeness",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.98s",
+            "stdDev": "1.48s",
+            "cv": "21.15%"
+          },
+          {
+            "testKey": "EFF-06",
+            "metric": "Handle Missing Data Gracefully",
+            "benchmark": "Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery",
+            "type": "conformity",
+            "passCount": 17,
+            "skipCount": 73,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "81.1%"
+          },
+          {
+            "testKey": "EFF-07",
+            "metric": "State Persistence Across Navigation",
+            "benchmark": "MISSING",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 90,
+            "failCount": 0,
+            "passRate": "0.0%",
+            "skipRate": "100.0%"
+          }
+        ]
+      },
+      {
+        "category": "Efficiency",
+        "tests": [
+          {
+            "testKey": "EFCY-01",
+            "metric": "Time to First Interaction",
+            "benchmark": "≤ 0.1s (100ms, feels instantaneous)",
+            "type": "performance",
+            "average": "2.71s",
+            "stdDev": "1.15s",
+            "cv": "42.42%"
+          },
+          {
+            "testKey": "EFCY-02",
+            "metric": "Complete Workflow Time",
+            "benchmark": "≤ 10s (keep attention focused)",
+            "type": "performance",
+            "average": "5.87s",
+            "stdDev": "1.30s",
+            "cv": "22.09%"
+          },
+          {
+            "testKey": "EFCY-03",
+            "metric": "Clicks to Completion",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "7.43s",
+            "stdDev": "1.11s",
+            "cv": "15.01%"
+          },
+          {
+            "testKey": "EFCY-04",
+            "metric": "Navigation Path Efficiency",
+            "benchmark": "Low interaction count and non-redundant path relative to defined core workflow",
+            "type": "performance",
+            "average": "6.29s",
+            "stdDev": "1.00s",
+            "cv": "15.88%"
+          },
+          {
+            "testKey": "EFCY-05",
+            "metric": "Click to Panel Display Time",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "6.28s",
+            "stdDev": "0.96s",
+            "cv": "15.27%"
+          },
+          {
+            "testKey": "EFCY-06",
+            "metric": "Filter Application Speed",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "4.82s",
+            "stdDev": "1.00s",
+            "cv": "20.73%"
+          },
+          {
+            "testKey": "EFCY-07",
+            "metric": "Tooltip Latency",
+            "benchmark": "≤ 1s (keeps flow of thought uninterrupted)",
+            "type": "performance",
+            "average": "3.37s",
+            "stdDev": "1.16s",
+            "cv": "34.53%"
+          }
+        ]
+      },
+      {
+        "category": "Error Recovery",
+        "tests": [
+          {
+            "testKey": "ERROR-01",
+            "metric": "Wrong Selection Recovery",
+            "benchmark": "≤ 0.1s for immediate feedback; ≤ 1s to preserve flow",
+            "type": "performance",
+            "average": "5.13s",
+            "stdDev": "0.72s",
+            "cv": "13.95%"
+          },
+          {
+            "testKey": "ERROR-02",
+            "metric": "Error Message Clarity",
+            "benchmark": "Error is visible, understandable, and does not block recovery",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-03",
+            "metric": "Crash-Free Rate",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-04",
+            "metric": "Invalid State Recovery",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "ERROR-05",
+            "metric": "Graceful Degradation",
+            "benchmark": "App remains stable; previously loaded information stays accessible where applicable",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          }
+        ]
+      },
+      {
+        "category": "Learnability",
+        "tests": [
+          {
+            "testKey": "LEARN-01",
+            "metric": "First-Time User Success",
+            "benchmark": "First-time user success (no help)",
+            "type": "performance",
+            "average": "5.82s",
+            "stdDev": "2.01s",
+            "cv": "34.54%"
+          },
+          {
+            "testKey": "LEARN-02",
+            "metric": "Image Dropdown Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "1.69s",
+            "stdDev": "1.07s",
+            "cv": "63.31%"
+          },
+          {
+            "testKey": "LEARN-03",
+            "metric": "Tooltip Helpfulness",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "4.14s",
+            "stdDev": "1.39s",
+            "cv": "33.57%"
+          },
+          {
+            "testKey": "LEARN-04",
+            "metric": "Visual Feedback Clarity",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "4.83s",
+            "stdDev": "1.40s",
+            "cv": "29.01%"
+          },
+          {
+            "testKey": "LEARN-05",
+            "metric": "Learning Curve Improvement",
+            "benchmark": "Attempt 2 faster than Attempt 1 (T2 < T1); report Δ% improvement",
+            "type": "performance",
+            "average": "12.91s",
+            "stdDev": "1.51s",
+            "cv": "11.69%"
+          },
+          {
+            "testKey": "LEARN-06",
+            "metric": "Range Selector Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "7.69s",
+            "stdDev": "1.25s",
+            "cv": "16.29%"
+          },
+          {
+            "testKey": "LEARN-07",
+            "metric": "Suspicious Filter Discovery",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "8.47s",
+            "stdDev": "1.91s",
+            "cv": "22.52%"
+          }
+        ]
+      },
+      {
+        "category": "Satisfaction",
+        "tests": [
+          {
+            "testKey": "SAT-01",
+            "metric": "Frustration-Free Completion",
+            "benchmark": "Automated workflows complete without application crashes or broken UI state",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-02",
+            "metric": "Confidence Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "11.10s",
+            "stdDev": "1.70s",
+            "cv": "15.31%"
+          },
+          {
+            "testKey": "SAT-03",
+            "metric": "Perceived Ease",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "9.61s",
+            "stdDev": "1.69s",
+            "cv": "17.57%"
+          },
+          {
+            "testKey": "SAT-04",
+            "metric": "Error-Free Execution",
+            "benchmark": "No uncaught exceptions during scripted interactions",
+            "type": "conformity",
+            "passCount": 89,
+            "skipCount": 0,
+            "failCount": 1,
+            "passRate": "98.9%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SAT-05",
+            "metric": "UI Consistency Score",
+            "benchmark": "MISSING",
+            "type": "performance",
+            "average": "5.37s",
+            "stdDev": "0.97s",
+            "cv": "18.14%"
+          },
+          {
+            "testKey": "SAT-06",
+            "metric": "Aesthetic Score",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "4.91s",
+            "stdDev": "1.02s",
+            "cv": "20.67%"
+          }
+        ]
+      },
+      {
+        "category": "Domain Workflows",
+        "tests": [
+          {
+            "testKey": "WRKFLW-01",
+            "metric": "Suspicious Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.81s",
+            "stdDev": "1.38s",
+            "cv": "23.83%"
+          },
+          {
+            "testKey": "WRKFLW-02",
+            "metric": "Memory Range Exploration",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "9.68s",
+            "stdDev": "1.74s",
+            "cv": "17.97%"
+          },
+          {
+            "testKey": "WRKFLW-03",
+            "metric": "Multi-Region Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.78s",
+            "stdDev": "1.35s",
+            "cv": "19.95%"
+          },
+          {
+            "testKey": "WRKFLW-04",
+            "metric": "Hidden Process Identification",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "10.26s",
+            "stdDev": "1.54s",
+            "cv": "15.02%"
+          },
+          {
+            "testKey": "SHMEM-01",
+            "metric": "Shared Memory Filter Works",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "SHMEM-02",
+            "metric": "Sharing PIDs List Available",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.25s",
+            "stdDev": "1.76s",
+            "cv": "28.12%"
+          },
+          {
+            "testKey": "SHMEM-03",
+            "metric": "ControlArea Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.18s",
+            "stdDev": "1.31s",
+            "cv": "21.16%"
+          },
+          {
+            "testKey": "SHMEM-04",
+            "metric": "Offset Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.28s",
+            "stdDev": "1.67s",
+            "cv": "26.53%"
+          },
+          {
+            "testKey": "SHMEM-05",
+            "metric": "Cross-Process Sharing ID",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.24s",
+            "stdDev": "1.43s",
+            "cv": "22.88%"
+          },
+          {
+            "testKey": "DF-01",
+            "metric": "Suspicious Visual Indicator",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "DF-02",
+            "metric": "Suspicious Label Display",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.57s",
+            "stdDev": "1.38s",
+            "cv": "24.75%"
+          },
+          {
+            "testKey": "DF-03",
+            "metric": "Suspicious Filter Isolation",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "6.36s",
+            "stdDev": "1.54s",
+            "cv": "24.26%"
+          },
+          {
+            "testKey": "DF-04",
+            "metric": "Base Address Display Rate",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.38s",
+            "stdDev": "1.81s",
+            "cv": "33.64%"
+          },
+          {
+            "testKey": "DF-05",
+            "metric": "Malicious Pattern Preview",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "5.71s",
+            "stdDev": "1.74s",
+            "cv": "30.43%"
+          }
+        ]
+      },
+      {
+        "category": "User Profiles",
+        "tests": [
+          {
+            "testKey": "ANALYST-01",
+            "metric": "Suspicious Region ID Speed",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "7.83s",
+            "stdDev": "1.80s",
+            "cv": "23.01%"
+          },
+          {
+            "testKey": "ANALYST-02",
+            "metric": "Multi-Process Analysis Time",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "10.63s",
+            "stdDev": "1.82s",
+            "cv": "17.08%"
+          },
+          {
+            "testKey": "ANALYST-03",
+            "metric": "Advanced Filter Workflow",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "12.59s",
+            "stdDev": "1.76s",
+            "cv": "13.95%"
+          },
+          {
+            "testKey": "ANALYST-04",
+            "metric": "Shared Memory Analysis",
+            "benchmark": "Task success rate (completion of core tasks)",
+            "type": "performance",
+            "average": "8.07s",
+            "stdDev": "1.56s",
+            "cv": "19.32%"
+          },
+          {
+            "testKey": "STUDENT-01",
+            "metric": "Student Exploratory Time",
+            "benchmark": "First-time user success (no help)",
+            "type": "performance",
+            "average": "11.45s",
+            "stdDev": "1.47s",
+            "cv": "12.80%"
+          },
+          {
+            "testKey": "STUDENT-02",
+            "metric": "Legend Learning Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "10.18s",
+            "stdDev": "1.82s",
+            "cv": "17.86%"
+          },
+          {
+            "testKey": "STUDENT-03",
+            "metric": "Trial and Error Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "13.40s",
+            "stdDev": "1.55s",
+            "cv": "11.58%"
+          },
+          {
+            "testKey": "STUDENT-04",
+            "metric": "Filter Discovery Time",
+            "benchmark": "Feature discovery time (key UI controls)",
+            "type": "performance",
+            "average": "9.30s",
+            "stdDev": "1.25s",
+            "cv": "13.45%"
+          }
+        ]
+      },
+      {
+        "category": "Widget Management",
+        "tests": [
+          {
+            "testKey": "WIDGET-01",
+            "metric": "Widget Collapse/Expand",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 0,
+            "skipCount": 0,
+            "failCount": 90,
+            "passRate": "0.0%",
+            "skipRate": "0.0%"
+          },
+          {
+            "testKey": "WIDGET-02",
+            "metric": "Drag and Reposition",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "6.46s",
+            "stdDev": "1.32s",
+            "cv": "20.47%"
+          },
+          {
+            "testKey": "WIDGET-03",
+            "metric": "Resize Success",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "performance",
+            "average": "6.15s",
+            "stdDev": "1.24s",
+            "cv": "20.16%"
+          },
+          {
+            "testKey": "WIDGET-04",
+            "metric": "Functionality After Manip",
+            "benchmark": "No crashes; no broken UI state; workflow remains usable",
+            "type": "performance",
+            "average": "15.77s",
+            "stdDev": "1.30s",
+            "cv": "8.23%"
+          },
+          {
+            "testKey": "WIDGET-05",
+            "metric": "Widgets Visible Response",
+            "benchmark": "No missing critical UI elements, no severe layout breakage/overlap during interactions",
+            "type": "conformity",
+            "passCount": 90,
+            "skipCount": 0,
+            "failCount": 0,
+            "passRate": "100.0%",
+            "skipRate": "0.0%"
           }
         ]
       }

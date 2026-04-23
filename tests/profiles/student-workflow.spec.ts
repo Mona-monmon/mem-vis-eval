@@ -21,6 +21,8 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     helpers = new MemVisUsabilityHelpers(page);
     metrics = new MetricsCollector();
     await helpers.goto();
+    // ✅ Wait for page to be ready before proceeding
+    await page.waitForSelector('[data-testid="image-dropdown"], select', { timeout: 5000 }).catch(() => null);
   });
 
   test('STUDENT-01: Exploratory learning - Hover before clicking', async ({ page }) => {
@@ -32,7 +34,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     
     try {
       await helpers.selectImage('zeus');
-      await page.waitForTimeout(500); // Wait for hexagons to load
+      // ✅ Wait for hexagons to load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Student explores by hovering first
       await helpers.hoverHexagon(0);
@@ -52,7 +56,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
         return;
       }
       
-      await page.waitForTimeout(500); // Wait for treemap
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Explores treemap
       const rectCount = await helpers.getTreemapRectCount();
@@ -70,7 +76,7 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
       console.log(`🎓 Student workflow: ${duration}ms`);
       console.log(`   Hovers: ${hoverCount}, Clicks: ${clickCount}`);
       
-      metrics.recordEfficiency('Student: Exploratory', 5, clickCount); // ✅ Fixed: optimal, actual
+      metrics.recordEfficiency('Student: Exploratory', 5, clickCount); // optimal, actual
       metrics.recordTaskCompletion('Student Task', true, duration, clickCount, 0);
       
       // STUDENT TARGET: <60s, <15 clicks (accounting for exploration)
@@ -87,6 +93,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     
     try {
       await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       const result = await helpers.clickHexagonWithData(5);
       
@@ -96,7 +105,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
         return;
       }
       
-      await page.waitForTimeout(500); // Wait for treemap
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Student explores legend
       const legendRegions = ['Stack', 'Image', 'Shared Memory', 'Private Memory'];
@@ -104,7 +115,8 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
       for (const region of legendRegions) {
         try {
           await helpers.clickLegendRegion(region);
-          await page.waitForTimeout(800); // Student observes effect
+          // ✅ Wait for filter to apply
+          await page.waitForTimeout(1000);
           
           const rectCount = await helpers.getTreemapRectCount();
           console.log(`   ${region}: ${rectCount} regions`);
@@ -134,16 +146,22 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     
     try {
       await helpers.selectImage('zeus');
-      await page.waitForTimeout(500); // Wait for hexagons
+      // ✅ Wait for hexagons to load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Student clicks different hexagons to explore
       await helpers.clickHexagon(2);
       errorCount++;
+      // ✅ Wait for treemap or determine no data
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 3000 }).catch(() => null);
       await page.waitForTimeout(500);
       
       // Realizes they want to see data, tries another
       await helpers.clickHexagon(1);
       errorCount++;
+      // ✅ Wait for treemap or determine no data
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 3000 }).catch(() => null);
       await page.waitForTimeout(500);
       
       // Finally uses helper to find one with data
@@ -155,7 +173,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
         return;
       }
       
-      await page.waitForTimeout(500); // Wait for treemap
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Clicks multiple rectangles to explore
       const totalRects = await helpers.getTreemapRectCount();
@@ -165,7 +185,8 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
       
       for (let i = 0; i < rectCount; i++) {
         await helpers.clickTreemapRect(i);
-        await page.waitForTimeout(400);
+        // ✅ Wait for details panel to update
+        await page.waitForTimeout(500);
       }
       
       const duration = Date.now() - startTime;
@@ -188,6 +209,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     
     try {
       await helpers.selectImage('zeus');
+      // ✅ Wait for hexagons
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       const result = await helpers.clickHexagonWithData(5);
       
@@ -197,7 +221,9 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
         return;
       }
       
-      await page.waitForTimeout(500); // Wait for treemap
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
       
       // Count before filter
       const beforeCount = await helpers.getTreemapRectCount();
@@ -205,7 +231,8 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
       
       // Student discovers suspicious toggle
       await helpers.toggleSuspiciousFilter();
-      await page.waitForTimeout(1000); // Student observes change
+      // ✅ Wait for filter to apply and DOM to update
+      await page.waitForTimeout(1200);
       
       const afterCount = await helpers.getTreemapRectCount();
       console.log(`   After filter: ${afterCount} regions`);
@@ -216,7 +243,8 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
       
       // Toggle back to see difference
       await helpers.toggleSuspiciousFilter();
-      await page.waitForTimeout(1000);
+      // ✅ Wait for filter to apply
+      await page.waitForTimeout(1200);
       
       const finalCount = await helpers.getTreemapRectCount();
       console.log(`   Toggle back: ${finalCount} regions`);
@@ -240,7 +268,7 @@ test.describe('User Profile: Student Workflow @profile @student', () => {
     console.log('\n📊 STUDENT PROFILE METRICS:');
     console.log(`   Completion Rate: ${report.summary.taskCompletionRate}`);
     console.log(`   Average Time: ${report.summary.averageTimeOnTask}`);
-    console.log(`   Errors (exploratory): ${report.summary.totalErrors}`); // ✅ Fixed
+    console.log(`   Errors (exploratory): ${report.summary.totalErrors}`);
     
     await testInfo.attach('student-metrics', {
       body: JSON.stringify(report, null, 2),

@@ -22,6 +22,7 @@ interface AggregatedTest {
   passRate?: number;
   skipRate?: number;
   isConformity?: boolean;
+  type?: string;
 }
 
 interface CategoryMetrics {
@@ -58,144 +59,591 @@ interface TableData {
   saturation?: SaturationAnalysis;
 }
 
+type RunSelectionMode = 'checkpoints' | 'explicit' | 'all';
+
+type RunSelection =
+  | { mode: 'all' }
+  | { mode: 'checkpoints'; runCounts: number[] }
+  | { mode: 'explicit'; folders: string[] };
+
+function parseRunSelection(args: string[], allRunFolders: string[]): RunSelection {
+  if (args.length === 0) {
+    console.log('📊 Mode: All reports (run-* folders)');
+    return { mode: 'all' };
+  }
+
+  const isNumeric = args.every(arg => !isNaN(parseInt(arg, 10)));
+
+  if (isNumeric) {
+    const runCounts = args.map(arg => parseInt(arg, 10)).sort((a, b) => a - b);
+    console.log(`📊 Mode: Multiple checkpoints at ${runCounts.join(', ')} runs (from run-* folders)`);
+    return { mode: 'checkpoints', runCounts };
+  }
+
+  // Non-numeric args => treat as explicit folder names
+  console.log(`📊 Mode: Explicit folders (${args.length}): ${args.join(', ')}`);
+  return { mode: 'explicit', folders: args };
+}
+
+// Title-to-TestKey mapping: long-form test titles → short-form test keys
+const TEST_TITLE_MAP: Record<string, string> = {
+  // Accessibility
+  'A11Y-01': 'A11Y-01',
+  'A11Y-02': 'A11Y-02',
+  'A11Y-03': 'A11Y-03',
+  'A11Y-04': 'A11Y-04',
+  'A11Y-05': 'A11Y-05',
+  'A11Y-06': 'A11Y-06',
+  'A11Y-07': 'A11Y-07',
+
+  // Effectiveness
+  'EFF-01': 'EFF-01',
+  'EFF-02': 'EFF-02',
+  'EFF-03': 'EFF-03',
+  'EFF-04': 'EFF-04',
+  'EFF-05': 'EFF-05',
+  'EFF-06': 'EFF-06',
+  'EFF-07': 'EFF-07',
+
+  // Efficiency (long-form → short-form)
+  'EFFICIENCY-01': 'EFCY-01',
+  'EFFICIENCY-02': 'EFCY-02',
+  'EFFICIENCY-03': 'EFCY-03',
+  'EFFICIENCY-04': 'EFCY-04',
+  'EFFICIENCY-05': 'EFCY-05',
+  'EFFICIENCY-06': 'EFCY-06',
+  'EFFICIENCY-07': 'EFCY-07',
+
+  // Error Recovery
+  'ERROR-01': 'ERROR-01',
+  'ERROR-02': 'ERROR-02',
+  'ERROR-03': 'ERROR-03',
+  'ERROR-04': 'ERROR-04',
+  'ERROR-05': 'ERROR-05',
+
+  // Learnability (long-form → short-form)
+  'LEARNABILITY-01': 'LEARN-01',
+  'LEARNABILITY-02': 'LEARN-02',
+  'LEARNABILITY-03': 'LEARN-03',
+  'LEARNABILITY-04': 'LEARN-04',
+  'LEARNABILITY-05': 'LEARN-05',
+  'LEARNABILITY-06': 'LEARN-06',
+  'LEARNABILITY-07': 'LEARN-07',
+
+  // Satisfaction (long-form → short-form)
+  'SATISFACTION-01': 'SAT-01',
+  'SATISFACTION-02': 'SAT-02',
+  'SATISFACTION-03': 'SAT-03',
+  'SATISFACTION-04': 'SAT-04',
+  'SATISFACTION-05': 'SAT-05',
+  'SATISFACTION-06': 'SAT-06',
+
+  // Domain Workflows (long-form → short-form)
+  'WORKFLOW-01': 'WRKFLW-01',
+  'WORKFLOW-02': 'WRKFLW-02',
+  'WORKFLOW-03': 'WRKFLW-03',
+  'WORKFLOW-04': 'WRKFLW-04',
+  'SHARED-01': 'SHMEM-01',
+  'SHARED-02': 'SHMEM-02',
+  'SHARED-03': 'SHMEM-03',
+  'SHARED-04': 'SHMEM-04',
+  'SHARED-05': 'SHMEM-05',
+  'FORENSICS-01': 'DF-01',
+  'FORENSICS-02': 'DF-02',
+  'FORENSICS-03': 'DF-03',
+  'FORENSICS-04': 'DF-04',
+  'FORENSICS-05': 'DF-05',
+
+  // User Profiles
+  'ANALYST-01': 'ANALYST-01',
+  'ANALYST-02': 'ANALYST-02',
+  'ANALYST-03': 'ANALYST-03',
+  'ANALYST-04': 'ANALYST-04',
+  'STUDENT-01': 'STUDENT-01',
+  'STUDENT-02': 'STUDENT-02',
+  'STUDENT-03': 'STUDENT-03',
+  'STUDENT-04': 'STUDENT-04',
+
+  // Widget Management
+  'WIDGET-01': 'WIDGET-01',
+  'WIDGET-02': 'WIDGET-02',
+  'WIDGET-03': 'WIDGET-03',
+  'WIDGET-04': 'WIDGET-04',
+  'WIDGET-05': 'WIDGET-05'
+};
+
 const TEST_CATEGORIES = {
   accessibility: {
     name: 'Accessibility',
     tests: {
       'A11Y-01': { 
         metric: 'No critical or serious violations (initial)', 
-        benchmark: '0 critical (2 serious: color-contrast, scrollable-region)', 
+        benchmark: 'No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)', 
         unit: 'pass/fail', 
         type: 'conformity' 
       },
-      'A11Y-02': { metric: 'No violations after interaction', benchmark: '0 viol.', unit: 'pass/fail', type: 'conformity' },
-      'A11Y-03': { metric: 'Color contrast ratios meet WCAG AA', benchmark: '0 viol.', unit: 'pass/fail', type: 'conformity' },
-      'A11Y-04': { metric: 'ARIA labels present on interactive elements', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
-      'A11Y-05': { metric: 'Tab order is logical', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
-      'A11Y-06': { metric: 'Focus indicators visible', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
-      'A11Y-07': { metric: 'Keyboard-only workflow completes', benchmark: '100%', unit: 'seconds', type: 'performance' }
+      'A11Y-02': { 
+        metric: 'No violations after interaction', 
+        benchmark: 'No failures for applicable WCAG 2.1 A/AA Success Criteria (target: AA)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-03': { 
+        metric: 'Color contrast ratios meet WCAG AA', 
+        benchmark: '4.5:1 (normal text), 3:1 (large text)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-04': { 
+        metric: 'ARIA labels present on interactive elements', 
+        benchmark: 'WCAG 2.1 AA conformance (SC-based)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-05': { 
+        metric: 'Tab order is logical', 
+        benchmark: 'Focus order preserves meaning and operability (SC 2.4.3)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-06': { 
+        metric: 'Focus indicators visible', 
+        benchmark: 'Keyboard focus indicator is visible (SC 2.4.7)', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'A11Y-07': { 
+        metric: 'Keyboard-only workflow completes', 
+        benchmark: 'All functionality operable via keyboard (SC 2.1.1)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      }
     }
   },
   effectiveness: {
     name: 'Effectiveness',
     tests: {
-      'EFF-01': { metric: 'Load Memory Dump Success', benchmark: '80%+', unit: 'percent' },
-      'EFF-02': { metric: 'Identify Suspicious Processes', benchmark: '80%+', unit: 'percent' },
-      'EFF-03': { metric: 'Drill Down Process Details', benchmark: '80%+', unit: 'percent' },
-      'EFF-04': { metric: 'Details Panel Completeness', benchmark: '', unit: 'seconds' },
-      'EFF-05': { metric: 'Tooltip Info Completeness', benchmark: '', unit: 'seconds' },
-      'EFF-06': { metric: 'Handle Missing Data Gracefully', benchmark: '100%', unit: 'pass/fail', type: 'conformity' },
-      'EFF-07': { metric: 'State Persistence Across Navigation', benchmark: '100%', unit: 'pass/fail', type: 'conformity' }
+      'EFF-01': { 
+        metric: 'Load Memory Dump Success', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFF-02': { 
+        metric: 'Identify Suspicious Processes', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFF-03': { 
+        metric: 'Drill Down Process Details', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFF-04': { 
+        metric: 'Details Panel Completeness', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFF-05': { 
+        metric: 'Tooltip Info Completeness', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFF-06': { 
+        metric: 'Handle Missing Data Gracefully', 
+        benchmark: 'Clear error messaging (no data, invalid state): Error is visible, understandable, and does not block recovery', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      },
+      'EFF-07': { 
+        metric: 'State Persistence Across Navigation', 
+        benchmark: 'MISSING', 
+        unit: 'pass/fail', 
+        type: 'conformity' 
+      }
     }
   },
   efficiency: {
     name: 'Efficiency',
     tests: {
-      'EFCY-01': { metric: 'Time to First Interaction', benchmark: '', unit: 'seconds' },
-      'EFCY-02': { metric: 'Complete Workflow Time', benchmark: '', unit: 'seconds' },
-      'EFCY-03': { metric: 'Interaction Count', benchmark: '', unit: 'clicks' },
-      'EFCY-04': { metric: 'Navigation Path Efficiency', benchmark: '', unit: 'percent' },
-      'EFCY-05': { metric: 'Click to Panel Display Time', benchmark: '', unit: 'seconds' },
-      'EFCY-06': { metric: 'Filter Application Speed', benchmark: '', unit: 'seconds' },
-      'EFCY-07': { metric: 'Tooltip Latency', benchmark: '', unit: 'seconds' }
+      'EFCY-01': { 
+        metric: 'Time to First Interaction', 
+        benchmark: '≤ 0.1s (100ms, feels instantaneous)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFCY-02': { 
+        metric: 'Complete Workflow Time', 
+        benchmark: '≤ 10s (keep attention focused)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFCY-03': { 
+        metric: 'Clicks to Completion', 
+        benchmark: 'Low interaction count and non-redundant path relative to defined core workflow', 
+        unit: 'clicks', 
+        type: 'performance' 
+      },
+      'EFCY-04': { 
+        metric: 'Navigation Path Efficiency', 
+        benchmark: 'Low interaction count and non-redundant path relative to defined core workflow', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'EFCY-05': { 
+        metric: 'Click to Panel Display Time', 
+        benchmark: '≤ 1s (keeps flow of thought uninterrupted)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFCY-06': { 
+        metric: 'Filter Application Speed', 
+        benchmark: '≤ 1s (keeps flow of thought uninterrupted)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'EFCY-07': { 
+        metric: 'Tooltip Latency', 
+        benchmark: '≤ 1s (keeps flow of thought uninterrupted)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      }
     }
   },
   errorRecovery: {
     name: 'Error Recovery',
     tests: {
-      'ERROR-01': { metric: 'Wrong Selection Recovery', benchmark: '', unit: 'seconds' },
-      'ERROR-02': { metric: 'Error Message Clarity', benchmark: '100%', unit: 'percent' },
-      'ERROR-03': { metric: 'Crash-Free Rate', benchmark: '100%', unit: 'percent' },
-      'ERROR-04': { metric: 'Invalid State Recovery', benchmark: '100%', unit: 'percent' },
-      'ERROR-05': { metric: 'Graceful Degradation', benchmark: '100%', unit: 'percent' }
+      'ERROR-01': { 
+        metric: 'Wrong Selection Recovery', 
+        benchmark: '≤ 0.1s for immediate feedback; ≤ 1s to preserve flow', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'ERROR-02': { 
+        metric: 'Error Message Clarity', 
+        benchmark: 'Error is visible, understandable, and does not block recovery', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'ERROR-03': { 
+        metric: 'Crash-Free Rate', 
+        benchmark: 'No crashes; no broken UI state; workflow remains usable', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'ERROR-04': { 
+        metric: 'Invalid State Recovery', 
+        benchmark: 'No crashes; no broken UI state; workflow remains usable', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'ERROR-05': { 
+        metric: 'Graceful Degradation', 
+        benchmark: 'App remains stable; previously loaded information stays accessible where applicable', 
+        unit: 'percent', 
+        type: 'conformity' 
+      }
     }
   },
   learnability: {
     name: 'Learnability',
     tests: {
-      'LEARN-01': { metric: 'First-Time User Success', benchmark: '70%+', unit: 'percent' },
-      'LEARN-02': { metric: 'Image Dropdown Discovery', benchmark: '5s or less', unit: 'seconds' },
-      'LEARN-03': { metric: 'Tooltip Helpfulness Rating', benchmark: '', unit: 'seconds' },
-      'LEARN-04': { metric: 'Visual Feedback Clarity', benchmark: '', unit: 'seconds' },
-      'LEARN-05': { metric: 'Learning Curve Improvement', benchmark: '', unit: 'percent' },
-      'LEARN-06': { metric: 'Range Selector Discovery', benchmark: '5s or less', unit: 'seconds' },
-      'LEARN-07': { metric: 'Suspicious Filter Discovery', benchmark: '5s or less', unit: 'seconds' }
+      'LEARN-01': { 
+        metric: 'First-Time User Success', 
+        benchmark: 'First-time user success (no help)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'LEARN-02': { 
+        metric: 'Image Dropdown Discovery', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'LEARN-03': { 
+        metric: 'Tooltip Helpfulness', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'LEARN-04': { 
+        metric: 'Visual Feedback Clarity', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'LEARN-05': { 
+        metric: 'Learning Curve Improvement', 
+        benchmark: 'Attempt 2 faster than Attempt 1 (T2 < T1); report Δ% improvement', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'LEARN-06': { 
+        metric: 'Range Selector Discovery', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'LEARN-07': { 
+        metric: 'Suspicious Filter Discovery', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      }
     }
   },
   satisfaction: {
     name: 'Satisfaction',
     tests: {
-      'SAT-01': { metric: 'Frustration-Free Completion', benchmark: '100%', unit: 'percent' },
-      'SAT-02': { metric: 'Confidence Score', benchmark: '80+', unit: 'score' },
-      'SAT-03': { metric: 'Perceived Ease', benchmark: '6+', unit: 'score' },
-      'SAT-04': { metric: 'Error-Free Execution', benchmark: '100%', unit: 'percent' },
-      'SAT-05': { metric: 'UI Consistency Score', benchmark: '90+', unit: 'score' },
-      'SAT-06': { metric: 'Aesthetic Score', benchmark: '80+', unit: 'score' }
+      'SAT-01': { 
+        metric: 'Frustration-Free Completion', 
+        benchmark: 'Automated workflows complete without application crashes or broken UI state', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'SAT-02': { 
+        metric: 'Confidence Score', 
+        benchmark: 'MISSING', 
+        unit: 'score', 
+        type: 'performance' 
+      },
+      'SAT-03': { 
+        metric: 'Perceived Ease', 
+        benchmark: 'MISSING', 
+        unit: 'score', 
+        type: 'performance' 
+      },
+      'SAT-04': { 
+        metric: 'Error-Free Execution', 
+        benchmark: 'No uncaught exceptions during scripted interactions', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'SAT-05': { 
+        metric: 'UI Consistency Score', 
+        benchmark: 'MISSING', 
+        unit: 'score', 
+        type: 'performance' 
+      },
+      'SAT-06': { 
+        metric: 'Aesthetic Score', 
+        benchmark: 'No missing critical UI elements, no severe layout breakage/overlap during interactions', 
+        unit: 'score', 
+        type: 'performance' 
+      }
     }
   },
   domainWorkflows: {
     name: 'Domain Workflows',
     tests: {
-      'WRKFLW-01': { metric: 'Suspicious Region Analysis', benchmark: '', unit: 'seconds' },
-      'WRKFLW-02': { metric: 'Memory Range Exploration', benchmark: '', unit: 'seconds' },
-      'WRKFLW-03': { metric: 'Multi-Region Analysis', benchmark: '', unit: 'seconds' },
-      'WRKFLW-04': { metric: 'Hidden Process Identification', benchmark: '', unit: 'seconds' },
-      'SHMEM-01': { metric: 'Shared Memory Filter Works', benchmark: '100%', unit: 'percent' },
-      'SHMEM-02': { metric: 'Sharing PIDs List Available', benchmark: '100%', unit: 'percent' },
-      'SHMEM-03': { metric: 'ControlArea Display Rate', benchmark: '100%', unit: 'percent' },
-      'SHMEM-04': { metric: 'Offset Display Rate', benchmark: '100%', unit: 'percent' },
-      'SHMEM-05': { metric: 'Cross-Process Sharing ID', benchmark: '100%', unit: 'percent' },
-      'DF-01': { metric: 'Suspicious Visual Indicator', benchmark: '100%', unit: 'percent' },
-      'DF-02': { metric: 'Suspicious Label Display', benchmark: '100%', unit: 'percent' },
-      'DF-03': { metric: 'Suspicious Filter Isolation', benchmark: '100%', unit: 'percent' },
-      'DF-04': { metric: 'Base Address Display Rate', benchmark: '100%', unit: 'percent' },
-      'DF-05': { metric: 'Malicious Pattern Preview', benchmark: '100%', unit: 'percent' }
+      'WRKFLW-01': { 
+        metric: 'Suspicious Region Analysis', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'WRKFLW-02': { 
+        metric: 'Memory Range Exploration', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'WRKFLW-03': { 
+        metric: 'Multi-Region Analysis', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'WRKFLW-04': { 
+        metric: 'Hidden Process Identification', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'SHMEM-01': { 
+        metric: 'Shared Memory Filter Works', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'SHMEM-02': { 
+        metric: 'Sharing PIDs List Available', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'SHMEM-03': { 
+        metric: 'ControlArea Display Rate', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'SHMEM-04': { 
+        metric: 'Offset Display Rate', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'SHMEM-05': { 
+        metric: 'Cross-Process Sharing ID', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'DF-01': { 
+        metric: 'Suspicious Visual Indicator', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'DF-02': { 
+        metric: 'Suspicious Label Display', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'DF-03': { 
+        metric: 'Suspicious Filter Isolation', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'DF-04': { 
+        metric: 'Base Address Display Rate', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'DF-05': { 
+        metric: 'Malicious Pattern Preview', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'percent', 
+        type: 'performance' 
+      }
     }
   },
   userProfiles: {
     name: 'User Profiles',
     tests: {
-      'ANALYST-01': { metric: 'Suspicious Region ID Speed', benchmark: '', unit: 'seconds' },
-      'ANALYST-02': { metric: 'Multi-Process Analysis Time', benchmark: '', unit: 'seconds' },
-      'ANALYST-03': { metric: 'Advanced Filter Workflow', benchmark: '', unit: 'seconds' },
-      'ANALYST-04': { metric: 'Shared Memory Analysis', benchmark: '', unit: 'seconds' },
-      'STUDENT-01': { metric: 'Student Exploratory Time', benchmark: '', unit: 'seconds' },
-      'STUDENT-02': { metric: 'Legend Learning Time', benchmark: '', unit: 'seconds' },
-      'STUDENT-03': { metric: 'Trial and Error Time', benchmark: '', unit: 'seconds' },
-      'STUDENT-04': { metric: 'Filter Discovery Time', benchmark: '', unit: 'seconds' }
+      'ANALYST-01': { 
+        metric: 'Suspicious Region ID Speed', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'ANALYST-02': { 
+        metric: 'Multi-Process Analysis Time', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'ANALYST-03': { 
+        metric: 'Advanced Filter Workflow', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'ANALYST-04': { 
+        metric: 'Shared Memory Analysis', 
+        benchmark: 'Task success rate (completion of core tasks)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'STUDENT-01': { 
+        metric: 'Student Exploratory Time', 
+        benchmark: 'First-time user success (no help)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'STUDENT-02': { 
+        metric: 'Legend Learning Time', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'STUDENT-03': { 
+        metric: 'Trial and Error Time', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      },
+      'STUDENT-04': { 
+        metric: 'Filter Discovery Time', 
+        benchmark: 'Feature discovery time (key UI controls)', 
+        unit: 'seconds', 
+        type: 'performance' 
+      }
     }
   },
   widgetManagement: {
     name: 'Widget Management',
     tests: {
-      'WIDGET-01': { metric: 'Widget Collapse/Expand', benchmark: '100%', unit: 'percent' },
-      'WIDGET-02': { metric: 'Drag and Reposition', benchmark: '100%', unit: 'percent' },
-      'WIDGET-03': { metric: 'Resize Success', benchmark: '100%', unit: 'percent' },
-      'WIDGET-04': { metric: 'Functionality After Manip', benchmark: '100%', unit: 'percent' },
-      'WIDGET-05': { metric: 'Widgets Visible Response', benchmark: '100%', unit: 'percent' }
+      'WIDGET-01': { 
+        metric: 'Widget Collapse/Expand', 
+        benchmark: 'No missing critical UI elements, no severe layout breakage/overlap during interactions', 
+        unit: 'percent', 
+        type: 'conformity' 
+      },
+      'WIDGET-02': { 
+        metric: 'Drag and Reposition', 
+        benchmark: 'No missing critical UI elements, no severe layout breakage/overlap during interactions', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'WIDGET-03': { 
+        metric: 'Resize Success', 
+        benchmark: 'No missing critical UI elements, no severe layout breakage/overlap during interactions', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'WIDGET-04': { 
+        metric: 'Functionality After Manip', 
+        benchmark: 'No crashes; no broken UI state; workflow remains usable', 
+        unit: 'percent', 
+        type: 'performance' 
+      },
+      'WIDGET-05': { 
+        metric: 'Widgets Visible Response', 
+        benchmark: 'No missing critical UI elements, no severe layout breakage/overlap during interactions', 
+        unit: 'percent', 
+        type: 'conformity' 
+      }
     }
   }
 };
 
-const TEST_TITLE_MAP: Record<string, string> = {};
-
-function buildTestTitleMap() {
-  for (const [_, category] of Object.entries(TEST_CATEGORIES)) {
-    for (const [key, _] of Object.entries(category.tests)) {
-      TEST_TITLE_MAP[key] = key;
-    }
-  }
-}
-
 function extractTestKey(testTitle: string): string | null {
-  for (const key of Object.keys(TEST_TITLE_MAP)) {
-    if (testTitle.includes(key)) {
-      return key;
+  // Pattern order: try longer patterns first, then shorter ones
+  const patterns = [
+    { regex: /EFFICIENCY-(\d{2})/, key: 'EFFICIENCY' },
+    { regex: /LEARNABILITY-(\d{2})/, key: 'LEARNABILITY' },
+    { regex: /SATISFACTION-(\d{2})/, key: 'SATISFACTION' },
+    { regex: /WORKFLOW-(\d{2})/, key: 'WORKFLOW' },
+    { regex: /FORENSICS-(\d{2})/, key: 'FORENSICS' },
+    { regex: /SHARED-(\d{2})/, key: 'SHARED' },
+    { regex: /(A11Y|EFF|ERROR|ANALYST|STUDENT|WIDGET)-(\d{2})/, key: null }
+  ];
+
+  for (const { regex, key } of patterns) {
+    const match = testTitle.match(regex);
+    if (match) {
+      let fullKey = '';
+      if (key) {
+        fullKey = `${key}-${match[1]}`;
+      } else {
+        fullKey = match[0];
+      }
+      
+      // Map to short form if it exists
+      return TEST_TITLE_MAP[fullKey] || fullKey;
     }
   }
 
-  const match = testTitle.match(/(A11Y|EFF|EFCY|ERROR|SAT|LEARN|WRKFLW|SHMEM|DF|WIDGET|ANALYST|STUDENT)-\d{2}/);
-  return match ? match[0] : null;
+  return null;
 }
 
 function sanitizeLatexText(text: string): string {
@@ -308,6 +756,11 @@ function assessStability(categories: CategoryMetrics[]): StabilityAssessment {
 
   for (const category of categories) {
     for (const test of category.tests) {
+      // Skip conformity tests from stability calculations
+      if (test.isConformity) {
+        continue;
+      }
+
       totalTests++;
       const cvValue = test.cv || 0;
 
@@ -523,6 +976,7 @@ function generateLatexDocument(tables: TableData[]): string {
 \\geometry{margin=0.4in, top=0.4in, bottom=0.4in}
 \\usepackage{booktabs}
 \\usepackage[table]{xcolor}
+\\usepackage{colortbl}
 \\usepackage{array}
 \\usepackage{longtable}
 \\usepackage{fancyhdr}
@@ -543,6 +997,7 @@ function generateLatexDocument(tables: TableData[]): string {
 \\setlength{\\arraycolsep}{2pt}
 \\renewcommand{\\arraystretch}{1.1}
 \\setlength{\\LTpost}{0pt}
+\\setlength{\\arrayrulewidth}{0.5pt}
 
 \\begin{document}
 
@@ -553,35 +1008,12 @@ function generateLatexDocument(tables: TableData[]): string {
 
 \\section*{Executive Summary}
 
-This report aggregates usability test results across multiple test runs. Accessibility tests (A11Y-01 through A11Y-06) measure WCAG 2.1 AA conformity using the specification-level status (ok: true/false) from the test report. All other performance metrics are expressed in \\textbf{seconds (s)}.
+This report aggregates usability test results across multiple test runs. All metrics are expressed in \\textbf{seconds (s)}.
 
-\\subsection*{Accessibility Conformity Tests (A11Y-01 to A11Y-06)}
+\\subsection*{Note}
 
-These tests measure WCAG 2.1 AA compliance and report binary pass/fail/skip outcomes based on the \`ok\` field in report.json:
-
-\\begin{table}[ht]
-\\centering
-\\begin{tabular}{|l|l|l|}
-\\hline
-\\rowcolor{white} \\textbf{Spec ok Value} & \\textbf{Result} & \\textbf{Meaning} \\\\
-\\hline
-\\rowcolor{white} \\cellcolor{lightgray} true & ✅ PASS & Test spec passed \\\\
-\\hline
-\\rowcolor{red!15} false & ❌ FAIL & Test spec failed \\\\
-\\hline
-\\rowcolor{lightblue} skipped & ⊘ N/A & Test was skipped \\\\
-\\hline
-\\end{tabular}
-\\end{table}
-
-\\subsection*{Pass Rate Calculation}
-
-For accessibility conformity tests:
-\\begin{itemize}
-  \\item \\textbf{Pass Rate} = (Passed Tests / (Passed + Failed)) $\\times$ 100\\%
-  \\item \\textbf{Skip Rate} = (Skipped Tests / Total Tests) $\\times$ 100\\%
-  \\item Skipped tests are tracked separately and excluded from pass rate calculation
-\\end{itemize}
+Conformity tests (Pass/Fail tests) are excluded from stability calculations as they measure binary pass/fail outcomes rather than performance variability.
+Stability metrics (CV) apply only to performance tests.
 
 \\subsection*{Color Legend for Performance Test Stability}
 
@@ -589,7 +1021,7 @@ For accessibility conformity tests:
 \\centering
 \\begin{tabular}{|l|l|l|}
 \\hline
-\\rowcolor{white} \\textbf{Row Color} & \\textbf{CV Range} & \\textbf{Meaning} \\\\
+\\rowcolor{white} \\textbf{Row Color} & \\textbf{Condition} & \\textbf{Meaning} \\\\
 \\hline
 \\rowcolor{white} \\cellcolor{lightgray} None (white) & CV $\\leq$ 10\\% & \\textbf{Stable} --- Highly reliable \\\\
 \\hline
@@ -620,19 +1052,19 @@ For accessibility conformity tests:
 \\appendix
 \\section{Measurement Methodology}
 
-\\subsection{Accessibility Conformity Tests (A11Y-01 through A11Y-06)}
+\\subsection{Conformity Tests}
 
-Accessibility tests measure WCAG 2.1 AA compliance and use the specification-level \`ok\` field from Playwright's report.json:
+Conformity tests measure binary pass/fail outcomes:
 
 \\begin{itemize}
-  \\item \\textbf{ok: true} = Test specification passed (conformity requirement met)
-  \\item \\textbf{ok: false} = Test specification failed (conformity requirement NOT met)
+  \\item \\textbf{Pass} = Test specification passed (conformity requirement met)
+  \\item \\textbf{Fail} = Test specification failed (conformity requirement NOT met)
   \\item \\textbf{Skipped} = Test was skipped (not executed due to data unavailability or test conditions)
 \\end{itemize}
 
 Pass rates are calculated only from executed tests (pass + fail), with skipped tests tracked separately.
 
-\\subsection{Performance Tests (All Other Tests)}
+\\subsection{Performance Tests}
 
 Performance metrics measure task completion times and efficiency. Stability is assessed using Coefficient of Variation (CV):
 
@@ -646,59 +1078,62 @@ Performance metrics measure task completion times and efficiency. Stability is a
   \\item \\textbf{Unstable} (CV $>$ 20\\%): High variability; recommend additional test runs
 \\end{itemize}
 
+\\subsection{Stability Assessment}
+
+Stability assessment is performed only on performance tests (not conformity tests). The overall risk level is determined by:
+
+\\begin{itemize}
+  \\item \\textbf{Low Risk}: $\\geq$95\\% stable with 0 unstable tests, OR $\\geq$85\\% stable with $\\leq$3\\% unstable
+  \\item \\textbf{Medium Risk}: 75-84\\% stable, OR 70-74\\% stable with moderate variability
+  \\item \\textbf{High Risk}: <70\\% stable with high variability
+\\end{itemize}
+
+Conformity tests are excluded from stability calculations as they measure binary pass/fail outcomes rather than performance variability.
+
 \\section{Test Categories}
 
 \\subsection{Accessibility (A11Y)}
 
-WCAG 2.1 AA Level compliance testing:
-
-\\begin{itemize}
-  \\item A11Y-01: No critical or serious violations (initial load)
-  \\item A11Y-02: No violations after interaction
-  \\item A11Y-03: Color contrast ratios meet WCAG AA standards
-  \\item A11Y-04: ARIA labels on interactive elements
-  \\item A11Y-05: Logical tab order for keyboard navigation
-  \\item A11Y-06: Focus indicators visible on all interactive elements
-  \\item A11Y-07: Keyboard-only workflow performance
-\\end{itemize}
+WCAG 2.1 AA Level compliance testing - 7 tests covering initial load, interaction, contrast, ARIA, keyboard navigation, focus, and keyboard-only workflows.
 
 \\subsection{Effectiveness (EFF)}
 
-Task success and data access metrics.
+Task success metrics - 7 tests covering memory dump loading, suspicious process identification, drill-down navigation, details panel completeness, tooltips, error handling, and state persistence.
 
 \\subsection{Efficiency (EFCY)}
 
-Performance metrics for common workflows.
+Performance metrics for common workflows - 7 tests covering time to first interaction, complete workflow time, click count, navigation path efficiency, panel display latency, filter application speed, and tooltip latency.
 
 \\subsection{Error Recovery (ERROR)}
 
-Robustness and error handling capabilities.
+Robustness and error handling - 5 tests covering wrong selection recovery, error message clarity, crash-free execution, invalid state recovery, and graceful degradation.
 
 \\subsection{Learnability (LEARN)}
 
-First-time user success and feature discoverability.
+First-time user success and feature discoverability - 7 tests covering task completion, dropdown discovery, tooltip helpfulness, visual feedback, learning curve, range selector, and filter discovery.
 
 \\subsection{Satisfaction (SAT)}
 
-User experience quality and satisfaction metrics.
+User experience quality - 6 tests covering frustration-free completion, confidence, perceived ease, error-free execution, UI consistency, and aesthetic appeal.
 
 \\subsection{Domain Workflows (WRKFLW, SHMEM, DF)}
 
-Domain-specific forensics analysis workflows.
+Domain-specific forensics analysis workflows - 14 tests covering suspicious region analysis, memory exploration, multi-region analysis, hidden processes, shared memory filtering, and forensic detection.
 
 \\subsection{User Profiles (ANALYST, STUDENT)}
 
-User-profile-specific task performance.
+User-profile-specific task performance - 8 tests covering analyst suspicious region speed, multi-process analysis, advanced filtering, shared memory analysis, and student exploratory, learning, trial-and-error, and discovery workflows.
 
 \\subsection{Widget Management (WIDGET)}
 
-Interactive component functionality and responsiveness.
+Interactive component functionality - 5 tests covering collapse/expand, drag/reposition, resize, post-manipulation functionality, and visibility.
 
 \\end{document}
 `;
 
   return latex;
 }
+
 function generateTableSection(table: TableData, runIndex: number): string {
   let latex = `\\section{Run ${runIndex}: ${table.runCount} Test Run(s)}
 
@@ -707,10 +1142,10 @@ function generateTableSection(table: TableData, runIndex: number): string {
   for (const category of table.categories) {
     latex += `\\subsection{${sanitizeLatexText(category.category)}}
 
-\\begin{longtable}{|p{1.2cm}|p{3.5cm}|p{2.5cm}|p{1.5cm}|p{1.3cm}|p{1.3cm}|}
+\\begin{longtable}{|p{2.3cm}|p{5.0cm}|p{2.5cm}|p{1.6cm}|p{1.0cm}|p{1.3cm}|}
 \\hline
 \\rowcolor{white}
-\\textbf{Test ID} & \\textbf{Metric} & \\textbf{Benchmark} & \\textbf{Measure} & \\textbf{Value} & \\textbf{Stability} \\\\
+\\textbf{Test Key} & \\textbf{Metric} & \\textbf{Benchmark} & \\textbf{Measure} & \\textbf{Value} & \\textbf{Stability} \\\\
 \\hline
 \\endhead
 
@@ -723,21 +1158,9 @@ function generateTableSection(table: TableData, runIndex: number): string {
       let stabilityLabel = '';
 
       if (test.isConformity) {
-        // Accessibility conformity test
-        const passRateStr = test.passRate?.toFixed(1) || '0.0';
-        const skipRateStr = test.skipRate?.toFixed(1) || '0.0';
-
-        // Determine row color based on pass rate
-        if (test.passRate === 100) {
-          rowColor = 'white';
-          stabilityLabel = '✅ 100\\%';
-        } else if (test.passRate && test.passRate >= 50) {
-          rowColor = 'orange!15';
-          stabilityLabel = '⚠️  Mixed';
-        } else {
-          rowColor = 'red!15';
-          stabilityLabel = '❌ 0\\%';
-        }
+        // Accessibility conformity test - no color
+        rowColor = 'white';
+        stabilityLabel = 'N/A';
 
         let skipStr = '';
         if (test.skipCount && test.skipCount > 0) {
@@ -766,7 +1189,7 @@ function generateTableSection(table: TableData, runIndex: number): string {
 
       latex += `\\rowcolor{${rowColor}}
 ${sanitizeLatexText(test.testKey)} & ${sanitizeLatexText(test.metric)} & ${sanitizeLatexText(test.benchmark)} & ${measureLabel} & ${measureValue} & ${stabilityLabel} \\\\
-\\hline
+\\cline{1-1}\\cline{2-2}\\cline{3-6}
 `;
     }
 
@@ -903,8 +1326,6 @@ async function aggregateReports(): Promise<void> {
   const reportsDir = 'test-reports-multiple';
 
   try {
-    buildTestTitleMap();
-
     const allRuns = (await fs.readdir(reportsDir))
       .filter(run => run.startsWith('run-'))
       .sort((a, b) => {
@@ -926,6 +1347,8 @@ async function aggregateReports(): Promise<void> {
     console.log(`✅ Generating ${runCounts.length} aggregate report(s)\n`);
 
     const tables: TableData[] = [];
+    const matchedTests = new Set<string>();
+    const unmatchedTitles: string[] = [];
 
     for (const runCount of runCounts) {
       if (runCount > allRuns.length) {
@@ -949,7 +1372,21 @@ async function aggregateReports(): Promise<void> {
         continue;
       }
 
-      console.log(`✅ Processed ${runCount} reports (${allResults.length} result sets)`);
+      console.log(`✅ Processed ${runCount} reports (${allResults.length} result sets)\n`);
+
+      // Track matched vs unmatched tests
+      for (const runResults of allResults) {
+        for (const result of runResults) {
+          const testKey = extractTestKey(result.title);
+          if (testKey) {
+            matchedTests.add(testKey);
+          } else {
+            if (!unmatchedTitles.includes(result.title)) {
+              unmatchedTitles.push(result.title);
+            }
+          }
+        }
+      }
 
       // Aggregate by category
       const categories: CategoryMetrics[] = [];
@@ -987,9 +1424,8 @@ async function aggregateReports(): Promise<void> {
           if (durations.length > 0) {
             const { mean, stdDev, cv } = calculateStats(durations);
 
-            // For A11Y tests, always treat as conformity tests
-            const isA11yTest = testKey.startsWith('A11Y-');
-            const isConformity = isA11yTest || (testInfo as any).type === 'conformity';
+            // Determine if conformity test
+            const isConformity = (testInfo as any).type === 'conformity';
 
             const aggregatedTest: AggregatedTest = {
               testKey,
@@ -999,7 +1435,8 @@ async function aggregateReports(): Promise<void> {
               average: mean,
               stdDev,
               cv,
-              isConformity
+              isConformity,
+              type: (testInfo as any).type
             };
 
             // Add pass/skip/fail stats for conformity tests
@@ -1011,7 +1448,6 @@ async function aggregateReports(): Promise<void> {
               aggregatedTest.passRate = passRate;
               aggregatedTest.skipRate = skipRate;
 
-              // Debug logging - show pass/fail/skip breakdown
               let statusStr = `${passCount} pass, ${failCount} fail`;
               if (skipCount > 0) {
                 statusStr += `, ${skipCount} skip`;
@@ -1024,6 +1460,10 @@ async function aggregateReports(): Promise<void> {
               } else {
                 console.log(`   [${testKey}] ${statusStr} = ${passRateStr}% pass rate`);
               }
+            } else if (!isConformity && durations.length > 0) {
+              const avg = (mean / 1000).toFixed(2);
+              const cvStr = cv.toFixed(1);
+              console.log(`   [${testKey}] Avg ${avg}s, CV ${cvStr}%`);
             }
 
             categoryMetrics.push(aggregatedTest);
@@ -1054,6 +1494,17 @@ async function aggregateReports(): Promise<void> {
     if (tables.length === 0) {
       console.error('❌ Could not generate any tables');
       return;
+    }
+
+    // Print test matching summary
+    console.log('\n📊 TEST MATCHING SUMMARY:');
+    console.log(`✅ Matched: ${matchedTests.size} unique tests`);
+    if (unmatchedTitles.length > 0) {
+      console.log(`\n⚠️  Unmatched Tests (${unmatchedTitles.length}):`);
+      unmatchedTitles.slice(0, 10).forEach(title => console.log(`   - ${title}`));
+      if (unmatchedTitles.length > 10) {
+        console.log(`   ... and ${unmatchedTitles.length - 10} more`);
+      }
     }
 
     // Generate LaTeX document

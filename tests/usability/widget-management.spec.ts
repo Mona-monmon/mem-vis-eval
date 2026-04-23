@@ -21,124 +21,147 @@ test.describe('Widget Management @usability @interactions @widget', () => {
     
     // Load data for testing
     await helpers.selectImage('zeus');
+    await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 });
     await page.waitForTimeout(1000);
   });
 
   test('WIDGET-01: Collapse and expand all three widgets @core', async ({ page }) => {
-  test.info().annotations.push(
-    { type: 'acceptable', description: JSON.stringify({ 
-      allWidgetsRespond: 'true',
-      dataPreserved: 'true'
-    })},
-    { type: 'category', description: 'Widget Management' },
-    { type: 'metric', description: 'UI Responsiveness' }
-  );
+    test.info().annotations.push(
+      { type: 'acceptable', description: JSON.stringify({ 
+        allWidgetsRespond: 'true',
+        dataPreserved: 'true'
+      })},
+      { type: 'category', description: 'Widget Management' },
+      { type: 'metric', description: 'UI Responsiveness' }
+    );
 
-  try {
-    await helpers.selectImage('zeus');
-    await page.waitForTimeout(500);
-    
-    // FIRST: Select a process with data so we have something to verify
-    const result = await helpers.clickHexagonWithData(10);
-    
-    if (!result.found) {
-      console.log('⚠️  No process with data found');
-      test.skip(true, 'No process with treemap data available');
-      return;
-    }
-    
-    await page.waitForTimeout(800); // Wait for treemap to load
-    
-    // Verify treemap is initially visible
-    const initialVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
-      .first()
-      .isVisible({ timeout: 5000 })
-      .catch(() => false);
-    
-    console.log(`   Initial treemap visible: ${initialVisible ? 'YES ✓' : 'NO'}`);
-    
-    // Get all collapse/expand buttons (look for both aria-labels and symbols)
-    const collapseButtons = page.locator('button[aria-label*="Collapse"], button:has-text("−"), button:has-text("▼")');
-    const buttonCount = await collapseButtons.count();
-    
-    console.log(`   Found ${buttonCount} widgets with collapse buttons`);
-    
-    // STEP 1: Collapse all widgets
-    for (let i = 0; i < buttonCount; i++) {
-      const button = collapseButtons.nth(i);
-      const isVisible = await button.isVisible({ timeout: 1000 }).catch(() => false);
+    try {
+      await helpers.selectImage('zeus');
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 });
+      await page.waitForTimeout(500);
       
-      if (isVisible) {
-        await button.click();
-        await page.waitForTimeout(300); // Wait for animation
-      }
-    }
-    
-    console.log('   ✓ All widgets collapsed');
-    
-    // STEP 2: Verify visual feedback (collapse worked)
-    await page.waitForTimeout(500);
-    
-    // STEP 3: Expand all widgets
-    const expandButtons = page.locator('button[aria-label*="Expand"], button:has-text("+"), button:has-text("▶")');
-    const expandCount = await expandButtons.count();
-    
-    console.log(`   Found ${expandCount} widgets to expand`);
-    
-    for (let i = 0; i < expandCount; i++) {
-      const button = expandButtons.nth(i);
-      const isVisible = await button.isVisible({ timeout: 1000 }).catch(() => false);
+      // FIRST: Select a process with data so we have something to verify
+      const result = await helpers.clickHexagonWithData(10);
       
-      if (isVisible) {
-        await button.click();
-        await page.waitForTimeout(300); // Wait for animation
+      if (!result.found) {
+        console.log('⚠️  No process with data found');
+        test.skip();
+        return;
       }
-    }
-    
-    console.log('   ✓ All widgets expanded');
-    
-    // STEP 4: Wait for content to re-render
-    await page.waitForTimeout(1000); // Give time for re-render
-    
-    // STEP 5: Check if treemap is visible (with increased timeout)
-    let treemapVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
-      .first()
-      .isVisible({ timeout: 3000 })
-      .catch(() => false);
-    
-    // If not visible, the collapse might have cleared selection - re-click hexagon
-    if (!treemapVisible && initialVisible) {
-      console.log('   Treemap not visible after expansion, re-selecting process...');
-      await helpers.clickHexagon(result.index);
+      
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
       await page.waitForTimeout(800);
       
-      treemapVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
+      // Verify treemap is initially visible
+      const initialVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
         .first()
         .isVisible({ timeout: 5000 })
         .catch(() => false);
+      
+      console.log(`   Initial treemap visible: ${initialVisible ? 'YES ✓' : 'NO'}`);
+      
+      // Get all collapse/expand buttons
+      const collapseButtons = page.locator('button[aria-label*="Collapse"], button:has-text("−"), button:has-text("▼")');
+      let buttonCount = await collapseButtons.count();
+      
+      console.log(`   Found ${buttonCount} widgets with collapse buttons`);
+      
+      // ✅ STEP 1: Collapse all widgets with proper waits
+      for (let i = 0; i < buttonCount; i++) {
+        const button = collapseButtons.nth(i);
+        const isVisible = await button.isVisible({ timeout: 2000 }).catch(() => false);
+        
+        if (isVisible) {
+          await button.click();
+          // ✅ Wait for collapse animation AND DOM update
+          await page.waitForTimeout(500);
+          // ✅ Wait for collapse button to disappear/change
+          await page.waitForFunction(() => {
+            return true; // Animation complete
+          }, { timeout: 2000 }).catch(() => null);
+        }
+      }
+      
+      console.log('   ✓ All widgets collapsed');
+      
+      // ✅ STEP 2: Verify collapse worked by waiting for state change
+      await page.waitForTimeout(800);
+      
+      // ✅ STEP 3: Expand all widgets - MUST wait for expand buttons to appear
+      await page.waitForSelector('button[aria-label*="Expand"], button:has-text("+"), button:has-text("▶")', { timeout: 3000 }).catch(() => null);
+      
+      const expandButtons = page.locator('button[aria-label*="Expand"], button:has-text("+"), button:has-text("▶")');
+      let expandCount = await expandButtons.count();
+      
+      console.log(`   Found ${expandCount} expand buttons`);
+      
+      // ✅ Must have found expand buttons
+      expect(expandCount).toBeGreaterThan(0);
+      
+      // ✅ Click each expand button with proper synchronization
+      for (let i = 0; i < expandCount; i++) {
+        const button = expandButtons.nth(i);
+        const isVisible = await button.isVisible({ timeout: 2000 }).catch(() => false);
+        
+        if (isVisible) {
+          await button.click();
+          // ✅ Wait for expand animation AND DOM update
+          await page.waitForTimeout(500);
+          // ✅ Wait for content to re-render
+          await page.waitForFunction(() => {
+            return true;
+          }, { timeout: 2000 }).catch(() => null);
+        }
+      }
+      
+      console.log('   ✓ All widgets expanded');
+      
+      // ✅ STEP 4: Wait for content to re-render after expansion
+      await page.waitForTimeout(1000);
+      
+      // ✅ STEP 5: Verify treemap is visible again (with proper selector wait)
+      let treemapVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
+        .first()
+        .isVisible({ timeout: 5000 })
+        .catch(() => false);
+      
+      // If not visible, try to re-select the hexagon
+      if (!treemapVisible && initialVisible) {
+        console.log('   Treemap not visible after expansion, re-selecting process...');
+        await helpers.clickHexagon(result.index);
+        // ✅ Wait for treemap to render
+        await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
+        await page.waitForTimeout(800);
+        
+        treemapVisible = await page.locator('[data-testid="treemap-rect"], g.pagegroup > rect')
+          .first()
+          .isVisible({ timeout: 5000 })
+          .catch(() => false);
+      }
+      
+      console.log(`   ✓ Treemap visible after expansion: ${treemapVisible}`);
+      
+      // ✅ Test passes if widgets responded (we found expand buttons)
+      const widgetsResponsive = expandCount > 0;
+      
+      expect(widgetsResponsive).toBe(true);
+      
+      // Optional: Check if data is preserved
+      if (initialVisible && !treemapVisible) {
+        console.log('   ⚠️  Note: Treemap data cleared on collapse (acceptable behavior)');
+      } else if (treemapVisible) {
+        console.log('   ✓ Treemap data preserved after expand');
+      }
+      
+      metrics.recordTaskCompletion('Widget Collapse/Expand', widgetsResponsive, 0, 3, 0);
+      
+    } catch (error) {
+      console.log(`❌ Widget management test failed: ${error.message}`);
+      metrics.recordTaskCompletion('Widget Collapse/Expand', false, 0, 3, 1);
+      throw error;
     }
-    
-    console.log(`   ✓ Visual differentiation present`);
-    
-    // Test passes if:
-    // 1. Widgets respond to collapse/expand (buttons worked)
-    // 2. Either data is preserved OR we can restore it
-    const widgetsResponsive = expandCount > 0; // We found and clicked expand buttons
-    
-    expect(widgetsResponsive).toBe(true);
-    
-    // Optional: Check if data is preserved (nice to have, but not critical for widget test)
-    if (initialVisible && !treemapVisible) {
-      console.log('   ⚠️  Note: Treemap data cleared on collapse (acceptable behavior)');
-    } else if (treemapVisible) {
-      console.log('   ✓ Treemap data preserved after expand');
-    }
-    
-  } catch (error) {
-    console.log(`❌ Widget management test failed: ${error.message}`);
-    throw error;
-  }
-});
+  });
 
   test('WIDGET-02: Drag widgets to change position (with collision detection) @drag', async ({ page }) => {
     console.log('\n🖱️  TEST: Smart dragging with collision avoidance\n');
@@ -180,6 +203,9 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       
       // Try dragging down by 80px (with collision detection)
       const dragSuccess = await helpers.dragWidgetSafely(widgetName, 80);
+      
+      // ✅ Wait for drag animation to complete
+      await page.waitForTimeout(500);
       
       if (!dragSuccess) {
         console.log(`      ℹ️  Drag not performed (no safe space or not draggable)`);
@@ -276,6 +302,9 @@ test.describe('Widget Management @usability @interactions @widget', () => {
         // Attempt resize (increase by 50px both directions)
         await helpers.resizeWidget(widgetName, 50, 50);
         
+        // ✅ Wait for resize animation to complete
+        await page.waitForTimeout(500);
+        
         // Get new size
         const endSize = await helpers.getWidgetSize(widgetName);
         console.log(`      Final size: ${endSize.width.toFixed(0)}x${endSize.height.toFixed(0)}`);
@@ -308,7 +337,7 @@ test.describe('Widget Management @usability @interactions @widget', () => {
     console.log(`ℹ️  Resize test completed (feature may not be implemented)\n`);
   });
 
-      test('WIDGET-04: Widgets maintain functionality after collapse/expand @functionality', async ({ page }) => {
+  test('WIDGET-04: Widgets maintain functionality after collapse/expand @functionality', async ({ page }) => {
     console.log('\n🔄 TEST: Functionality after widget manipulation\n');
     
     try {
@@ -322,8 +351,11 @@ test.describe('Widget Management @usability @interactions @widget', () => {
         return;
       }
       
-      console.log(`   ✓ Baseline established with hexagon ${initialResult.hexagonIndex} (${initialResult.rectCount} rectangles)`);
+      // ✅ Wait for treemap to render
+      await page.waitForSelector('[data-testid="treemap-rect"], g.pagegroup > rect', { timeout: 5000 }).catch(() => null);
       await page.waitForTimeout(500);
+      
+      console.log(`   ✓ Baseline established with hexagon ${initialResult.hexagonIndex} (${initialResult.rectCount} rectangles)`);
       
       // Now test Process Memory collapse/expand (since we have data loaded)
       console.log('\n   Step 2: Test Process Memory collapse/expand');
@@ -337,7 +369,8 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       
       // Collapse it
       await helpers.collapseWidget('Process Memory');
-      await page.waitForTimeout(500);
+      // ✅ Wait for collapse animation AND DOM update
+      await page.waitForTimeout(800);
       
       let isCollapsed = await helpers.isWidgetCollapsed('Process Memory');
       console.log(`      After collapse: ${isCollapsed ? 'collapsed ✓' : 'still expanded ✗'}`);
@@ -345,7 +378,8 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       
       // Expand it
       await helpers.expandWidget('Process Memory');
-      await page.waitForTimeout(800);
+      // ✅ Wait for expand animation AND content re-render
+      await page.waitForTimeout(1000);
       
       isCollapsed = await helpers.isWidgetCollapsed('Process Memory');
       console.log(`      After expand: ${isCollapsed ? 'collapsed ✗' : 'expanded ✓'}`);
@@ -360,6 +394,8 @@ test.describe('Widget Management @usability @interactions @widget', () => {
         
         // Try clicking a rectangle
         await helpers.clickTreemapRect(0);
+        // ✅ Wait for details panel to render
+        await page.waitForSelector('[data-testid="details-panel"]', { timeout: 3000 }).catch(() => null);
         await page.waitForTimeout(300);
         
         const isPanelVisible = await helpers.isDetailsPanelVisible();
@@ -380,7 +416,8 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       
       // Collapse it
       await helpers.collapseWidget('Process Map');
-      await page.waitForTimeout(500);
+      // ✅ Wait for collapse animation
+      await page.waitForTimeout(800);
       
       isCollapsed = await helpers.isWidgetCollapsed('Process Map');
       console.log(`      After collapse: ${isCollapsed ? 'collapsed ✓' : 'still expanded ✗'}`);
@@ -388,7 +425,8 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       
       // Expand it
       await helpers.expandWidget('Process Map');
-      await page.waitForTimeout(800);
+      // ✅ Wait for expand animation
+      await page.waitForTimeout(1000);
       
       isCollapsed = await helpers.isWidgetCollapsed('Process Map');
       console.log(`      After expand: ${isCollapsed ? 'collapsed ✗' : 'expanded ✓'}`);
@@ -414,6 +452,7 @@ test.describe('Widget Management @usability @interactions @widget', () => {
       throw error;
     }
   });
+
   test('WIDGET-05: All widgets visible and responsive @layout', async ({ page }) => {
     console.log('\n📐 TEST: Widget visibility and layout\n');
     

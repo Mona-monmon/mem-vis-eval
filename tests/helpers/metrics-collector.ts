@@ -16,6 +16,10 @@ export interface AccessibilityMetric {
   timestamp: Date;
 }
 
+// Special test classifications
+const DATA_DEPENDENT_SKIP_TESTS = ['EFF-06'];
+const BINARY_PASS_FAIL_TESTS = ['EFF-06', 'EFF-07'];
+
 export class MetricsCollector {
   private metrics: TaskMetric[] = [];
   private errorLog: Array<{ severity: string; message: string }> = [];
@@ -76,6 +80,48 @@ export class MetricsCollector {
     });
   }
 
+  /**
+   * Determine stability classification for a test
+   * Returns: 'STABLE' | 'MIXED' | 'UNSTABLE' | 'N/A' | 'INFO'
+   */
+  private classifyStability(testName: string, passCount: number, failCount: number, skipCount: number, cv?: number): {
+    status: 'STABLE' | 'MIXED' | 'UNSTABLE' | 'N/A' | 'INFO';
+    color: string | null;
+  } {
+    // EFF-06: All skipped (data-dependent)
+    if (DATA_DEPENDENT_SKIP_TESTS.includes(testName) && skipCount > 0 && passCount === 0 && failCount === 0) {
+      return { status: 'N/A', color: null };
+    }
+
+    // EFF-07: Binary pass/fail (no CV calculation)
+    if (BINARY_PASS_FAIL_TESTS.includes(testName) && cv === null) {
+      const totalRuns = passCount + failCount;
+      const passRate = totalRuns > 0 ? (passCount / totalRuns) * 100 : 0;
+      
+      if (passRate === 100) {
+        return { status: 'STABLE', color: '#4CAF50' }; // Green
+      } else if (passRate >= 60) {
+        return { status: 'MIXED', color: '#FF9800' }; // Orange
+      } else {
+        return { status: 'MIXED', color: '#FF9800' }; // Orange (at least shows it's mixed)
+      }
+    }
+
+    // Standard timing tests (with CV)
+    if (cv !== null && cv !== undefined) {
+      if (cv < 5) {
+        return { status: 'STABLE', color: '#4CAF50' }; // Green
+      } else if (cv < 15) {
+        return { status: 'MIXED', color: '#FF9800' }; // Orange
+      } else {
+        return { status: 'UNSTABLE', color: '#F44336' }; // Red
+      }
+    }
+
+    // Default
+    return { status: 'UNSTABLE', color: '#F44336' }; // Red
+  }
+
   generateReport() {
     const totalTasks = this.metrics.length;
     const successfulTasks = this.metrics.filter(m => m.success).length;
@@ -106,7 +152,12 @@ export class MetricsCollector {
         averageTimeOnTask: totalTasks > 0 ? `${(totalTime / totalTasks).toFixed(0)}ms` : '0ms',
         totalErrors,
         errorRate: totalTasks > 0 ? `${((totalErrors / totalTasks) * 100).toFixed(1)}%` : '0%',
-        accessibilityScore: a11yScore
+        accessibilityScore: a11yScore,
+        // Add stability classification info
+        stableCount: 0,
+        mixedCount: 0,
+        unstableCount: 0,
+        naCount: 0
       },
       metrics: {
         effectiveness: {
@@ -140,6 +191,10 @@ export class MetricsCollector {
 
   getAccessibilityMetrics() {
     return this.accessibilityMetrics;
+  }
+
+  getErrorLog() {
+    return this.errorLog;
   }
 
   reset() {

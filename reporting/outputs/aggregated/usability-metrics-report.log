@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.8.30)  16 APR 2026 17:14
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2025.8.30)  23 APR 2026 07:49
  restricted system commands enabled.
 **usability-metrics-report.tex
 (./usability-metrics-report.tex
@@ -399,32 +399,32 @@ Inserting `l3color' in `luaotfload.parse_color'.
 (./usability-metrics-report.aux)
 \openout1 = usability-metrics-report.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-7.
+9.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -474,1230 +474,1820 @@ LaTeX Font Info:    ... okay on input line 27.
 \makeMPintoPDFobject=\count302
 \everyMPtoPDFconversion=\toks29
 )
-Package hyperref Info: Link coloring OFF on input line 27.
+Package hyperref Info: Link coloring OFF on input line 29.
  (./usability-metrics-report.out) (./usability-metrics-report.out)
 \@outlinefile=\write3
 
 \openout3 = usability-metrics-report.out
-LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ⊘ (U+2298) in font [lmroman10-regular]:+tlig;!
-] (./usability-metrics-report.toc [2
-
-])
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./usability-metrics-repor
+t.toc)
 \tf@toc=\write4
 
 \openout4 = usability-metrics-report.toc
- [3]
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]|\TU/lmr/bx/n/10 Test
- []
+ [2
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--95
+]
+Underfull \hbox (badness 10000) in paragraph at lines 73--74
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
+[]|\TU/lmr/m/n/10 No fail-ures
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-[]|\TU/lmr/m/n/10 0 crit-i-cal
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
+\TU/lmr/m/n/10 for ap-pli-ca-ble
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-\TU/lmr/m/n/10 (2 se-ri-ous:
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
+\TU/lmr/m/n/10 WCAG 2.1
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-\TU/lmr/m/n/10 color-contrast,
+Underfull \hbox (badness 10000) in paragraph at lines 78--78
+\TU/lmr/m/n/10 A/AA Suc-cess
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-\TU/lmr/m/n/10 scrollable-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 78--78
+[]|\TU/lmr/m/n/10 0P/22F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+[]|\TU/lmr/m/n/10 No fail-ures
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+\TU/lmr/m/n/10 for ap-pli-ca-ble
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 105--105
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+\TU/lmr/m/n/10 WCAG 2.1
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 108--108
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+\TU/lmr/m/n/10 A/AA Suc-cess
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
-[]|\TU/lmr/m/n/10 A11Y-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 81--81
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 114--114
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 84--84
+[]|\TU/lmr/m/n/10 Color con-trast ra-tios meet
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 84--84
+[]|\TU/lmr/m/n/10 4.5:1 (nor-mal
  []
 
 
-Underfull \hbox (badness 7468) in paragraph at lines 117--117
-[]|\TU/lmr/m/n/10 Keyboard-only work-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 84--84
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 126--126
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 10000) in paragraph at lines 87--87
+\TU/lmr/m/n/10 con-for-mance
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 126--126
-[]|\TU/lmr/bx/n/10 Mea-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 87--87
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 126--127
+Underfull \hbox (badness 3503) in paragraph at lines 90--90
+\TU/lmr/m/n/10 serves mean-ing
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 90--90
+\TU/lmr/m/n/10 and op-er-abil-ity
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 90--90
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 93--93
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Underfull \hbox (badness 3690) in paragraph at lines 96--96
+[]|\TU/lmr/m/n/10 Keyboard-only work-flow com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/lmr/m/n/10 All func-tion-al-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+\TU/lmr/m/n/10 key-board (SC
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--106
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 131--131
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
+Underfull \hbox (badness 10000) in paragraph at lines 110--110
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
+Underfull \hbox (badness 10000) in paragraph at lines 110--110
+\TU/lmr/m/n/10 rate (com-ple-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 137--137
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
+Underfull \hbox (badness 10000) in paragraph at lines 110--110
+\TU/lmr/m/n/10 tion of core
  []
 
 
-Underfull \hbox (badness 7851) in paragraph at lines 140--140
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Underfull \hbox (badness 1087) in paragraph at lines 146--146
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/lmr/m/n/10 rate (com-ple-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 146--146
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--119
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--119
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--119
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 122--122
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 122--122
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 122--122
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--125
+\TU/lmr/m/n/10 in-valid state):
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--125
+\TU/lmr/m/n/10 un-der-stand-able,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--125
+\TU/lmr/m/n/10 and does not
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--125
+[]|\TU/lmr/m/n/10 3P/0F
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--125
+\TU/lmr/m/n/10 (19
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 128--128
 []|\TU/lmr/m/n/10 0P/0F
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 149--149
-[]|\TU/lmr/m/n/10 State Per-sis-tence
+Underfull \hbox (badness 10000) in paragraph at lines 128--128
+\TU/lmr/m/n/10 (22
  []
 
+[3
 
-Underfull \hbox (badness 10000) in paragraph at lines 149--149
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--158
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--158
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--159
+]
+Underfull \hbox (badness 10000) in paragraph at lines 137--138
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 163--163
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 3612) in paragraph at lines 142--142
+[]|\TU/lmr/m/n/10 ≤󰀀 0.1s (100ms,
  []
 
 
-Underfull \hbox (badness 2680) in paragraph at lines 163--163
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/lmr/m/n/10 feels in-stan-ta-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 166--166
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2707) in paragraph at lines 148--148
+\TU/lmr/m/n/10 rel-a-tive to de-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 169--169
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 172--172
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 175--175
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2707) in paragraph at lines 151--151
+\TU/lmr/m/n/10 rel-a-tive to de-
  []
 
 [4
-
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 184--184
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 184--184
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 184--185
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 189--189
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 192--192
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 195--195
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 198--198
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 201--201
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 201--201
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 204--204
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 207--207
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 210--210
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 219--219
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 219--219
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 219--220
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 224--224
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 7963) in paragraph at lines 224--224
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 227--227
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 230--230
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 233--233
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 233--233
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 236--236
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 4819) in paragraph at lines 236--236
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
- []
-
-[5] [6
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 272--272
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 272--272
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 272--273
+Underfull \hbox (badness 10000) in paragraph at lines 169--170
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 3579) in paragraph at lines 174--174
+\TU/lmr/m/n/10 1s to pre-serve
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-[]|\TU/lmr/m/n/10 0 crit-i-cal
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+\TU/lmr/m/n/10 un-der-stand-able,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-\TU/lmr/m/n/10 (2 se-ri-ous:
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+\TU/lmr/m/n/10 and does not
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-\TU/lmr/m/n/10 color-contrast,
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 177--177
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-\TU/lmr/m/n/10 scrollable-
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\TU/lmr/m/n/10 No crashes;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--280
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 6396) in paragraph at lines 180--180
+\TU/lmr/m/n/10 no bro-ken UI
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 283--283
-[]|\TU/lmr/m/n/10 A11Y-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 180--180
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 283--283
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
+[]|\TU/lmr/m/n/10 No crashes;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 286--286
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 6396) in paragraph at lines 183--183
+\TU/lmr/m/n/10 no bro-ken UI
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 289--289
-[]|\TU/lmr/m/n/10 A11Y-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 183--183
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 292--292
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+[]|\TU/lmr/m/n/10 App re-mains
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 295--295
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\TU/lmr/m/n/10 sta-ble; pre-vi-
  []
 
 
-Underfull \hbox (badness 7468) in paragraph at lines 295--295
-[]|\TU/lmr/m/n/10 Keyboard-only work-
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\TU/lmr/m/n/10 ously loaded
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--304
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\TU/lmr/m/n/10 in-for-ma-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--304
-[]|\TU/lmr/bx/n/10 Mea-
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\TU/lmr/m/n/10 stays ac-ces-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--305
-[]|\TU/lmr/bx/n/10 Sta-bil-
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\TU/lmr/m/n/10 si-ble where
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 309--309
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 186--186
+[]|\TU/lmr/m/n/10 22P/0F| 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 312--312
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 315--315
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 318--318
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 324--324
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 324--324
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 327--327
-[]|\TU/lmr/m/n/10 State Per-sis-tence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 327--327
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 336--336
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 336--336
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 336--337
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 341--341
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Underfull \hbox (badness 2680) in paragraph at lines 341--341
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 344--344
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 347--347
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 350--350
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 353--353
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-[7
-
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
+[5
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 362--362
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 362--362
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 362--363
+Underfull \hbox (badness 10000) in paragraph at lines 195--196
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 367--367
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 4940) in paragraph at lines 200--200
+[]|\TU/lmr/m/n/10 First-time user
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 370--370
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 10000) in paragraph at lines 200--200
+\TU/lmr/m/n/10 suc-cess (no
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 373--373
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 2393) in paragraph at lines 203--203
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 376--376
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 2393) in paragraph at lines 206--206
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 379--379
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 2393) in paragraph at lines 209--209
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 379--379
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
+Underfull \hbox (badness 10000) in paragraph at lines 212--212
+[]|\TU/lmr/m/n/10 At-tempt 2
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 382--382
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 2393) in paragraph at lines 215--215
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 385--385
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 2393) in paragraph at lines 218--218
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 388--388
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 10000) in paragraph at lines 227--228
+[]|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 10000) in paragraph at lines 232--232
+[]|\TU/lmr/m/n/10 Au-to-mated
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
-[]|\TU/lmr/bx/n/10 Mea-
+Underfull \hbox (badness 1515) in paragraph at lines 232--232
+\TU/lmr/m/n/10 work-flows com-
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 232--232
+\TU/lmr/m/n/10 plete with-out
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 232--232
+\TU/lmr/m/n/10 ap-pli-ca-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 232--232
+\TU/lmr/m/n/10 crashes or
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 232--232
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Underfull \hbox (badness 1194) in paragraph at lines 241--241
+\TU/lmr/m/n/10 cep-tions dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 241--241
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--247
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--247
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+[6]
+Underfull \hbox (badness 10000) in paragraph at lines 256--257
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--261
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--261
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--261
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 264--264
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 264--264
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 264--264
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 267--267
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 267--267
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 267--267
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 273--273
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 276--276
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 276--276
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 276--276
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 282--282
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 282--282
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 282--282
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 288--288
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 288--288
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 288--288
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 288--288
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 291--291
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 291--291
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 291--291
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 294--294
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 294--294
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 294--294
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\TU/lmr/m/n/10 tion of core
+ []
+
+[7]
+Underfull \hbox (badness 10000) in paragraph at lines 309--310
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 314--314
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 314--314
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 314--314
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 317--317
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 317--317
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 317--317
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 320--320
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 320--320
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 320--320
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 323--323
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 323--323
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 323--323
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 326--326
+[]|\TU/lmr/m/n/10 First-time user
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 326--326
+\TU/lmr/m/n/10 suc-cess (no
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 329--329
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 332--332
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 335--335
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 344--345
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 349--349
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 349--349
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 349--349
+[]|\TU/lmr/m/n/10 0P/22F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 352--352
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 352--352
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 355--355
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 355--355
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 358--358
+[]|\TU/lmr/m/n/10 No crashes;
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 358--358
+\TU/lmr/m/n/10 no bro-ken UI
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 361--361
+[]|\TU/lmr/m/n/10 22P/0F| 
+ []
+
+[9] [10
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+]
 Underfull \hbox (badness 10000) in paragraph at lines 397--398
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 402--402
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+[]|\TU/lmr/m/n/10 No fail-ures
  []
 
 
-Underfull \hbox (badness 7963) in paragraph at lines 402--402
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\TU/lmr/m/n/10 for ap-pli-ca-ble
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 405--405
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\TU/lmr/m/n/10 WCAG 2.1
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 408--408
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\TU/lmr/m/n/10 A/AA Suc-cess
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 411--411
-[]|\TU/lmr/m/n/10 WIDGET-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 402--402
+[]|\TU/lmr/m/n/10 0P/55F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+[]|\TU/lmr/m/n/10 No fail-ures
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+\TU/lmr/m/n/10 for ap-pli-ca-ble
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+\TU/lmr/m/n/10 WCAG 2.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+\TU/lmr/m/n/10 A/AA Suc-cess
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 405--405
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 408--408
+[]|\TU/lmr/m/n/10 Color con-trast ra-tios meet
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 408--408
+[]|\TU/lmr/m/n/10 4.5:1 (nor-mal
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 408--408
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 411--411
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
+\TU/lmr/m/n/10 con-for-mance
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 414--414
-[]|\TU/lmr/m/n/10 WIDGET-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 411--411
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 
-Underfull \hbox (badness 4819) in paragraph at lines 414--414
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
+Underfull \hbox (badness 3503) in paragraph at lines 414--414
+\TU/lmr/m/n/10 serves mean-ing
  []
 
-[8] [9
+
+Underfull \hbox (badness 2229) in paragraph at lines 414--414
+\TU/lmr/m/n/10 and op-er-abil-ity
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 414--414
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 417--417
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Underfull \hbox (badness 3690) in paragraph at lines 420--420
+[]|\TU/lmr/m/n/10 Keyboard-only work-flow com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 420--420
+[]|\TU/lmr/m/n/10 All func-tion-al-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 420--420
+\TU/lmr/m/n/10 key-board (SC
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 429--430
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 437--437
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 437--437
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 437--437
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 440--440
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--443
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--443
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--443
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 446--446
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 446--446
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 446--446
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
+\TU/lmr/m/n/10 in-valid state):
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
+\TU/lmr/m/n/10 un-der-stand-able,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
+\TU/lmr/m/n/10 and does not
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
+[]|\TU/lmr/m/n/10 7P/0F
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
+\TU/lmr/m/n/10 (48
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--452
+[]|\TU/lmr/m/n/10 0P/0F
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--452
+\TU/lmr/m/n/10 (55
+ []
+
+[11
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 461--462
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 3612) in paragraph at lines 466--466
+[]|\TU/lmr/m/n/10 ≤󰀀 0.1s (100ms,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 466--466
+\TU/lmr/m/n/10 feels in-stan-ta-
+ []
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 472--472
+\TU/lmr/m/n/10 rel-a-tive to de-
+ []
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 475--475
+\TU/lmr/m/n/10 rel-a-tive to de-
+ []
+
+[12
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 450--450
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 450--450
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 450--451
+Underfull \hbox (badness 10000) in paragraph at lines 493--494
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--455
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 3579) in paragraph at lines 498--498
+\TU/lmr/m/n/10 1s to pre-serve
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--455
-[]|\TU/lmr/m/n/10 0 crit-i-cal
+Underfull \hbox (badness 10000) in paragraph at lines 501--501
+\TU/lmr/m/n/10 un-der-stand-able,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--455
-\TU/lmr/m/n/10 (2 se-ri-ous:
+Underfull \hbox (badness 10000) in paragraph at lines 501--501
+\TU/lmr/m/n/10 and does not
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--455
-\TU/lmr/m/n/10 color-contrast,
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 501--501
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--455
-\TU/lmr/m/n/10 scrollable-
+Underfull \hbox (badness 10000) in paragraph at lines 504--504
+[]|\TU/lmr/m/n/10 No crashes;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 458--458
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 6396) in paragraph at lines 504--504
+\TU/lmr/m/n/10 no bro-ken UI
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 461--461
-[]|\TU/lmr/m/n/10 A11Y-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 504--504
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 461--461
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
+Underfull \hbox (badness 10000) in paragraph at lines 507--507
+[]|\TU/lmr/m/n/10 No crashes;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 464--464
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 6396) in paragraph at lines 507--507
+\TU/lmr/m/n/10 no bro-ken UI
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 467--467
-[]|\TU/lmr/m/n/10 A11Y-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 507--507
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 470--470
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+[]|\TU/lmr/m/n/10 App re-mains
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 473--473
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+\TU/lmr/m/n/10 sta-ble; pre-vi-
  []
 
 
-Underfull \hbox (badness 7468) in paragraph at lines 473--473
-[]|\TU/lmr/m/n/10 Keyboard-only work-
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+\TU/lmr/m/n/10 ously loaded
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 482--482
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+\TU/lmr/m/n/10 in-for-ma-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 482--482
-[]|\TU/lmr/bx/n/10 Mea-
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+\TU/lmr/m/n/10 stays ac-ces-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 482--483
-[]|\TU/lmr/bx/n/10 Sta-bil-
+Underfull \hbox (badness 10000) in paragraph at lines 510--510
+\TU/lmr/m/n/10 si-ble where
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 487--487
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 490--490
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 493--493
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 496--496
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 502--502
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 502--502
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 505--505
-[]|\TU/lmr/m/n/10 State Per-sis-tence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 505--505
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 514--514
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 514--514
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 514--515
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 519--519
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Underfull \hbox (badness 2680) in paragraph at lines 519--519
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 522--522
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 525--525
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 528--528
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 531--531
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-[10
-
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 540--540
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 540--540
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 540--541
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 545--545
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 548--548
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 551--551
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 554--554
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 557--557
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 557--557
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 560--560
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 563--563
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 566--566
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 575--575
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 575--575
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 575--576
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 580--580
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 7963) in paragraph at lines 580--580
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 583--583
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 586--586
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 589--589
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 589--589
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 592--592
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 4819) in paragraph at lines 592--592
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
- []
-
-[11] [12
-Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 628--628
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 628--628
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 628--629
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 633--633
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 633--633
-[]|\TU/lmr/m/n/10 0 crit-i-cal
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 633--633
-\TU/lmr/m/n/10 (2 se-ri-ous:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 633--633
-\TU/lmr/m/n/10 color-contrast,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 633--633
-\TU/lmr/m/n/10 scrollable-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 636--636
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 639--639
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 2042) in paragraph at lines 639--639
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 642--642
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 645--645
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 648--648
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 651--651
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 7468) in paragraph at lines 651--651
-[]|\TU/lmr/m/n/10 Keyboard-only work-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 660--660
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 660--660
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 660--661
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Underfull \hbox (badness 1325) in paragraph at lines 665--665
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 668--668
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 671--671
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 674--674
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 680--680
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 680--680
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 680--680
-\TU/lmr/m/n/10 (10
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 683--683
-[]|\TU/lmr/m/n/10 State Per-sis-tence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 683--683
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 683--683
-\TU/lmr/m/n/10 (10
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 510--510
+[]|\TU/lmr/m/n/10 55P/0F| 
  []
 
 [13
-
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 692--692
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 692--692
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 692--693
+Underfull \hbox (badness 10000) in paragraph at lines 519--520
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 697--697
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 4940) in paragraph at lines 524--524
+[]|\TU/lmr/m/n/10 First-time user
  []
 
 
-Underfull \hbox (badness 2680) in paragraph at lines 697--697
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
+Underfull \hbox (badness 10000) in paragraph at lines 524--524
+\TU/lmr/m/n/10 suc-cess (no
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 700--700
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2393) in paragraph at lines 527--527
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 703--703
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2393) in paragraph at lines 530--530
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 706--706
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2393) in paragraph at lines 533--533
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 709--709
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 10000) in paragraph at lines 536--536
+[]|\TU/lmr/m/n/10 At-tempt 2
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 718--718
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 2393) in paragraph at lines 539--539
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 718--718
-[]|\TU/lmr/bx/n/10 Mea-
+Underfull \hbox (badness 2393) in paragraph at lines 542--542
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 718--719
+Underfull \hbox (badness 10000) in paragraph at lines 551--552
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 723--723
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 10000) in paragraph at lines 556--556
+[]|\TU/lmr/m/n/10 Au-to-mated
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 726--726
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 1515) in paragraph at lines 556--556
+\TU/lmr/m/n/10 work-flows com-
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 729--729
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 10000) in paragraph at lines 556--556
+\TU/lmr/m/n/10 plete with-out
  []
 
 
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 732--732
-[]|\TU/lmr/m/n/10 ANALYST-
+Underfull \hbox (badness 10000) in paragraph at lines 556--556
+\TU/lmr/m/n/10 ap-pli-ca-tion
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 735--735
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 10000) in paragraph at lines 556--556
+\TU/lmr/m/n/10 crashes or
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 556--556
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Underfull \hbox (badness 1194) in paragraph at lines 565--565
+\TU/lmr/m/n/10 cep-tions dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 565--565
+[]|\TU/lmr/m/n/10 54P/1F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 571--571
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 571--571
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+[14]
+Underfull \hbox (badness 10000) in paragraph at lines 580--581
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 585--585
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 585--585
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 585--585
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 588--588
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 588--588
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 588--588
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 597--597
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 597--597
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 597--597
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 597--597
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 600--600
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 600--600
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 600--600
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 603--603
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 603--603
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 603--603
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 606--606
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 606--606
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 606--606
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 609--609
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 609--609
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 609--609
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 612--612
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 612--612
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 612--612
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 612--612
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 615--615
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 615--615
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 615--615
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 618--618
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 618--618
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 618--618
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 621--621
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 621--621
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 621--621
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 624--624
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 624--624
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 624--624
+\TU/lmr/m/n/10 tion of core
+ []
+
+[15]
+Underfull \hbox (badness 10000) in paragraph at lines 633--634
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 638--638
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 638--638
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 638--638
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 641--641
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 641--641
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 641--641
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 644--644
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 644--644
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 644--644
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 647--647
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 647--647
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 647--647
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 650--650
+[]|\TU/lmr/m/n/10 First-time user
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 650--650
+\TU/lmr/m/n/10 suc-cess (no
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 653--653
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 656--656
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 659--659
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+[16]
+Underfull \hbox (badness 10000) in paragraph at lines 668--669
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 673--673
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 673--673
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 673--673
+[]|\TU/lmr/m/n/10 0P/55F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 676--676
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 676--676
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 679--679
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 679--679
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 682--682
+[]|\TU/lmr/m/n/10 No crashes;
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 682--682
+\TU/lmr/m/n/10 no bro-ken UI
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 685--685
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 685--685
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 685--685
+[]|\TU/lmr/m/n/10 55P/0F| 
+ []
+
+[17] [18
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+]
+Underfull \hbox (badness 10000) in paragraph at lines 721--722
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 726--726
+[]|\TU/lmr/m/n/10 No fail-ures
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 726--726
+\TU/lmr/m/n/10 for ap-pli-ca-ble
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 726--726
+\TU/lmr/m/n/10 WCAG 2.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 726--726
+\TU/lmr/m/n/10 A/AA Suc-cess
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 726--726
+[]|\TU/lmr/m/n/10 0P/90F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 729--729
+[]|\TU/lmr/m/n/10 No fail-ures
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 729--729
+\TU/lmr/m/n/10 for ap-pli-ca-ble
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 729--729
+\TU/lmr/m/n/10 WCAG 2.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 729--729
+\TU/lmr/m/n/10 A/AA Suc-cess
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 729--729
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 732--732
+[]|\TU/lmr/m/n/10 Color con-trast ra-tios meet
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 732--732
+[]|\TU/lmr/m/n/10 4.5:1 (nor-mal
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 732--732
+[]|\TU/lmr/m/n/10 90P/0F| 
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 735--735
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
+\TU/lmr/m/n/10 con-for-mance
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 738--738
-[]|\TU/lmr/m/n/10 STUDENT-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 735--735
+[]|\TU/lmr/m/n/10 90P/0F| 
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 741--741
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 3503) in paragraph at lines 738--738
+\TU/lmr/m/n/10 serves mean-ing
  []
 
 
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 744--744
-[]|\TU/lmr/m/n/10 STUDENT-
+Underfull \hbox (badness 2229) in paragraph at lines 738--738
+\TU/lmr/m/n/10 and op-er-abil-ity
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 753--753
-[]|\TU/lmr/bx/n/10 Test
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 738--738
+[]|\TU/lmr/m/n/10 90P/0F| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 753--753
-[]|\TU/lmr/bx/n/10 Mea-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 741--741
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 3690) in paragraph at lines 744--744
+[]|\TU/lmr/m/n/10 Keyboard-only work-flow com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 744--744
+[]|\TU/lmr/m/n/10 All func-tion-al-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 744--744
+\TU/lmr/m/n/10 key-board (SC
  []
 
 
@@ -1706,692 +2296,726 @@ Underfull \hbox (badness 10000) in paragraph at lines 753--754
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 758--758
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 758--758
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Underfull \hbox (badness 7963) in paragraph at lines 758--758
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
+Underfull \hbox (badness 10000) in paragraph at lines 758--758
+\TU/lmr/m/n/10 rate (com-ple-
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 761--761
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 758--758
+\TU/lmr/m/n/10 tion of core
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 764--764
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 761--761
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 767--767
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 761--761
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 761--761
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 764--764
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 764--764
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 764--764
+\TU/lmr/m/n/10 tion of core
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 767--767
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 770--770
-[]|\TU/lmr/m/n/10 WIDGET-
+Underfull \hbox (badness 10000) in paragraph at lines 767--767
+\TU/lmr/m/n/10 rate (com-ple-
  []
 
 
-Underfull \hbox (badness 4819) in paragraph at lines 770--770
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
- []
-
-[14
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-] [15
-Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 806--806
-[]|\TU/lmr/bx/n/10 Test
+Underfull \hbox (badness 10000) in paragraph at lines 767--767
+\TU/lmr/m/n/10 tion of core
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 806--806
-[]|\TU/lmr/bx/n/10 Mea-
+Underfull \hbox (badness 10000) in paragraph at lines 770--770
+[]|\TU/lmr/m/n/10 Task suc-cess
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 806--807
-[]|\TU/lmr/bx/n/10 Sta-bil-
+Underfull \hbox (badness 10000) in paragraph at lines 770--770
+\TU/lmr/m/n/10 rate (com-ple-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 770--770
+\TU/lmr/m/n/10 tion of core
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-[]|\TU/lmr/m/n/10 0 crit-i-cal
+Underfull \hbox (badness 10000) in paragraph at lines 773--773
+\TU/lmr/m/n/10 in-valid state):
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-\TU/lmr/m/n/10 (2 se-ri-ous:
+Underfull \hbox (badness 10000) in paragraph at lines 773--773
+\TU/lmr/m/n/10 un-der-stand-able,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-\TU/lmr/m/n/10 color-contrast,
+Underfull \hbox (badness 10000) in paragraph at lines 773--773
+\TU/lmr/m/n/10 and does not
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 811--811
-\TU/lmr/m/n/10 scrollable-
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 773--773
+[]|\TU/lmr/m/n/10 17P/0F
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 814--814
-[]|\TU/lmr/m/n/10 A11Y-
+Underfull \hbox (badness 10000) in paragraph at lines 773--773
+\TU/lmr/m/n/10 (73
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 817--817
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 2042) in paragraph at lines 817--817
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 820--820
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 823--823
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 826--826
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 829--829
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 7468) in paragraph at lines 829--829
-[]|\TU/lmr/m/n/10 Keyboard-only work-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 838--838
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 838--838
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 838--839
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Underfull \hbox (badness 1325) in paragraph at lines 843--843
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 846--846
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 849--849
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 852--852
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 858--858
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 858--858
+Underfull \hbox (badness 10000) in paragraph at lines 776--776
 []|\TU/lmr/m/n/10 0P/0F
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 858--858
-\TU/lmr/m/n/10 (20
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 861--861
-[]|\TU/lmr/m/n/10 State Per-sis-tence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 861--861
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 861--861
-\TU/lmr/m/n/10 (20
- []
-
-[16
-
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 870--870
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 870--870
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 870--871
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 875--875
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Underfull \hbox (badness 2680) in paragraph at lines 875--875
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 878--878
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 881--881
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 884--884
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 887--887
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 896--896
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 896--896
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 896--897
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 901--901
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 904--904
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 907--907
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 910--910
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 913--913
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 913--913
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 916--916
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 919--919
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 922--922
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 931--931
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 931--931
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 931--932
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 936--936
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 7963) in paragraph at lines 936--936
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 939--939
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 942--942
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 945--945
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 945--945
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 948--948
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 4819) in paragraph at lines 948--948
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
- []
-
-[17
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-] [18
-Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 984--984
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 984--984
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 984--985
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
-[]|\TU/lmr/m/n/10 0 crit-i-cal
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
-\TU/lmr/m/n/10 (2 se-ri-ous:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
-\TU/lmr/m/n/10 color-contrast,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
-\TU/lmr/m/n/10 scrollable-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 992--992
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 995--995
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 2042) in paragraph at lines 995--995
-[]|\TU/lmr/m/n/10 Color con-trast ra-tios
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 998--998
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1001--1001
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1004--1004
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1007--1007
-[]|\TU/lmr/m/n/10 A11Y-
- []
-
-
-Underfull \hbox (badness 7468) in paragraph at lines 1007--1007
-[]|\TU/lmr/m/n/10 Keyboard-only work-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1016--1016
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1016--1016
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1016--1017
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Underfull \hbox (badness 1325) in paragraph at lines 1021--1021
-[]|\TU/lmr/m/n/10 Load Mem-ory Dump
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1024--1024
-[]|\TU/lmr/m/n/10 Iden-tify Sus-pi-cious
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1027--1027
-[]|\TU/lmr/m/n/10 Drill Down Pro-cess
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 1030--1030
-[]|\TU/lmr/m/n/10 De-tails Panel Com-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 1036--1036
-[]|\TU/lmr/m/n/10 Han-dle Miss-ing Data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1036--1036
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1036--1036
-\TU/lmr/m/n/10 (30
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
-[]|\TU/lmr/m/n/10 State Per-sis-tence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
-[]|\TU/lmr/m/n/10 0P/0F
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
-\TU/lmr/m/n/10 (30
+Underfull \hbox (badness 10000) in paragraph at lines 776--776
+\TU/lmr/m/n/10 (90
  []
 
 [19
 
-
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ✅ (U+2705) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 1048--1048
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1048--1048
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1048--1049
+Underfull \hbox (badness 10000) in paragraph at lines 785--786
 []|\TU/lmr/bx/n/10 Sta-bil-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 1053--1053
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 3612) in paragraph at lines 790--790
+[]|\TU/lmr/m/n/10 ≤󰀀 0.1s (100ms,
  []
 
 
-Underfull \hbox (badness 2680) in paragraph at lines 1053--1053
-[]|\TU/lmr/m/n/10 Wrong Se-lec-tion Re-
+Underfull \hbox (badness 10000) in paragraph at lines 790--790
+\TU/lmr/m/n/10 feels in-stan-ta-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 1056--1056
-[]|\TU/lmr/m/n/10 ERROR-
+Underfull \hbox (badness 2707) in paragraph at lines 796--796
+\TU/lmr/m/n/10 rel-a-tive to de-
  []
 
 
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 1059--1059
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 1062--1062
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Overfull \hbox (5.57678pt too wide) in paragraph at lines 1065--1065
-[]|\TU/lmr/m/n/10 ERROR-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1075
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 1079--1079
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 1082--1082
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 1085--1085
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (17.38678pt too wide) in paragraph at lines 1088--1088
-[]|\TU/lmr/m/n/10 ANALYST-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 1091--1091
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
-[]|\TU/lmr/m/n/10 Stu-dent Ex-ploratory
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 1094--1094
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 1097--1097
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Overfull \hbox (18.63678pt too wide) in paragraph at lines 1100--1100
-[]|\TU/lmr/m/n/10 STUDENT-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1109--1109
-[]|\TU/lmr/bx/n/10 Test
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1109--1109
-[]|\TU/lmr/bx/n/10 Mea-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1109--1110
-[]|\TU/lmr/bx/n/10 Sta-bil-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 1114--1114
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 7963) in paragraph at lines 1114--1114
-[]|\TU/lmr/m/n/10 Wid-get Col-lapse/Ex-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 1117--1117
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 1120--1120
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 1123--1123
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1123--1123
-[]|\TU/lmr/m/n/10 Func-tion-al-ity Af-ter
- []
-
-
-Overfull \hbox (12.59679pt too wide) in paragraph at lines 1126--1126
-[]|\TU/lmr/m/n/10 WIDGET-
- []
-
-
-Underfull \hbox (badness 4819) in paragraph at lines 1126--1126
-[]|\TU/lmr/m/n/10 Wid-gets Vis-i-ble Re-
+Underfull \hbox (badness 2707) in paragraph at lines 799--799
+\TU/lmr/m/n/10 rel-a-tive to de-
  []
 
 [20
-Missing character: There is no ❌ (U+274C) in font [lmroman10-regular]:+tlig;!
-] [21
 Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
-] [22
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+]
+Underfull \hbox (badness 10000) in paragraph at lines 817--818
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
 
-] [23] (./usability-metrics-report.aux)
+
+Underfull \hbox (badness 3579) in paragraph at lines 822--822
+\TU/lmr/m/n/10 1s to pre-serve
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 825--825
+\TU/lmr/m/n/10 un-der-stand-able,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 825--825
+\TU/lmr/m/n/10 and does not
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 825--825
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 828--828
+[]|\TU/lmr/m/n/10 No crashes;
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 828--828
+\TU/lmr/m/n/10 no bro-ken UI
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 828--828
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 831--831
+[]|\TU/lmr/m/n/10 No crashes;
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 831--831
+\TU/lmr/m/n/10 no bro-ken UI
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 831--831
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+[]|\TU/lmr/m/n/10 App re-mains
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+\TU/lmr/m/n/10 sta-ble; pre-vi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+\TU/lmr/m/n/10 ously loaded
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+\TU/lmr/m/n/10 in-for-ma-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+\TU/lmr/m/n/10 stays ac-ces-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 834--834
+\TU/lmr/m/n/10 si-ble where
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 834--834
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+[21
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+]
+Underfull \hbox (badness 10000) in paragraph at lines 843--844
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 848--848
+[]|\TU/lmr/m/n/10 First-time user
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 848--848
+\TU/lmr/m/n/10 suc-cess (no
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 851--851
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 854--854
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 857--857
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 860--860
+[]|\TU/lmr/m/n/10 At-tempt 2
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 863--863
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 866--866
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 875--876
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 880--880
+[]|\TU/lmr/m/n/10 Au-to-mated
+ []
+
+
+Underfull \hbox (badness 1515) in paragraph at lines 880--880
+\TU/lmr/m/n/10 work-flows com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 880--880
+\TU/lmr/m/n/10 plete with-out
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 880--880
+\TU/lmr/m/n/10 ap-pli-ca-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 880--880
+\TU/lmr/m/n/10 crashes or
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 880--880
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 1194) in paragraph at lines 889--889
+\TU/lmr/m/n/10 cep-tions dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 889--889
+[]|\TU/lmr/m/n/10 89P/1F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 895--895
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 895--895
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+[22]
+Underfull \hbox (badness 10000) in paragraph at lines 904--905
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--909
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--909
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 909--909
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 912--912
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 912--912
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 912--912
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--915
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--915
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 915--915
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 918--918
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 918--918
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 918--918
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--921
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--921
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 921--921
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 921--921
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--924
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--924
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 924--924
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 927--927
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 927--927
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 927--927
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--930
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--930
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--930
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--936
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--936
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 936--936
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 936--936
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 939--939
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 939--939
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 939--939
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--942
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--942
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--942
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 945--945
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 945--945
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 945--945
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--948
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--948
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--948
+\TU/lmr/m/n/10 tion of core
+ []
+
+[23]
+Underfull \hbox (badness 10000) in paragraph at lines 957--958
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--962
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--962
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--962
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 965--965
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 965--965
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 965--965
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 968--968
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 968--968
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 968--968
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 971--971
+[]|\TU/lmr/m/n/10 Task suc-cess
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 971--971
+\TU/lmr/m/n/10 rate (com-ple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 971--971
+\TU/lmr/m/n/10 tion of core
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 974--974
+[]|\TU/lmr/m/n/10 First-time user
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 974--974
+\TU/lmr/m/n/10 suc-cess (no
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 977--977
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 980--980
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 983--983
+[]|\TU/lmr/m/n/10 Fea-ture dis-cov-
+ []
+
+[24]
+Underfull \hbox (badness 10000) in paragraph at lines 992--993
+[]|\TU/lmr/bx/n/10 Sta-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 997--997
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 997--997
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 997--997
+[]|\TU/lmr/m/n/10 0P/90F| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1000--1000
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1000--1000
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1003--1003
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1003--1003
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1006--1006
+[]|\TU/lmr/m/n/10 No crashes;
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 1006--1006
+\TU/lmr/m/n/10 no bro-ken UI
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1009--1009
+\TU/lmr/m/n/10 break-age/over-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1009--1009
+\TU/lmr/m/n/10 lap dur-ing
+ []
+
+
+Overfull \hbox (4.88725pt too wide) in paragraph at lines 1009--1009
+[]|\TU/lmr/m/n/10 90P/0F| 
+ []
+
+[25] [26
+Missing character: There is no ≤ (U+2264) in font [lmroman10-regular]:+tlig;!
+] [27
+
+] [28] (./usability-metrics-report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -2404,20 +3028,20 @@ Package rerunfilecheck Warning: File `usability-metrics-report.out' has changed
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `usability-metrics-report.out':
-(rerunfilecheck)             Before: 47D0AA92BDE7E1060B428E467A93052F;7386
-(rerunfilecheck)             After:  8A7A93BCD9B09A67767796B65A67DA4C;9808.
+(rerunfilecheck)             Before: 9542DCBD336F1E41E8A25624EA0F5189;4099
+(rerunfilecheck)             After:  01C9EF05C5CF7EBAC3F0993546AFD56A;7505.
 )
 
 Here is how much of LuaTeX's memory you used:
- 11267 strings out of 476553
+ 11235 strings out of 476553
  125027,1977958 words of node,token memory allocated
  542 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 62 glue_spec,
  8 attribute_list, 1 write nodes
-   avail lists: 2:2472,3:765,4:488,5:713,6:257,7:5624,8:23,9:3254,10:7,11:361
- 32954 multiletter control sequences out of 65536+600000
+   avail lists: 2:2365,3:568,4:432,5:653,6:224,7:6112,8:23,9:2804,10:6,11:406
+ 32932 multiletter control sequences out of 65536+600000
  60 fonts using 4141663 bytes
- 72i,12n,75p,406b,441s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,11n,75p,303b,441s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/opentype/public/lm/lmromanslant10-regular.otf></usr/shar
 e/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texmf/fonts/open
 type/public/lm/lmroman10-regular.otf></usr/share/texmf/fonts/opentype/public/lm/
@@ -2426,10 +3050,10 @@ otf></usr/share/texmf/fonts/opentype/public/lm/lmroman17-regular.otf></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on usability-metrics-report.pdf (23 pages, 127876 bytes).
+Output written on usability-metrics-report.pdf (28 pages, 140969 bytes).
 
-PDF statistics: 444 PDF objects out of 1000 (max. 8388607)
- 394 compressed objects within 4 object streams
- 120 named destinations out of 1000 (max. 131072)
- 361 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 372 PDF objects out of 1000 (max. 8388607)
+ 317 compressed objects within 4 object streams
+ 110 named destinations out of 1000 (max. 131072)
+ 209 words of extra memory for PDF output out of 10000 (max. 100000000)
 

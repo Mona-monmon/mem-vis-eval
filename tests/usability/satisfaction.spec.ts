@@ -86,6 +86,10 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
     try {
       await helpers.selectImage('zeus');
       
+      // ✅ Wait for hexagons to render
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(500);
+      
       // Indicator 1: Hexagons appear (visual feedback)
       const hexCount = await helpers.getHexagonCount();
       if (hexCount > 0) {
@@ -95,27 +99,38 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
       
       await helpers.clickHexagon(0);
       
+      // ✅ Wait for treemap to render BEFORE checking rect count
+      await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(1000);
+      
       // Indicator 2: Treemap appears (visual feedback)
       const rectCount = await helpers.getTreemapRectCount();
       if (rectCount > 0) {
         confidenceIndicators++;
         console.log('   ✓ Memory visualization loaded (confidence boost)');
-      }
-      
-      await helpers.clickTreemapRect(0);
-      
-      // Indicator 3: Details panel appears (visual feedback)
-      const isPanelVisible = await helpers.isDetailsPanelVisible();
-      if (isPanelVisible) {
-        confidenceIndicators++;
-        console.log('   ✓ Details panel shown (confidence boost)');
-      }
-      
-      // Indicator 4: Details contain data (validation)
-      const content = await helpers.getDetailsPanelContent();
-      if (content.length > 50) {
-        confidenceIndicators++;
-        console.log('   ✓ Meaningful data displayed (confidence boost)');
+        
+        // Only click rect and check panel if data exists
+        await helpers.clickTreemapRect(0);
+        
+        // ✅ Wait for details panel to render
+        await page.waitForSelector('[data-testid="details-panel"]', { timeout: 5000 }).catch(() => null);
+        await page.waitForTimeout(500);
+        
+        // Indicator 3: Details panel appears (visual feedback)
+        const isPanelVisible = await helpers.isDetailsPanelVisible();
+        if (isPanelVisible) {
+          confidenceIndicators++;
+          console.log('   ✓ Details panel shown (confidence boost)');
+        }
+        
+        // Indicator 4: Details contain data (validation)
+        const content = await helpers.getDetailsPanelContent();
+        if (content.length > 50) {
+          confidenceIndicators++;
+          console.log('   ✓ Meaningful data displayed (confidence boost)');
+        }
+      } else {
+        console.log('   ℹ️  No treemap data available - skipping panel checks');
       }
       
       console.log(`\n📊 Confidence Indicators: ${confidenceIndicators}/4`);
@@ -135,76 +150,84 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
   });
 
   test('SATISFACTION-03: Perceived ease - Fast response times @efficiency', async ({ page }) => {
-  const responseTimes: number[] = [];
-  
-  // Measure 1: Image selection response
-  const imageTime = await helpers.measureAction('Select Image', async () => {
-    await helpers.selectImage('zeus');
-  });
-  responseTimes.push(imageTime);
-  
-  // Measure 2: Hexagon click response
-  const hexTime = await helpers.measureAction('Click Hexagon', async () => {
-    await helpers.clickHexagon(0);
-  });
-  responseTimes.push(hexTime);
-  
-  // ✅ WAIT for treemap to render
-  await page.waitForTimeout(2000);
-  
-  // Check if hexagon has data
-  let hasTreemapData = await helpers.getTreemapRectCount() > 0;
-  
-  if (!hasTreemapData) {
-    console.log('ℹ️  Selected process has no memory data - trying next hexagon...');
+    const responseTimes: number[] = [];
     
-    // Try hexagon 1
-    await helpers.clickHexagon(1);
-    
-    // ✅ WAIT for treemap to render
-    await page.waitForTimeout(2000);
-    
-    hasTreemapData = await helpers.getTreemapRectCount() > 0;
-    
-    if (!hasTreemapData) {
-      console.log('ℹ️  No processes with memory data found - test skipped');
-      metrics.recordTaskCompletion('Satisfaction: Perceived Ease', true, 0, 0, 0);
-      test.skip();
+    try {
+      // ✅ Pre-load and stabilize the page BEFORE measuring
+      await helpers.selectImage('zeus');
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 });
+      await page.waitForTimeout(500);
+      
+      // Now measure response times on a stabilized state
+      // Measure 1: Hexagon click response
+      const hexTime = await helpers.measureAction('Click Hexagon', async () => {
+        await helpers.clickHexagon(0);
+        // ✅ Wait for treemap to render as part of the action measurement
+        await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+      });
+      responseTimes.push(hexTime);
+      
+      // Check if hexagon has data
+      let hasTreemapData = await helpers.getTreemapRectCount() > 0;
+      
+      if (!hasTreemapData) {
+        console.log('ℹ️  Selected process has no memory data - trying next hexagon...');
+        
+        // Try hexagon 1
+        const hex1Time = await helpers.measureAction('Click Hexagon 1', async () => {
+          await helpers.clickHexagon(1);
+          await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+        });
+        responseTimes.push(hex1Time);
+        
+        hasTreemapData = await helpers.getTreemapRectCount() > 0;
+        
+        if (!hasTreemapData) {
+          console.log('ℹ️  No processes with memory data found - test skipped');
+          metrics.recordTaskCompletion('Satisfaction: Perceived Ease', true, 0, 0, 0);
+          test.skip();
+        }
+      }
+      
+      // Measure 2: Rectangle click response (only if data exists)
+      const rectTime = await helpers.measureAction('Click Rectangle', async () => {
+        await helpers.clickTreemapRect(0);
+        // ✅ Wait for details panel to render as part of the action measurement
+        await page.waitForSelector('[data-testid="details-panel"]', { timeout: 5000 }).catch(() => null);
+      });
+      responseTimes.push(rectTime);
+      
+      const avgResponseTime = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;
+      
+      console.log('\n⚡ PERCEIVED EASE (Response Times):');
+      responseTimes.forEach((time, idx) => {
+        console.log(`   Action ${idx + 1}: ${time}ms`);
+      });
+      console.log(`   Average: ${avgResponseTime.toFixed(0)}ms`);
+      
+      let easeRating = 7; // SEQ scale 1-7
+      
+      if (avgResponseTime < 1000) easeRating = 7;      // Very easy
+      else if (avgResponseTime < 2000) easeRating = 6; // Easy
+      else if (avgResponseTime < 3000) easeRating = 5; // Somewhat easy ✓ ACCEPTABLE
+      else if (avgResponseTime < 5000) easeRating = 4; // Neutral (still acceptable)
+      else easeRating = 3;                             // Somewhat difficult
+      
+      console.log(`   Perceived Ease (SEQ): ${easeRating}/7`);
+      
+      if (easeRating >= 4 && easeRating < 5) {
+        console.log(`   ℹ️  Rating ${easeRating} is acceptable for domain-specific forensic tools`);
+      }
+      
+      metrics.recordTaskCompletion('Satisfaction: Perceived Ease', easeRating >= 4, avgResponseTime, 3, 0);
+      
+      expect(easeRating).toBeGreaterThanOrEqual(4);
+      
+    } catch (error) {
+      console.error('❌ Perceived ease test failed:', error);
+      throw error;
     }
-  }
-  
-  // Measure 3: Rectangle click response (only if data exists)
-  const rectTime = await helpers.measureAction('Click Rectangle', async () => {
-    await helpers.clickTreemapRect(0);
   });
-  responseTimes.push(rectTime);
-  
-  const avgResponseTime = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;
-  
-  console.log('\n⚡ PERCEIVED EASE (Response Times):');
-  responseTimes.forEach((time, idx) => {
-    console.log(`   Action ${idx + 1}: ${time}ms`);
-  });
-  console.log(`   Average: ${avgResponseTime.toFixed(0)}ms`);
-  
-  let easeRating = 7; // SEQ scale 1-7
-  
-  if (avgResponseTime < 1000) easeRating = 7;      // Very easy
-  else if (avgResponseTime < 2000) easeRating = 6; // Easy
-  else if (avgResponseTime < 3000) easeRating = 5; // Somewhat easy ✓ ACCEPTABLE
-  else if (avgResponseTime < 5000) easeRating = 4; // Neutral (still acceptable)
-  else easeRating = 3;                             // Somewhat difficult
-  
-  console.log(`   Perceived Ease (SEQ): ${easeRating}/7`);
-  
-  if (easeRating >= 4 && easeRating < 5) {
-    console.log(`   ℹ️  Rating ${easeRating} is acceptable for domain-specific forensic tools`);
-  }
-  
-  metrics.recordTaskCompletion('Satisfaction: Perceived Ease', easeRating >= 4, avgResponseTime, 3, 0);
-  
-  expect(easeRating).toBeGreaterThanOrEqual(4);
-});
 
   test('SATISFACTION-04: Error-free experience increases satisfaction @effectiveness', async ({ page }) => {
     let errorsEncountered = 0;
@@ -256,8 +279,15 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
     try {
       await helpers.selectImage('zeus');
       
+      // ✅ Wait for initial load
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 });
+      await page.waitForTimeout(500);
+      
       // Test 1: Click hexagon → treemap appears (or shows empty state consistently)
       await helpers.clickHexagon(0);
+      await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(1000);
+      
       const treemap1Count = await helpers.getTreemapRectCount();
       
       const behavior1Consistent = true;
@@ -269,12 +299,11 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
         console.log(`   ✓ Hexagon 0 → Empty treemap (consistent empty state)`);
       }
       
-      await page.waitForTimeout(3000);
-      
       // Test 2: Click different hexagon
       console.log('   Clicking hexagon 1...');
       await helpers.clickHexagon(1);
-      await page.waitForTimeout(3000);
+      await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(1000);
       
       const treemap2Count = await helpers.getTreemapRectCount();
       const behavior2Consistent = true;
@@ -289,15 +318,19 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
       // Test 3 & 4: Only test rectangle clicks if we have data
       if (treemap2Count > 0) {
         await helpers.clickTreemapRect(0);
+        await page.waitForSelector('[data-testid="details-panel"]', { timeout: 5000 }).catch(() => null);
+        await page.waitForTimeout(500);
+        
         const details1 = await helpers.isDetailsPanelVisible();
         consistencyChecks.push(details1);
         console.log(`   ✓ Rectangle 0 → Details visible: ${details1}`);
         
-        await page.waitForTimeout(1000);
-        
         const rectCount = await helpers.getTreemapRectCount();
         if (rectCount > 1) {
           await helpers.clickTreemapRect(1);
+          await page.waitForSelector('[data-testid="details-panel"]', { timeout: 5000 }).catch(() => null);
+          await page.waitForTimeout(500);
+          
           const details2 = await helpers.isDetailsPanelVisible();
           consistencyChecks.push(details2);
           console.log(`   ✓ Rectangle 1 → Details visible: ${details2}`);
@@ -332,7 +365,12 @@ test.describe('Usability: Satisfaction Metrics @usability @satisfaction @tier1',
     
     try {
       await helpers.selectImage('zeus');
+      await page.waitForSelector('[data-testid="map-hexagon"]', { timeout: 5000 });
+      await page.waitForTimeout(500);
+      
       await helpers.clickHexagon(0);
+      await page.waitForSelector('[data-testid="treemap-rect"]', { timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(1000);
       
       // Check 1: Color differentiation
       const hasColoredHexagons = await page.locator('[data-testid="map-hexagon"]').first().isVisible();

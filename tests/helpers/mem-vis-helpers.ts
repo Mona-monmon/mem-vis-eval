@@ -745,4 +745,129 @@ async getDetailFieldValue(fieldName: string): Promise<string> {
     return 'N/A';
   }
  }
+ 
+   // ============================================================================
+  // DEPENDENCY VERIFICATION HELPERS
+  // ============================================================================
+
+  /**
+   * Verify that image is loaded and map is rendered with data
+   * @throws If image selection fails or map doesn't render
+   */
+  async verifyImageLoaded(imageName: string): Promise<{ hexCount: number }> {
+    console.log(`   [VERIFY] Image selection: ${imageName}`);
+    
+    const dropdown = this.page.locator(SEL.IMAGE_DROPDOWN).first();
+    await dropdown.waitFor({ state: 'visible', timeout: 5000 });
+    
+    const currentValue = await dropdown.inputValue();
+    if (currentValue !== imageName) {
+      throw new Error(`Image dropdown shows ${currentValue}, expected ${imageName}`);
+    }
+    console.log(`   ✓ Dropdown shows selected image: ${currentValue}`);
+    
+    // Wait for map to render with data
+    const hexagons = this.page.locator(SEL.HEXAGON);
+    await hexagons.first().waitFor({ state: 'visible', timeout: 8000 });
+    
+    const hexCount = await hexagons.count();
+    if (hexCount === 0) {
+      throw new Error('Process map rendered but contains no hexagons');
+    }
+    console.log(`   ✓ Process map rendered with ${hexCount} hexagons`);
+    
+    return { hexCount };
+  }
+
+  /**
+   * Verify that hexagon is selected and treemap is rendered
+   * @throws If hexagon selection fails or treemap doesn't render
+   */
+  async verifyHexagonSelected(hexagonIndex: number): Promise<{ rectCount: number }> {
+    console.log(`   [VERIFY] Hexagon selection: index ${hexagonIndex}`);
+    
+    const hexagons = this.page.locator(SEL.HEXAGON);
+    const hexagon = hexagons.nth(hexagonIndex);
+    
+    await hexagon.waitFor({ state: 'visible', timeout: 5000 });
+    console.log(`   ✓ Hexagon ${hexagonIndex} is visible`);
+    
+    // Click and wait for treemap to render
+    await hexagon.click();
+    console.log(`   ✓ Clicked hexagon ${hexagonIndex}`);
+    
+    // CRITICAL: Wait for treemap rectangles to appear (not arbitrary timeout)
+    const treemapRects = this.page.locator(SEL.TREEMAP_RECT);
+    await treemapRects.first().waitFor({ state: 'visible', timeout: 8000 });
+    
+    const rectCount = await treemapRects.count();
+    if (rectCount === 0) {
+      throw new Error(`Treemap rendered but contains no rectangles`);
+    }
+    console.log(`   ✓ Treemap rendered with ${rectCount} rectangles`);
+    
+    return { rectCount };
+  }
+
+  /**
+   * Verify that details panel is loaded and visible with content
+   * @throws If details panel doesn't render or is empty
+   */
+  async verifyDetailsPanelLoaded(): Promise<{ contentLength: number }> {
+    console.log(`   [VERIFY] Details panel render`);
+    
+    const detailsContainer = this.page.locator(SEL.REGION_PANEL);
+    
+    // Wait for container to be visible
+    await detailsContainer.waitFor({ state: 'visible', timeout: 5000 });
+    console.log(`   ✓ Details panel container visible`);
+    
+    // Wait for content to stabilize (not just DOM presence)
+    await detailsContainer.waitFor({ state: 'attached' });
+    
+    // Give framework a moment to finish rendering
+    await this.page.waitForLoadState('networkidle').catch(() => null);
+    
+    const content = await detailsContainer.textContent();
+    const contentLength = content?.length || 0;
+    
+    if (contentLength === 0) {
+      throw new Error('Details panel is empty or no content rendered');
+    }
+    
+    console.log(`   ✓ Details panel content loaded (${contentLength} chars)`);
+    
+    return { contentLength };
+  }
+
+  /**
+   * Find and click hexagon with treemap data (replaces clickHexagonWithData)
+   * Returns hexagon index if found, throws error if not found
+   */
+  async findAndClickHexagonWithData(maxAttempts: number = 10): Promise<number> {
+    const hexCount = await this.getHexagonCount();
+    
+    if (hexCount === 0) {
+      throw new Error('No hexagons found on map');
+    }
+    
+    const attemptsToMake = Math.min(maxAttempts, hexCount);
+    
+    for (let i = 0; i < attemptsToMake; i++) {
+      const hexagon = this.page.locator(SEL.HEXAGON).nth(i);
+      await hexagon.click();
+      
+      // Wait briefly for treemap to render or confirm empty
+      const treemapRects = this.page.locator(SEL.TREEMAP_RECT);
+      const rectCount = await treemapRects.count();
+      
+      if (rectCount > 0) {
+        console.log(`   ✓ Found hexagon with data at index ${i} (${rectCount} rects)`);
+        return i;
+      }
+    }
+    
+    // No hexagon with data found - throw error
+    throw new Error(`No hexagon with data found after ${attemptsToMake} attempts`);
+  }
 }
